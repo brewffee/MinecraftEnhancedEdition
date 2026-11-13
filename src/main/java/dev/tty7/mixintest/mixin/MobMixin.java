@@ -3,7 +3,6 @@ package dev.tty7.mixintest.mixin;
 import dev.tty7.mixintest.entity.FunnyGuy;
 import dev.tty7.mixintest.entity.SpookyGuy;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -20,7 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Mob.class)
 public abstract class MobMixin {
-
     // converts to wither on spawn
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void thisIsMyTrueStrength(CallbackInfo ci) {

@@ -3,7 +3,6 @@ package dev.tty7.mixintest.mixin;
 import dev.tty7.mixintest.access.FakeDrowning;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.CombatTracker;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;

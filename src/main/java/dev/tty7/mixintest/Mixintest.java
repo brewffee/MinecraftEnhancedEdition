@@ -5,20 +5,26 @@ import dev.tty7.mixintest.entity.SpookyGuy;
 import dev.tty7.mixintest.payload.ShitPayload;
 import dev.tty7.mixintest.payload.TreasurePayload;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
+import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gamerules.GameRules;
+
+import java.util.List;
 
 public class Mixintest implements ModInitializer {
 
@@ -26,18 +32,30 @@ public class Mixintest implements ModInitializer {
     public void onInitialize() {
         System.out.println("FUCL!");
 
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-            server.getGameRules().set(GameRules.IMMEDIATE_RESPAWN, true, server);
-        });
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> server.getGameRules().set(GameRules.IMMEDIATE_RESPAWN, true, server));
 
-        ServerEntityEvents.ENTITY_LOAD.register((entity, serverLevel) -> {
+        ServerEntityEvents.ENTITY_LOAD.register((entity, _) -> {
             // should be a spooky man
             if ((entity instanceof WitherSkeleton skeleton) && skeleton.entityTags().contains(SpookyGuy.ID)) SpookyGuy.makeSpooky(skeleton);
 
             // should be a funny man
             if ((entity instanceof Skeleton skeleton) && skeleton.entityTags().contains(FunnyGuy.ID)) FunnyGuy.makeFunny(skeleton);
 
+            if (entity instanceof Zombie zobie) {
+                List<Item> items = BuiltInRegistries.ITEM.stream().toList();
 
+                ItemStack mainItem = zobie.getItemInHand(InteractionHand.MAIN_HAND);
+                if (mainItem == ItemStack.EMPTY) {
+                    Item item = items.get(zobie.getRandom().nextInt(items.size()));
+                    zobie.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
+                }
+
+                ItemStack offItem = zobie.getItemInHand(InteractionHand.OFF_HAND);
+                if (offItem == ItemStack.EMPTY) {
+                    Item item = items.get(zobie.getRandom().nextInt(items.size()));
+                    zobie.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(item));
+                }
+            }
         });
 
         ServerTickEvents.END_SERVER_TICK.register((server) -> {
@@ -46,7 +64,7 @@ public class Mixintest implements ModInitializer {
                    int frozenTicks = player.getTicksFrozen();
 
                    if (frozenTicks < 140) {
-                       player.setTicksFrozen(frozenTicks + 4);
+                       player.setTicksFrozen(frozenTicks + 12);
                    }
 
                    if (player.getTicksFrozen() >= 140) {

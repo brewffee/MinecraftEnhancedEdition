@@ -55,9 +55,7 @@ public abstract class AbstractArrowMixin {
                 player.getY() + player.getBbHeight() * 0.85,
                 player.getZ(),
                 12,
-                0.5,
-                0.5,
-                0.5,
+                0.5, 0.5, 0.5,
                 0
         );
 
@@ -91,7 +89,5 @@ public abstract class AbstractArrowMixin {
             player.setItemInHand(InteractionHand.OFF_HAND, net.minecraft.world.item.ItemStack.EMPTY);
             player.drop(offHand, true);
         }
-
     }
-
 }
