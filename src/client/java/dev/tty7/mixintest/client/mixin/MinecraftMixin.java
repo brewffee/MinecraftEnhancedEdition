@@ -20,6 +20,6 @@ public abstract class MinecraftMixin {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void ahoy(CallbackInfo ci) {
-        getLanguageManager().setSelected(random.nextBoolean() ? "en_pt" : "lol_us");
+        // todo:getLanguageManager().setSelected(random.nextBoolean() ? "en_pt" : "lol_us");
     }
 }

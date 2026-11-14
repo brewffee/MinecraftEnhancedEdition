@@ -2,6 +2,7 @@ package dev.tty7.mixintest;
 
 import dev.tty7.mixintest.entity.FunnyGuy;
 import dev.tty7.mixintest.entity.SpookyGuy;
+import dev.tty7.mixintest.payload.JBLPayload;
 import dev.tty7.mixintest.payload.ShitPayload;
 import dev.tty7.mixintest.payload.TreasurePayload;
 import net.fabricmc.api.ModInitializer;
@@ -86,6 +87,16 @@ public class Mixintest implements ModInitializer {
                 ShitPayload.CODEC
         );
 
+        PayloadTypeRegistry.serverboundPlay().register(
+                JBLPayload.TYPE,
+                JBLPayload.CODEC
+        );
+
+        PayloadTypeRegistry.clientboundPlay().register(
+                JBLPayload.TYPE,
+                JBLPayload.CODEC
+        );
+
         ServerPlayNetworking.registerGlobalReceiver(
                 TreasurePayload.TYPE,
                 ((_, context) -> {
@@ -101,6 +112,19 @@ public class Mixintest implements ModInitializer {
                     ServerPlayer player = context.player();
                     player.removeTag("about_to_be_chill_as_fuck");
                     player.removeTag("cold_as_ice");
+                })
+        );
+
+        ServerPlayNetworking.registerGlobalReceiver(
+                JBLPayload.TYPE,
+                ((payload, context) -> {
+                    ServerPlayer player = context.player();
+
+                    for (ServerPlayer other: player.level().players()) {
+                        if (other != player) {
+                            ServerPlayNetworking.send(other, new JBLPayload(payload.message(), payload.interrupt(), player.getUUID()));
+                        }
+                    }
                 })
         );
     }

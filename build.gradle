@@ -19,6 +19,12 @@ loom {
             sourceSet sourceSets.client
         }
     }
+
+    runs {
+        client {
+            jvmArguments.add("-XX:+AllowEnhancedClassRedefinition")
+        }
+    }
 }
 
 fabricApi {
