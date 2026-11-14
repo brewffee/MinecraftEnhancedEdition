@@ -26,7 +26,7 @@ public abstract class LiquidBlockMixin {
 
     @Inject(method = "shouldSpreadLiquid", at = @At("HEAD"), cancellable = true)
     private void thatMakesSense(Level level, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if (!this.fluid.is(FluidTags.LAVA)) return;
+        if (!this.fluid.defaultFluidState().is(FluidTags.LAVA)) return;
 
         boolean isOverSoulSoil = level.getBlockState(pos.below()).is(Blocks.SOUL_SOIL);
 

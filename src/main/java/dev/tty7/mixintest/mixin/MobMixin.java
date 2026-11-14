@@ -40,6 +40,7 @@ public abstract class MobMixin {
         }
     }
 
+
     @Unique
     private void becomeDeath(@NotNull Skeleton skeleton) {
         skeleton.entityTags().remove("marked_for_death");

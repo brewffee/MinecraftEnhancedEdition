@@ -1,9 +1,13 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dev.tty7.mixintest.mixin.client",
+  "package": "dev.tty7.mixintest.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "GuiRendererMixin",
+    "PanoramaMixin",
+    "LoadingOverlayMixin",
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1
