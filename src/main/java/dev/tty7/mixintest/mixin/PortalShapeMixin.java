@@ -79,9 +79,9 @@ public abstract class PortalShapeMixin implements MultiPortal {
     @Inject(method = "createPortalBlocks", at = @At("HEAD"), cancellable = true)
     private void makePortal(@NotNull LevelAccessor level, CallbackInfo ci) {
         if (level.isClientSide()) return;
-        PortalType type = ((MultiPortal) (Object) this).mixintest$getType(level);
+        PortalType type = this.mixintest$getType(level);
         ServerLevel serverLevel = (ServerLevel) level;
-        if (type == PortalType.OBSIDIAN) return;
+        if (type == PortalType.OBSIDIAN || type == PortalType.GLOWSTONE) return;
 
         if (type == PortalType.MIXED) {
             serverLevel.explode(
@@ -95,14 +95,6 @@ public abstract class PortalShapeMixin implements MultiPortal {
 
             ci.cancel();
             return;
-        }
-
-        if (type == PortalType.GLOWSTONE) {
-            BlockState portalState = Blocks.END_PORTAL.defaultBlockState();
-            BlockPos.betweenClosed(this.bottomLeft, this.bottomLeft.relative(Direction.UP, this.height - 1).relative(this.rightDir, this.width - 1))
-                    .forEach(pos -> level.setBlock(pos, portalState, 18));
-
-            ci.cancel();
         }
     }
 }

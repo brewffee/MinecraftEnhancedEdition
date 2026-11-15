@@ -222,7 +222,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
         if (!doomed.mixintest$gonnaGetFucked() || entity.level().isClientSide()) return;
         ServerLevel level = (ServerLevel) entity.level();
 
-        if (entity.getRandom().nextInt(160) == 0) {
+        if (entity.getRandom().nextInt(300) == 0) {
             mixintest$startDoomTimer = true;
             mixintest$doomTimer = 10;
         }

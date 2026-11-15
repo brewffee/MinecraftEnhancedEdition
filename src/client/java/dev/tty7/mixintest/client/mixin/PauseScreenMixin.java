@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.layouts.GridLayout;
+import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -30,6 +31,9 @@ public abstract class PauseScreenMixin extends Screen {
     private static boolean mixintest$bumpscosityEnabled = false;
 
     @Unique
+    private static boolean mixintest$track1 = true;
+
+    @Unique
     private Iterator<Map.Entry<Float, Integer>> mixintest$noteIterator;
 
     @Unique
@@ -38,10 +42,30 @@ public abstract class PauseScreenMixin extends Screen {
     @Unique
     private static final List<Map.Entry<Float, Integer>> mixintest$notes = new ArrayList<>();
 
+    @Unique
+    private static float step(int step) {
+        return (float) Math.pow(2, (double) (step - 12) / 12);
+    }
+
     static {
-        mixintest$notes.add(Map.entry(1.0F, 10));
-        mixintest$notes.add(Map.entry(1.0F, 10));
-        mixintest$notes.add(Map.entry(1.0F, 10));
+        mixintest$notes.add(Map.entry(step(1), 4));
+        mixintest$notes.add(Map.entry(step(3), 6));
+        mixintest$notes.add(Map.entry(step(1), 8));
+        mixintest$notes.add(Map.entry(step(8), 10));
+        mixintest$notes.add(Map.entry(step(1), 4));
+        mixintest$notes.add(Map.entry(step(3), 6));
+        mixintest$notes.add(Map.entry(step(1), 8));
+        mixintest$notes.add(Map.entry(step(9), 0));
+    }
+
+    @Unique
+    private static final List<Map.Entry<Float, Integer>> mixintest$notes2 = new ArrayList<>();
+
+    static {
+        mixintest$notes2.add(Map.entry(step(3), 3));
+        mixintest$notes2.add(Map.entry(step(3), 3));
+        mixintest$notes2.add(Map.entry(step(10), 3));
+        mixintest$notes2.add(Map.entry(step(8), 0));
     }
 
     protected PauseScreenMixin(Component title) {
@@ -75,7 +99,9 @@ public abstract class PauseScreenMixin extends Screen {
         mixintest$theNarratorIsHere = true;
 
         Minecraft mc = Minecraft.getInstance();
-        //todo:mc.setScreen(new AccessibilityOnboardingScreen(mc.options, () -> mc.setScreen(this)));
+        if (mc.level != null && mc.level.getRandom().nextInt(4) == 0) {
+            mc.setScreen(new AccessibilityOnboardingScreen(mc.options, () -> mc.setScreen(this)));
+        }
     }
 
     @Inject(method = "init", at = @At("TAIL"))
@@ -84,8 +110,10 @@ public abstract class PauseScreenMixin extends Screen {
             Button.builder(
                 Component.literal("incredible secret"),
                     button -> {
-                        mixintest$noteIterator = mixintest$notes.iterator();
+                        mixintest$noteIterator = mixintest$track1 ? mixintest$notes.iterator() : mixintest$notes2.iterator();
                         mixintest$noteDelay = 0;
+                        mixintest$track1 = !mixintest$track1;
+                        button.setMessage(Component.literal(mixintest$track1 ? "incredible secret" : "uncanny secret"));
                     }
             )
             .bounds(10, this.height - 30, 100, 20)
@@ -113,12 +141,12 @@ public abstract class PauseScreenMixin extends Screen {
 
         if (mc.level != null && mc.player != null) {
             mc.level.playLocalSound(
-                    mc.player.getX(), mc.player.getY(), mc.player.getZ(),
-                    SoundEvents.NOTE_BLOCK_HARP.value(),
-                    SoundSource.RECORDS,
-                    1.0F,
-                    note.getKey(),
-                    false
+                mc.player.getX(), mc.player.getY(), mc.player.getZ(),
+                SoundEvents.NOTE_BLOCK_HARP.value(),
+                SoundSource.RECORDS,
+                1.0F,
+                note.getKey(),
+                false
             );
         }
 
