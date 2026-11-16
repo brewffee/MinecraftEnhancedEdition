@@ -4,6 +4,7 @@ import dev.tty7.mixintest.entity.FunnyGuy;
 import dev.tty7.mixintest.entity.SpookyGuy;
 import dev.tty7.mixintest.payload.JBLPayload;
 import dev.tty7.mixintest.payload.ShitPayload;
+import dev.tty7.mixintest.payload.SmartPayload;
 import dev.tty7.mixintest.payload.TreasurePayload;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -11,7 +12,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -23,6 +26,12 @@ import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EndPortalFrameBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.pattern.BlockPattern;
 import net.minecraft.world.level.gamerules.GameRules;
 
 import java.util.List;
@@ -88,6 +97,11 @@ public class Mixintest implements ModInitializer {
         );
 
         PayloadTypeRegistry.serverboundPlay().register(
+                SmartPayload.TYPE,
+                SmartPayload.CODEC
+        );
+
+        PayloadTypeRegistry.serverboundPlay().register(
                 JBLPayload.TYPE,
                 JBLPayload.CODEC
         );
@@ -112,6 +126,59 @@ public class Mixintest implements ModInitializer {
                     ServerPlayer player = context.player();
                     player.removeTag("about_to_be_chill_as_fuck");
                     player.removeTag("cold_as_ice");
+                })
+        );
+
+        ServerPlayNetworking.registerGlobalReceiver(
+                SmartPayload.TYPE,
+                ((payload, context) -> {
+                    System.out.println("smarts");
+
+                    BlockPos pos = payload.pos();
+                    ServerPlayer player = context.player();
+                    ServerLevel level = context.player().level();
+
+                    BlockState state = level.getBlockState(pos);
+                    if (!state.is(Blocks.END_PORTAL_FRAME)) return;
+
+                    //EnderEyeItem.useOn
+                    if (payload.smart()) {
+                        BlockState newState = state.setValue(EndPortalFrameBlock.HAS_EYE, true);
+                        Block.pushEntitiesUp(state, newState, level, pos);
+                        level.setBlock(pos, newState, 2);
+                        level.updateNeighbourForOutputSignal(pos, Blocks.END_PORTAL_FRAME);
+
+                        level.levelEvent(1503, pos, 0);
+
+                        BlockPattern.BlockPatternMatch match = EndPortalFrameBlock.getOrCreatePortalShape().find(level, pos);
+                        if (match != null) {
+                            BlockPos blockPos = match.getFrontTopLeft().offset(-3, 0, -3);
+
+                            for (int x = 0; x < 3; x++) {
+                                for (int z = 0; z < 3; z++) {
+                                    BlockPos portalBlockPos = blockPos.offset(x, 0, z);
+                                    level.destroyBlock(portalBlockPos, true, null);
+                                    level.setBlock(portalBlockPos, Blocks.END_PORTAL.defaultBlockState(), 2);
+                                }
+                            }
+
+                            level.globalLevelEvent(1038, blockPos.offset(1, 0, 1), 0);
+                        }
+                    } else {
+                        level.playSound(
+                                null,
+                                pos,
+                                SoundEvents.ENDER_EYE_DEATH,
+                                SoundSource.BLOCKS
+                        );
+                    }
+
+                    ItemStack useHand = player.getMainHandItem();
+                    if (!useHand.is(Items.ENDER_EYE)) useHand = player.getOffhandItem();
+                    if (!useHand.is(Items.ENDER_EYE)) return; //what?? are you stupid?
+
+                    useHand.shrink(1);
+
                 })
         );
 

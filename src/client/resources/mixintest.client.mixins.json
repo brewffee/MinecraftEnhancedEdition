@@ -13,7 +13,11 @@
     "GuiMixin",
     "GameNarratorMixin",
     "RealNarrator",
-    "MusicManagerMixin"
+    "MusicManagerMixin",
+    "EnderEyeItemMixin",
+    "ConfirmLinkScreenMixin",
+    "ScreenAccess",
+    "ConfirmScreenAccess"
   ],
   "injectors": {
     "defaultRequire": 1
