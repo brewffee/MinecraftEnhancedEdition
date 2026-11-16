@@ -1,6 +1,7 @@
 package dev.tty7.mixintest.mixin;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -8,6 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -59,6 +61,22 @@ public abstract class JukeboxBlockMixin {
                     EntityType.CHICKEN.spawn((ServerLevel) level, above, EntitySpawnReason.BUCKET);
                 }
             }
+        }
+
+        if (itemStack.is(Items.MUSIC_DISC_PIGSTEP)) {
+            Direction dir = player.getDirection();
+            BlockPos behind = pos.relative(dir);
+
+            for (int i = 0; i < 3; ++i) {
+                behind = behind.relative(dir).above();
+                Pig pig = EntityType.PIG.spawn((ServerLevel) level, behind, EntitySpawnReason.BUCKET);
+                if (pig != null) {
+                    pig.setNoAi(true);
+                }
+                level.setBlock(behind, Blocks.PINK_STAINED_GLASS.defaultBlockState(), 3);
+            }
+
+
         }
     }
 }

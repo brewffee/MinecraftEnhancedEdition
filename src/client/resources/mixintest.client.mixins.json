@@ -4,20 +4,23 @@
   "package": "dev.tty7.mixintest.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "BoatRenderStateMixin",
+    "ConfirmLinkScreenMixin",
+    "ConfirmScreenAccess",
+    "EnderDragonRendererInvoker",
+    "EnderEyeItemMixin",
+    "GameNarratorMixin",
+    "GuiMixin",
     "GuiRendererMixin",
-    "PanoramaMixin",
     "LoadingOverlayMixin",
     "MinecraftMixin",
-    "PauseScreenMixin",
-    "TitleScreenMixin",
-    "GuiMixin",
-    "GameNarratorMixin",
-    "RealNarrator",
     "MusicManagerMixin",
-    "EnderEyeItemMixin",
-    "ConfirmLinkScreenMixin",
+    "PanoramaMixin",
+    "PauseScreenMixin",
+    "RealNarrator",
     "ScreenAccess",
-    "ConfirmScreenAccess"
+    "TitleScreenMixin",
+    "AbstractBoatRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

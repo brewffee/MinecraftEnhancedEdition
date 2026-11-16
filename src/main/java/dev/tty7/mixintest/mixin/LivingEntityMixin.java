@@ -13,6 +13,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,7 +30,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LivingEntityMixin implements ImpendingDoom {
     @Unique
     private int bowser = 12;
-
 
     @Unique
     private boolean mixintest$gonnaGetFucked = false;
@@ -248,6 +248,17 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
                 mixintest$startDoomTimer = false;
             }
             mixintest$doomTimer = 5;
+        }
+    }
+
+    @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
+    private void dontHurtThePigsBro(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        if (!(entity instanceof Pig pig)) return;
+
+        DamageType inWall = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.IN_WALL).value();
+        if (source.type() == inWall && pig.isNoAi()) {
+            cir.cancel();
         }
     }
 }

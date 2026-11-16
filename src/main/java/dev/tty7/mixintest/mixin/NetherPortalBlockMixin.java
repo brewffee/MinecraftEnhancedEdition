@@ -12,6 +12,7 @@ import net.minecraft.world.level.portal.PortalShape;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(NetherPortalBlock.class)
@@ -23,5 +24,11 @@ public abstract class NetherPortalBlockMixin {
         if (fd.isValid() && portal.mixintest$getType(level) == MultiPortal.PortalType.GLOWSTONE) {
             entity.teleportTo(entity.getX(), 320, entity.getZ());
         }
+    }
+
+    @ModifyVariable(method = "getPortalDestination", at = @At(value = "STORE"), name = "teleportationScale")
+    private double whereTheFuckAreWe(double teleportationScale) {
+        return teleportationScale > 1.0 ? teleportationScale * 10.0 : teleportationScale / 10.0;
+
     }
 }
