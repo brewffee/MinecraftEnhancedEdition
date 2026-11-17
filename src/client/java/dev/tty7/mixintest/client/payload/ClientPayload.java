@@ -7,5 +7,5 @@ import org.jetbrains.annotations.NotNull;
 public interface ClientPayload {
     static void initialize() {}
 
-    static <T extends Payload> void execute(T payload, ClientPlayNetworking.@NotNull Context context) {};
+    static <T extends Payload> void execute(T payload, ClientPlayNetworking.@NotNull Context context) {}
 }

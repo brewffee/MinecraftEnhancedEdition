@@ -21,7 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.*;
 
-@SuppressWarnings("OverwrittenKey")
 @Mixin(PauseScreen.class)
 public abstract class PauseScreenMixin extends Screen {
     @Unique
