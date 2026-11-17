@@ -40,7 +40,7 @@ public abstract class EndCrystalMixin implements EndCrystalStages {
             double z = original.getZ() + Math.sin(angle) * 14.0;
 
             EndCrystal crystal = new EndCrystal(level, x, y, z);
-            EndCrystalStages access = (EndCrystalStages) (Object) crystal;
+            EndCrystalStages access = (EndCrystalStages) crystal;
 
             access.mixintest$setFinal(true);
 

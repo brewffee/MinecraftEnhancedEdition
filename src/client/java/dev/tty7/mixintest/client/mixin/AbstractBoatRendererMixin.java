@@ -23,13 +23,13 @@ public abstract class AbstractBoatRendererMixin {
     }
 
     @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/BoatRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("TAIL"))
-    private void mixintest$submitDeathRays(BoatRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera, CallbackInfo ci) {
+    private void mixintest$submitDeathRays(BoatRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo ci) {
         float deathTime = ((BoatDeathRenderState) state).mixintest$getDeathTime();
         if (deathTime <= 0) return;
         poseStack.pushPose();
         //poseStack.translate(0, -1, -2);
-        EnderDragonRendererInvoker.mixintest$submitRays(poseStack, deathTime, collector, RenderTypes.dragonRays());
-        EnderDragonRendererInvoker.mixintest$submitRays(poseStack, deathTime, collector, RenderTypes.dragonRaysDepth());
+        EnderDragonRendererInvoker.mixintest$submitRays(poseStack, deathTime, submitNodeCollector, RenderTypes.dragonRays());
+        EnderDragonRendererInvoker.mixintest$submitRays(poseStack, deathTime, submitNodeCollector, RenderTypes.dragonRaysDepth());
         poseStack.popPose();
     }
 }

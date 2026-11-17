@@ -53,11 +53,9 @@ public abstract class TitleScreenMixin extends Screen {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void cardtrick(CallbackInfo ci) {
-        Screen screen = (Screen) (Object) this;
-
         List<Button> buttons = new ArrayList<>();
 
-        for (GuiEventListener child: screen.children()) {
+        for (GuiEventListener child: this.children()) {
             if (child instanceof Button button && buttonLabels.contains(button.getMessage())) {
                 buttons.add(button);
             }
