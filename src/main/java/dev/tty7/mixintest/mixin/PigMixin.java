@@ -53,10 +53,6 @@ public abstract class PigMixin {
         mob.targetSelector().addGoal(5, new NearestAttackableTargetGoal<>(pig, Turtle.class, 10, true, false, Turtle.BABY_ON_LAND_SELECTOR));
 
         //
-
-        mob.goalSelector().addGoal(2, new MeleeAttackGoal(pig, 1.0, false));
-        mob.goalSelector().addGoal(7, new WaterAvoidingRandomStrollGoal(pig, 1.0));
-        mob.targetSelector().addGoal(1, new HurtByTargetGoal(pig).setAlertOthers());
         mob.targetSelector().addGoal(2, new NearestAttackableTargetGoal<>(pig, Player.class, 10, true, false, this::isAngryAt));
 
         ci.cancel();

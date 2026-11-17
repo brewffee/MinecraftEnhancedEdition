@@ -3,6 +3,7 @@ package dev.tty7.mixintest.mixin;
 import dev.tty7.mixintest.access.ImpendingDoom;
 import dev.tty7.mixintest.access.SuperMario;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -160,54 +161,48 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
             return;
         }
 
-        if (defender instanceof Player player && defender.getUseItem().is(Items.SHIELD)) {
+        if (defender instanceof Player player) {
             ItemStack shield = player.getUseItem();
-            player.getCooldowns().addCooldown(shield, 100);
-        }
 
+            if (shield.is(Items.SHIELD)) {
+                player.getCooldowns().addCooldown(shield, 50);
+            }
+        }
         Entity attacker = source.getEntity();
         if (attacker != null && attacker != defender) {
             attacker.hurtServer(
                     level,
                     attacker.damageSources().thorns(defender),
-                    blockedDamage * 1.4f
+                    blockedDamage * 1.5f
             );
         }
 
         float missingHealth = defender.getMaxHealth() - defender.getHealth();
-        if (missingHealth > 0) {
-            defender.heal(Math.min(blockedDamage, missingHealth));
-        }
+        if (missingHealth > 0) defender.heal(Math.min(blockedDamage, missingHealth));
 
         float excessHealth = Math.max(0, blockedDamage - missingHealth);
         if (excessHealth > 0 && defender instanceof Player player) {
             int amp = Math.max(0, (int) Math.ceil(excessHealth / 4.0) - 1);
-            player.addEffect(new MobEffectInstance(
-                    MobEffects.ABSORPTION,
-                    800,
-                    amp
-            ));
+            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 800, amp));
         }
-
-        //defender.heal(blockedDamage);
     }
 
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
     private void notYet(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
         if (!(source.getEntity() instanceof ServerPlayer attacker)) return;
 
+        Registry<@NotNull DamageType> damageTypes = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE);
+
         ItemStack heldItem = attacker.getMainHandItem();
-        DamageType playerAttack = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.PLAYER_ATTACK).value();
-        if (!heldItem.is(Items.STICK) || source.type() != playerAttack) return;
+
+        if (!heldItem.is(Items.STICK) || !source.is(DamageTypes.PLAYER_ATTACK)) return;
 
         LivingEntity entity = (LivingEntity) (Object) this;
         ImpendingDoom doomed = (ImpendingDoom) entity;
         doomed.mixintest$setWillGetFucked(true);
         doomed.mixintest$setDoomCount(doomed.mixintest$doomCount() + 1);
 
-        DamageSource newSource = new DamageSource(
-                level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.LIGHTNING_BOLT), null, null
-        );
+        DamageSource newSource = new DamageSource(damageTypes.getOrThrow(DamageTypes.LIGHTNING_BOLT));
         doomed.mixintest$setDoomer(newSource);
 
         System.out.println("hit by tha stick ");
@@ -252,13 +247,8 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
     }
 
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
-    private void dontHurtThePigsBro(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+    private void dontHurtThePigsBro(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
-        if (!(entity instanceof Pig pig)) return;
-
-        DamageType inWall = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.IN_WALL).value();
-        if (source.type() == inWall && pig.isNoAi()) {
-            cir.cancel();
-        }
+        if (source.is(DamageTypes.IN_WALL) && entity instanceof Pig pig && pig.isNoAi()) cir.cancel();
     }
 }

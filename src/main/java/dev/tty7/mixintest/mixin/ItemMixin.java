@@ -17,18 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Item.class)
 public abstract class ItemMixin {
-
-
-
-
-
-
-
-
-
-
-
-
     @Unique
     private static Item getVegivalent(@NotNull Item meat) {
         if (meat.equals(Items.RABBIT_STEW)) return Items.PUMPKIN_PIE;

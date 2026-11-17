@@ -73,7 +73,7 @@ public abstract class ConfirmLinkScreenMixin {
             name = "url"
     )
     private static @NotNull String showProblem(String url) {
-        if (Objects.equals(url, "penis penis penis")) mixintest$lookingForPenis = true;
+        mixintest$lookingForPenis = Objects.equals(url, "penis penis penis");
         genProblem();
         return problem;
     }
@@ -104,10 +104,14 @@ public abstract class ConfirmLinkScreenMixin {
 
         buttonLayout.addChild(Button.builder(Component.translatable("gui.ok"), _ -> {
             String value = mixintest$answerEdit.getValue();
+            //System.out.println("prob: " + problem + " ans: " + answer + " entered: " + value);
+            int given = Integer.MAX_VALUE;
 
-            System.out.println("prob: " + problem + " ans: " + answer + " entered: " + value);
+            try {
+                given = Integer.parseInt(value);
+            } catch (Exception _) {}
 
-            cs.mixintest$cb().accept(!value.isEmpty() && Integer.parseInt(value) == answer);
+            cs.mixintest$cb().accept(!value.isEmpty() && given == answer);
         }).width(32).build());
 
         ci.cancel();

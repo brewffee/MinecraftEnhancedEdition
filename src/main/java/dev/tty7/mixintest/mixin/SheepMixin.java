@@ -37,5 +37,4 @@ public abstract class SheepMixin {
         sheep.setSheared(true);
         ci.cancel();
     }
-
 }

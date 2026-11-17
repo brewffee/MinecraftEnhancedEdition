@@ -14,10 +14,7 @@ public abstract class SlimeBlockMixin {
     @Inject(method = "bounceUp", at = @At("HEAD"), cancellable = true)
     private void bounceUp(@NotNull Entity entity, CallbackInfo ci) {
         Vec3 movement = entity.getDeltaMovement();
-        if (movement.y < 0.0) {;
-            entity.setDeltaMovement(movement.x, -movement.y * 6, movement.z);
-        }
-
+        if (movement.y < 0.0) entity.setDeltaMovement(movement.x, -movement.y * 6, movement.z);
         ci.cancel();
     }
 }

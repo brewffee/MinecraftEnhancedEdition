@@ -108,7 +108,7 @@ public abstract class PauseScreenMixin extends Screen {
     private void incredible(CallbackInfo ci) {
         this.addRenderableWidget(
             Button.builder(
-                Component.literal("incredible secret"),
+                Component.literal(mixintest$track1 ? "incredible secret" : "uncanny secret"),
                     button -> {
                         mixintest$noteIterator = mixintest$track1 ? mixintest$notes.iterator() : mixintest$notes2.iterator();
                         mixintest$noteDelay = 0;
@@ -167,10 +167,8 @@ public abstract class PauseScreenMixin extends Screen {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void shuffleButtons(CallbackInfo ci) {
-        Screen screen = (Screen) (Object) this;
-
         List<Button> selected = new ArrayList<>();
-        for (GuiEventListener child: screen.children()) {
+        for (GuiEventListener child: this.children()) {
             if (child instanceof Button button) {
                 if (buttons.contains(button.getMessage()) || button == disconnectButton) {
                     selected.add(button);

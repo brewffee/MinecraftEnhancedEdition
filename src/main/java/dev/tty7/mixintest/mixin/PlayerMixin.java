@@ -141,34 +141,30 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
         return i * 20;
     }
 
-    @Inject(method = "playStepSound", at = @At("HEAD"))
-    private void THETOUCHOFMIDAS(BlockPos onPos, BlockState onState, CallbackInfo ci) {
+    @Unique
+    private void playGold(float vol) {
         Player player = (Player) (Object) this;
+
         if (player.getItemBySlot(EquipmentSlot.FEET).is(Items.GOLDEN_BOOTS)) {
             player.level().playSound(
                     null,
                     player.getX(), player.getY(), player.getZ(),
                     SoundEvents.BELL_BLOCK,
                     SoundSource.BLOCKS,
-                    1f,
+                    vol,
                     0.8f + player.getRandom().nextFloat() * 0.4f
             );
         }
     }
 
+    @Inject(method = "playStepSound", at = @At("HEAD"))
+    private void THETOUCHOFMIDAS(BlockPos onPos, BlockState onState, CallbackInfo ci) {
+        playGold(1);
+    }
+
     @Inject(method = "causeFallDamage", at = @At("HEAD"))
     private void boomg(double fallDistance, float damageModifier, DamageSource damageSource, CallbackInfoReturnable<Boolean> cir) {
-        Player player = (Player) (Object) this;
-        if (player.getItemBySlot(EquipmentSlot.FEET).is(Items.GOLDEN_BOOTS)) {
-            player.level().playSound(
-                    null,
-                    player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.BELL_BLOCK,
-                    SoundSource.BLOCKS,
-                    0.4f + (float) player.fallDistance,
-                    0.8f + player.getRandom().nextFloat() * 0.4f
-            );
-        }
+        playGold(0.4f + (float) fallDistance);
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
@@ -201,7 +197,7 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
                         1f,
                         0.8f + player.getRandom().nextFloat() * 0.4f
                 );
-            }//1/200
+            }//1/160
         }
     }
 }

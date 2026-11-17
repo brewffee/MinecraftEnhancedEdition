@@ -29,6 +29,5 @@ public abstract class NetherPortalBlockMixin {
     @ModifyVariable(method = "getPortalDestination", at = @At(value = "STORE"), name = "teleportationScale")
     private double whereTheFuckAreWe(double teleportationScale) {
         return teleportationScale > 1.0 ? teleportationScale * 10.0 : teleportationScale / 10.0;
-
     }
 }

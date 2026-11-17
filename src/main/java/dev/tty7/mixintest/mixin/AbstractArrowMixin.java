@@ -60,34 +60,23 @@ public abstract class AbstractArrowMixin {
         );
 
         level.playSound(
-                null,
-                player.blockPosition(),
+                null, player.blockPosition(),
                 SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f, 1.0f
         );
 
         level.playSound(
-                null,
-                player.blockPosition(),
+                null, player.blockPosition(),
                 SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.3f, level.getRandom().nextFloat() * 0.4f + 0.8f
         );
 
         Vec3 velocity = arrow.getDeltaMovement();
-        player.push(
-                velocity.x * 2,
-                1.2,
-                velocity.z * 2
-        );
+        player.push(velocity.x * 2, 1.2, velocity.z * 2);
 
-        ItemStack mainHand = player.getMainHandItem().copy();
-        if (!mainHand.isEmpty()) {
-            player.setItemInHand(InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
-            player.drop(mainHand, true);
-        }
-
-        ItemStack offHand = player.getOffhandItem().copy();
-        if (!offHand.isEmpty()) {
-            player.setItemInHand(InteractionHand.OFF_HAND, net.minecraft.world.item.ItemStack.EMPTY);
-            player.drop(offHand, true);
+        for (InteractionHand hand: InteractionHand.values()) {
+            if (!player.getItemInHand(hand).isEmpty()) {
+                player.drop(player.getItemInHand(hand), true);
+                player.setItemInHand(hand, ItemStack.EMPTY);
+            }
         }
     }
 }

@@ -20,23 +20,8 @@ public abstract class HorseMixin {
         ci.cancel();
     }
 
-    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true)
+    @Inject(method = { "getAmbientSound", "getDeathSound", "getHurtSound" }, at = @At("HEAD"), cancellable = true)
     private void getMadAsFuckNoiseDude(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
-        cir.setReturnValue(SoundEvents.HORSE_ANGRY);
-    }
-
-    @Inject(method = "getDeathSound", at = @At("HEAD"), cancellable = true)
-    private void getDeadddAsFuckfffffffffffffNoiseDude(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
-        cir.setReturnValue(SoundEvents.HORSE_ANGRY);
-    }
-
-    @Inject(method = "getDeathSound", at = @At("HEAD"), cancellable = true)
-    private void CanYouEatAnyuiteterMAn(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
-        cir.setReturnValue(SoundEvents.HORSE_ANGRY);
-    }
-
-    @Inject(method = "getHurtSound", at = @At("HEAD"), cancellable = true)
-    private void Ouch(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
         cir.setReturnValue(SoundEvents.HORSE_ANGRY);
     }
 

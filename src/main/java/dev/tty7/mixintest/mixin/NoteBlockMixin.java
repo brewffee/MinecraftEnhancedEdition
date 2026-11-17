@@ -5,7 +5,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.NoteBlock;
 import org.jetbrains.annotations.NotNull;
@@ -21,7 +20,7 @@ public abstract class NoteBlockMixin {
         Holder<@NotNull SoundEvent> randomSound;
 
         do {
-            randomSound = BuiltInRegistries.SOUND_EVENT.getRandom(RandomSource.create()).orElseThrow();
+            randomSound = BuiltInRegistries.SOUND_EVENT.getRandom(level.getRandom()).orElseThrow();
 
             Identifier key = BuiltInRegistries.SOUND_EVENT.getKey(randomSound.value());
             if (key == null) continue;

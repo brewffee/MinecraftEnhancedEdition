@@ -1,5 +1,6 @@
 package dev.tty7.mixintest.mixin;
 
+import dev.tty7.mixintest.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -43,11 +44,7 @@ public abstract class JukeboxBlockMixin {
                     SoundEvents.AMBIENT_CAVE, SoundSource.BLOCKS,
                     1.5f, 0.8f + player.getRandom().nextFloat() * 0.4f
             );
-            level.explode(
-                    null,
-                    pos.getX(), pos.getY(), pos.getZ(),
-                    1.2f, Level.ExplosionInteraction.BLOCK
-            );
+            Util.explode(level, pos);
         }
 
         if (itemStack.is(Items.MUSIC_DISC_LAVA_CHICKEN)) {
@@ -75,8 +72,6 @@ public abstract class JukeboxBlockMixin {
                 }
                 level.setBlock(behind, Blocks.PINK_STAINED_GLASS.defaultBlockState(), 3);
             }
-
-
         }
     }
 }

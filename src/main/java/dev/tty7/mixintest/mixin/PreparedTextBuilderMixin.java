@@ -11,8 +11,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PreparedTextBuilderMixin {
     @Inject(method = "getTextColor", at = @At("RETURN"), cancellable = true)
     private void imGrene(@NotNull CallbackInfoReturnable<Integer> cir) {
-        int original = cir.getReturnValue();
-
-        cir.setReturnValue(ARGB.color(ARGB.alpha(original), 0x55FF55));
+        cir.setReturnValue(ARGB.color(ARGB.alpha(cir.getReturnValue()), 0x55FF55));
     }
 }

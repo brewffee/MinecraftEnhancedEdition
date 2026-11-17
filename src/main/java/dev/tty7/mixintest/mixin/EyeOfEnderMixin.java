@@ -1,7 +1,7 @@
 package dev.tty7.mixintest.mixin;
 
+import dev.tty7.mixintest.util.Util;
 import net.minecraft.world.entity.projectile.EyeOfEnder;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -44,24 +44,9 @@ public abstract class EyeOfEnderMixin {
 
         if (hit.getType() == HitResult.Type.BLOCK) {
             BlockHitResult blockHit = (BlockHitResult) hit;
-
-            eye.level().explode(
-                    eye,
-                    blockHit.getLocation().x,
-                    blockHit.getLocation().y,
-                    blockHit.getLocation().z,
-                    2f,
-                    Level.ExplosionInteraction.TNT
-            );
+            Util.explode(eye.level(), blockHit.getLocation(), 2f);
         }
 
-        if (this.life >= 80) {
-            eye.level().explode(
-                    eye,
-                    eye.getX(), eye.getY(),eye.getZ(),
-                    3f,
-                    Level.ExplosionInteraction.TNT
-            );
-        }
+        if (this.life >= 80) Util.explode(eye, 3f);
     }
 }

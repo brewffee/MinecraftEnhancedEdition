@@ -1,9 +1,9 @@
 package dev.tty7.mixintest.mixin;
 
+import dev.tty7.mixintest.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -38,12 +38,7 @@ public abstract class ThrownEnderpearlMixin {
         if (this.life >= 40) {
             Vec3 location = new Vec3(pearl.getX(), pearl.getY(),pearl.getZ());
 
-            pearl.level().explode(
-                    pearl,
-                    location.x, location.y, location.z,
-                    2.5f,
-                    Level.ExplosionInteraction.TNT
-            );
+            Util.explode(pearl, 2.5f);
 
             this.onHit(new BlockHitResult(location, Direction.NORTH, BlockPos.containing(location), false));
         }

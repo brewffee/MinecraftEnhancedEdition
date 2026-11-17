@@ -4,15 +4,12 @@
   "version": "${version}",
   "name": "mixintest",
   "description": "",
-  "authors": [],
+  "authors": ["brewffee"],
   "contact": {},
   "license": "unlicense",
   "icon": "assets/mixintest/icon.png",
   "environment": "*",
   "entrypoints": {
-    "fabric-datagen": [
-      "dev.tty7.mixintest.client.MixintestDataGenerator"
-    ],
     "client": [
       "dev.tty7.mixintest.client.MixintestClient"
     ],

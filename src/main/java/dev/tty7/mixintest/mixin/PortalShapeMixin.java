@@ -1,11 +1,11 @@
 package dev.tty7.mixintest.mixin;
 
 import dev.tty7.mixintest.access.MultiPortal;
+import dev.tty7.mixintest.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -80,21 +80,10 @@ public abstract class PortalShapeMixin implements MultiPortal {
     private void makePortal(@NotNull LevelAccessor level, CallbackInfo ci) {
         if (level.isClientSide()) return;
         PortalType type = this.mixintest$getType(level);
-        ServerLevel serverLevel = (ServerLevel) level;
-        if (type == PortalType.OBSIDIAN || type == PortalType.GLOWSTONE) return;
 
         if (type == PortalType.MIXED) {
-            serverLevel.explode(
-                null,
-                bottomLeft.getX() + 0.5,
-                bottomLeft.getY() + 0.5,
-                bottomLeft.getZ() + 0.5,
-                8,
-                Level.ExplosionInteraction.BLOCK
-            );
-
+            Util.explode((ServerLevel) level, bottomLeft.getCenter(), 8);
             ci.cancel();
-            return;
         }
     }
 }
