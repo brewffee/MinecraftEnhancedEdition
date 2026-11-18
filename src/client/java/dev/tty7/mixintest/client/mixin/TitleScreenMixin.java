@@ -1,5 +1,6 @@
 package dev.tty7.mixintest.client.mixin;
 
+import dev.tty7.mixintest.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -7,7 +8,6 @@ import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.RandomSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,9 +24,6 @@ public abstract class TitleScreenMixin extends Screen {
     @Unique
     private boolean mixintest$theNarratorIsHere = false;
 
-    @Unique
-    private RandomSource random = RandomSource.create();
-
     protected TitleScreenMixin(Component title) {
         super(title);
     }
@@ -37,7 +34,7 @@ public abstract class TitleScreenMixin extends Screen {
         mixintest$theNarratorIsHere = true;
 
         Minecraft mc = Minecraft.getInstance();
-        if (random.nextInt(4) == 0) {
+        if (Util.random.nextInt(4) == 0) {
             mc.setScreen(new AccessibilityOnboardingScreen(mc.options, () -> mc.setScreen(this)));
         }
     }

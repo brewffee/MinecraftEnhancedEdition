@@ -1,12 +1,12 @@
 package dev.tty7.mixintest.client.mixin;
 
+import dev.tty7.mixintest.util.Util;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -28,9 +28,6 @@ public abstract class ConfirmLinkScreenMixin {
     private @Nullable EditBox mixintest$answerEdit;
 
     @Unique
-    private static RandomSource random = RandomSource.create();
-
-    @Unique
     private static String problem;
 
     @Unique
@@ -38,27 +35,27 @@ public abstract class ConfirmLinkScreenMixin {
 
     @Unique
     private static void genProblem() {
-        boolean multip = random.nextBoolean();
+        boolean multip = Util.random.nextBoolean();
 
         if (multip) {
-            int num1 = random.nextInt(15);
-            int num2 = random.nextInt(15);
+            int num1 = Util.random.nextInt(15);
+            int num2 = Util.random.nextInt(15);
             answer = num1 * num2;
             problem = num1 + " * " + num2;
         } else {
-            int num1 = random.nextInt(33);
-            int num2 = random.nextInt(33);
+            int num1 = Util.random.nextInt(33);
+            int num2 = Util.random.nextInt(33);
 
-            boolean add = random.nextBoolean();
+            boolean add = Util.random.nextBoolean();
             answer = add ? num1 + num2 : num1 - num2;
             problem = num1 + (add ? " + " : " - ") + num2;
         }
 
         // extra a/s op
-        if (random.nextBoolean()) {
-            int num = random.nextInt(33);
+        if (Util.random.nextBoolean()) {
+            int num = Util.random.nextInt(33);
 
-            boolean add = random.nextBoolean();
+            boolean add = Util.random.nextBoolean();
             answer += (add ? num : -num);
             problem += (add ? " + " : " - ") + num;
         }
