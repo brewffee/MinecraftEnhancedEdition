@@ -41,6 +41,7 @@
     "PrimedTntMixin",
     "ProjectileMixin",
     "ReplaceDiskMixin",
+    "ServerPlayerGameModeMixin",
     "SheepMixin",
     "SlimeBlockMixin",
     "SpiderMixin",

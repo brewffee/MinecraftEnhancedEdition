@@ -15,9 +15,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.monster.zombie.Drowned;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
@@ -250,5 +253,15 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
     private void dontHurtThePigsBro(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
         if (source.is(DamageTypes.IN_WALL) && entity instanceof Pig pig && pig.isNoAi()) cir.cancel();
+    }
+
+    @Inject(method = "die", at = @At("HEAD"))
+    private void drowning(@NotNull DamageSource source, CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        Level level = entity.level();
+        if (source.is(DamageTypes.DROWN) && !(entity instanceof Zombie) && !level.isClientSide()) {
+            Drowned drowned = EntityType.DROWNED.spawn((ServerLevel) level, entity.blockPosition(), EntitySpawnReason.NATURAL);
+            if (drowned != null) level.addFreshEntity(drowned);
+        }
     }
 }

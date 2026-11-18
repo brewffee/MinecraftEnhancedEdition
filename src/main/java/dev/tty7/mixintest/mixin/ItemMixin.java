@@ -4,6 +4,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -44,17 +45,15 @@ public abstract class ItemMixin {
 
     @Inject(method = "getUseDuration", at = @At("RETURN"), cancellable = true)
     private void bigVeganBite(@NotNull ItemStack itemStack, LivingEntity user, CallbackInfoReturnable<Integer> cir) {
-        if (itemStack.is(ItemTags.MEAT)) {
+        if (itemStack.is(ItemTags.MEAT) && user instanceof Player player && player.getFoodData().needsFood()) {
             Item veggoie = getVegivalent(itemStack.getItem());
             if (veggoie != Items.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE) {
-                InteractionHand hand = null;
-                if (user.getItemInHand(InteractionHand.MAIN_HAND) == itemStack) {
-                    hand = InteractionHand.MAIN_HAND;
-                } else if (user.getItemInHand(InteractionHand.OFF_HAND) == itemStack) {
-                    hand = InteractionHand.OFF_HAND;
+                for (InteractionHand hand: InteractionHand.values()) {
+                    if (user.getItemInHand(hand) == itemStack) {
+                        user.setItemInHand(hand, new ItemStack(veggoie, itemStack.getCount()));
+                        return;
+                    }
                 }
-
-                if (hand != null) user.setItemInHand(hand, new ItemStack(veggoie, itemStack.getCount()));
             }
         }
 

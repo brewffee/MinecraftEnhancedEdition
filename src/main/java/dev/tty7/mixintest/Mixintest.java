@@ -64,6 +64,9 @@ public class Mixintest implements ModInitializer {
            }
         });
 
+        InventoryPayload.register(PayloadDirection.SERVER);
+        InventoryPayload.initialize();
+
         TreasurePayload.register(PayloadDirection.SERVER);
         TreasurePayload.initialize();
 
