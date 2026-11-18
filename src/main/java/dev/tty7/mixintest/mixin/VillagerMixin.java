@@ -1,6 +1,7 @@
 package dev.tty7.mixintest.mixin;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -18,13 +19,10 @@ import java.util.Set;
 @Mixin(Villager.class)
 public abstract class VillagerMixin {
     @Unique
-    private static final Set<Block> WORKSTATIONS_OR_BED = Set.of(
+    private static final Set<Block> WORKSTATIONS = Set.of(
             Blocks.STONECUTTER, Blocks.LOOM, Blocks.CARTOGRAPHY_TABLE, Blocks.FURNACE, Blocks.BLAST_FURNACE,
             Blocks.SMOKER, Blocks.SMITHING_TABLE, Blocks.GRINDSTONE, Blocks.FLETCHING_TABLE, Blocks.BARREL,
-            Blocks.LECTERN, Blocks.COMPOSTER, Blocks.CAULDRON, Blocks.BREWING_STAND, Blocks.BLACK_BED,
-            Blocks.BLUE_BED, Blocks.BROWN_BED, Blocks.CYAN_BED, Blocks.GRAY_BED, Blocks.GREEN_BED,
-            Blocks.LIGHT_BLUE_BED, Blocks.LIGHT_GRAY_BED, Blocks.LIME_BED, Blocks.MAGENTA_BED, Blocks.ORANGE_BED,
-            Blocks.PINK_BED, Blocks.PURPLE_BED, Blocks.RED_BED, Blocks.WHITE_BED, Blocks.YELLOW_BED
+            Blocks.LECTERN, Blocks.COMPOSTER, Blocks.CAULDRON, Blocks.BREWING_STAND
     );
 
     @Inject(method = "tick", at = @At("TAIL"))
@@ -32,16 +30,16 @@ public abstract class VillagerMixin {
         Villager villager = (Villager) (Object) this;
 
         if (villager.getRandom().nextInt(62) == 0) {
-            villager.setXRot(villager.getRandom().nextFloat() * 170f - 90f);
+            villager.setXRot(villager.getRandom().nextFloat() * 170 - 90);
         }
 
         if (villager.getRandom().nextInt(50) == 0) {
-            HitResult hit = villager.pick(5f, 0f, false);
+            HitResult hit = villager.pick(5, 0, false);
             if (hit.getType() == HitResult.Type.BLOCK) {
                 BlockPos pos = ((BlockHitResult) hit).getBlockPos();
                 BlockState state = villager.level().getBlockState(pos);
 
-                if (!WORKSTATIONS_OR_BED.contains(state.getBlock()) && state.getBlock().defaultDestroyTime() >= 0f) {
+                if (!WORKSTATIONS.contains(state.getBlock()) && !state.is(BlockTags.BEDS) && state.getBlock().defaultDestroyTime() >= 0) {
                     villager.level().destroyBlock(pos, true, villager);
                 }
             }
