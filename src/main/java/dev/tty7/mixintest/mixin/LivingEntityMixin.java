@@ -4,10 +4,12 @@ import dev.tty7.mixintest.access.ImpendingDoom;
 import dev.tty7.mixintest.access.SuperMario;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -29,6 +31,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin implements ImpendingDoom {
@@ -262,6 +266,58 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
         if (source.is(DamageTypes.DROWN) && !(entity instanceof Zombie) && !level.isClientSide()) {
             Drowned drowned = EntityType.DROWNED.spawn((ServerLevel) level, entity.blockPosition(), EntitySpawnReason.NATURAL);
             if (drowned != null) level.addFreshEntity(drowned);
+        }
+    }
+
+    @Unique
+    private boolean mixintest$teslaHit = false;
+
+    @Unique
+    private float mixintest$teslaDmg = 0;
+
+    @Inject(method = "hurtServer", at = @At("HEAD"))
+    private void teslaBullets(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        Entity attacker = source.getEntity();
+        if (!(attacker instanceof LivingEntity livingAttacker) || mixintest$teslaHit) return;
+        if (!livingAttacker.getItemInHand(InteractionHand.MAIN_HAND).toString().contains("copper")) return;
+
+        mixintest$teslaHit = true;
+        mixintest$teslaDmg = damage * 0.5f;
+
+        List<LivingEntity> nearby = level.getEntitiesOfClass(
+                LivingEntity.class,
+                entity.getBoundingBox().inflate(6.0f),
+                other -> other != entity && other != livingAttacker && other.distanceToSqr(entity) <= 36.0f
+        );
+
+        for (LivingEntity other: nearby) {
+            if (entity.getRandom().nextBoolean()) {
+                other.addTag("mark_for_tesla");
+            }
+        }
+
+        mixintest$teslaHit = false;
+    }
+
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void procTesla(CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        if (!entity.entityTags().contains("mark_for_tesla") || !(entity.level() instanceof ServerLevel serverLevel)) return;
+
+        if (entity.getRandom().nextInt(4) == 0) {
+            Registry<@NotNull DamageType> damageTypes = serverLevel.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE);
+            entity.hurtServer(serverLevel, new DamageSource(damageTypes.getOrThrow(DamageTypes.MAGIC)), mixintest$teslaDmg);
+
+            double x = entity.getX();
+            double y = entity.getY();
+            double z = entity.getZ();
+
+            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, x,y,z, 12, .3, .3, .3, 1);
+            serverLevel.sendParticles(ParticleTypes.END_ROD, x,y,z, 4, .2, .3, .2, 0.4);
+            serverLevel.sendParticles(ParticleTypes.CRIT, x,y,z, 6, .2, .2, .2, 0.3);
+
+            entity.removeTag("mark_for_tesla");
         }
     }
 }

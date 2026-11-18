@@ -22,9 +22,9 @@ public abstract class DragonEggBlockMixin {
         WorldBorder worldBorder = level.getWorldBorder();
         RandomSource random = level.getRandom();
 
-        for (int i = 0; i < 1000; i++) {
+        for (int i = 0; i < 1000; ++i) {
             BlockPos testPos = pos.offset(random.nextInt(16) - random.nextInt(16), random.nextInt(8) - random.nextInt(8), random.nextInt(16) - random.nextInt(16));
-            if (level.getBlockState(testPos).isAir() && !level.getBlockState(testPos.below()).isAir() && worldBorder.isWithinBounds(testPos) && level.isInsideBuildHeight(testPos)) {
+            if (level.getBlockState(testPos).isAir() && worldBorder.isWithinBounds(testPos)) {
                 player.teleportTo(testPos.getX(), testPos.getY() + 1, testPos.getZ());
                 return;
             }
