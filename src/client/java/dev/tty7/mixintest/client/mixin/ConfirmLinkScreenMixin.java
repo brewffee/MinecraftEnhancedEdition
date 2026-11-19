@@ -91,12 +91,13 @@ public abstract class ConfirmLinkScreenMixin {
     @Inject(method = "addButtons", at = @At("HEAD"), cancellable = true)
     private void addButtons(LinearLayout buttonLayout, CallbackInfo ci) {
         if (!mixintest$lookingForPenis) return;
+        mixintest$lookingForPenis = false;
 
         ConfirmScreenAccess cs = (ConfirmScreenAccess) this;
         ScreenAccess screen = (ScreenAccess) this;
 
         mixintest$answerEdit = buttonLayout.addChild(
-                new EditBox(screen.mixintest$getFont(), screen.mixintest$getWidth() / 2 - 75, 160, 48, 20, Component.literal("Answer"))
+            new EditBox(screen.mixintest$getFont(), screen.mixintest$getWidth() / 2 - 75, 160, 48, 20, Component.literal("Answer"))
         );
 
         buttonLayout.addChild(Button.builder(Component.translatable("gui.ok"), _ -> {

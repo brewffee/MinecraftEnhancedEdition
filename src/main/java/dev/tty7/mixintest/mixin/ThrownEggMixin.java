@@ -1,7 +1,7 @@
 package dev.tty7.mixintest.mixin;
 
+import dev.tty7.mixintest.util.Groups;
 import dev.tty7.mixintest.util.Util;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -16,22 +16,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.List;
-import java.util.Set;
-
 @Mixin(ThrownEgg.class)
 public abstract class ThrownEggMixin {
     @Unique
-    private static final Set<EntityType<?>> FOR_BIDEN = Set.of(EntityType.WITHER, EntityType.ENDER_DRAGON, EntityType.WARDEN);
-
-    @Unique
-    private static final List<EntityType<?>> ENTITIES = BuiltInRegistries.ENTITY_TYPE.stream().toList();
-
-
-    @Unique
     private EntityType<?> spawnABeast(@NotNull ThrownEgg egg) {
-        EntityType<?> entity = ENTITIES.get(egg.getRandom().nextInt(ENTITIES.size()));
-        if (FOR_BIDEN.contains(entity)) return EntityType.HORSE;
+        EntityType<?> entity = Groups.ALL_ENTITIES.get(egg.getRandom().nextInt(Groups.ALL_ENTITIES.size()));
+        if (Groups.FOR_BIDEN.contains(entity)) return EntityType.HORSE;
         return entity;
     }
 

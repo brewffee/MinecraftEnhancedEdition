@@ -3,11 +3,11 @@ package dev.tty7.mixintest;
 import dev.tty7.mixintest.entity.FunnyGuy;
 import dev.tty7.mixintest.entity.SpookyGuy;
 import dev.tty7.mixintest.payload.*;
+import dev.tty7.mixintest.util.Groups;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -19,10 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gamerules.GameRules;
 
-import java.util.List;
-
 public class Mixintest implements ModInitializer {
-    private static final List<Item> ITEMS = BuiltInRegistries.ITEM.stream().toList();
 
     @Override
     public void onInitialize() {
@@ -40,7 +37,7 @@ public class Mixintest implements ModInitializer {
             if (entity instanceof Zombie zobie) {
                 for (InteractionHand hand: InteractionHand.values()) {
                     if (!zobie.getItemInHand(hand).isEmpty()) continue;
-                    Item item = ITEMS.get(zobie.getRandom().nextInt(ITEMS.size()));
+                    Item item = Groups.ALL_ITEMS.get(zobie.getRandom().nextInt(Groups.ALL_ITEMS.size()));
                     zobie.setItemInHand(hand, new ItemStack(item));
                 }
             }

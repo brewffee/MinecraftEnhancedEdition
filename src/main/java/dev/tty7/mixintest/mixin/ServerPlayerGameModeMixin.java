@@ -1,5 +1,6 @@
 package dev.tty7.mixintest.mixin;
 
+import dev.tty7.mixintest.util.StateList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,9 +17,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Mixin(ServerPlayerGameMode.class)
 public abstract class ServerPlayerGameModeMixin {
@@ -39,26 +37,18 @@ public abstract class ServerPlayerGameModeMixin {
         if (mixintest$slipping || level.getRandom().nextInt(32) != 0) return;
         mixintest$slipping = true;
 
-        List<BlockPos> others = new ArrayList<>();
+        StateList others = new StateList(level).findAllNeighbors(hitResult.getBlockPos()).filterAir();
 
-        for (int x = -1; x <= 1; x++) {
-            for (int y = -1; y <= 1; y++) {
-                for (int z = -1; z <= 1; z++) {
-                    if (x == 0 && y == 0 && z == 0) continue;
+        try {
+            if (!others.isEmpty()) {
+                BlockPos newPos = others.getRandomPos();
+                BlockHitResult newHit = new BlockHitResult(new Vec3(newPos), hitResult.getDirection(), newPos, false);
 
-                    BlockPos next = hitResult.getBlockPos().offset(x, y, z);
-                    if (level.getBlockState(next).isAir()) others.add(next);
-                }
+                useItemOn(player, level, itemStack, hand, newHit);
             }
+        } finally {
+            mixintest$slipping = false;
         }
-        if (!others.isEmpty()) {
-            BlockPos newPos = others.get(level.getRandom().nextInt(others.size()));
-            BlockHitResult newHit = new BlockHitResult(new Vec3(newPos), hitResult.getDirection(), newPos, false);
-
-            useItemOn(player, level, itemStack, hand, newHit);
-        }
-        mixintest$slipping = false;
-
         cir.setReturnValue(InteractionResult.FAIL);
     }
 
@@ -68,22 +58,13 @@ public abstract class ServerPlayerGameModeMixin {
         if (mixintest$slipping || level.getRandom().nextInt(32) != 0) return;
         mixintest$slipping = true;
 
-        List<BlockPos> others = new ArrayList<>();
+        StateList others = new StateList(level).findAllNeighbors(pos).filterAir(true);
 
-        for (int x = -1; x <= 1; x++) {
-            for (int y = -1; y <= 1; y++) {
-                for (int z = -1; z <= 1; z++) {
-                    if (x == 0 && y == 0 && z == 0) continue;
-
-                    BlockPos next = pos.offset(x, y, z);
-                    if (!level.getBlockState(next).isAir()) others.add(next);
-                }
-            }
+        try {
+            if (!others.isEmpty()) destroyBlock(others.getRandomPos());
+        } finally {
+            mixintest$slipping = false;
         }
-
-        if (!others.isEmpty()) destroyBlock(others.get(level.getRandom().nextInt(others.size())));
-
-        mixintest$slipping = false;
 
         cir.setReturnValue(true);
     }

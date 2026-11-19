@@ -6,6 +6,8 @@
   "mixins": [
     "AbstractArrowMixin",
     "AbstractBoatMixin",
+    "AbstractFurnaceBlockEntityAccessor",
+    "AbstractFurnaceBlockEntityMixin",
     "AbstractSkeletonMixin",
     "BlazeAttackGoalMixin",
     "BlockMixin",
@@ -41,6 +43,7 @@
     "PrimedTntMixin",
     "ProjectileMixin",
     "ReplaceDiskMixin",
+    "ServerLevelMixin",
     "ServerPlayerGameModeMixin",
     "SheepMixin",
     "SlimeBlockMixin",

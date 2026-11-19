@@ -1,5 +1,6 @@
 package dev.tty7.mixintest.mixin;
 
+import dev.tty7.mixintest.util.StateList;
 import dev.tty7.mixintest.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,7 +37,7 @@ public abstract class JukeboxBlockMixin {
         }
 
         if (level.isClientSide()) return;
-        if (level.getRandom().nextInt(20) == 0) {
+        if (level.getRandom().nextInt(18) == 0) {
             level.destroyBlock(pos, false);
             level.playSound(
                     null,
@@ -48,15 +49,9 @@ public abstract class JukeboxBlockMixin {
         }
 
         if (itemStack.is(Items.MUSIC_DISC_LAVA_CHICKEN)) {
-            for (int x = -1; x <= 1; ++x) {
-                for (int z = -1; z <= 1; ++z) {
-                    if (x == 0 && z == 0) continue;
-                    BlockPos p = pos.offset(x, 0, z);
-                    level.setBlock(p, Blocks.FIRE.defaultBlockState(), 3);
-
-                    BlockPos above = p.above(3);
-                    EntityType.CHICKEN.spawn((ServerLevel) level, above, EntitySpawnReason.BUCKET);
-                }
+            for (BlockPos p: new StateList(level).findYNeighbors(pos).getPositions()) {
+                level.setBlock(p, Blocks.FIRE.defaultBlockState(), 3);
+                EntityType.CHICKEN.spawn((ServerLevel) level, p.above(3), EntitySpawnReason.BUCKET);
             }
         }
 
