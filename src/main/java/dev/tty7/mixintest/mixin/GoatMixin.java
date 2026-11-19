@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Goat.class)
 public abstract class GoatMixin {
     @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true)
-    private void voiWololo(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
+    private void mixintest$voiWololo(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
         cir.setReturnValue(SoundEvents.EVOKER_PREPARE_WOLOLO);
     }
 }

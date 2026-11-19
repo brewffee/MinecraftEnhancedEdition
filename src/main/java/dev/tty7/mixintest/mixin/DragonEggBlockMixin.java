@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(DragonEggBlock.class)
 public abstract class DragonEggBlockMixin {
     @Inject(method = "useWithoutItem", at = @At("HEAD"))
-    private void teleport(BlockState state, @NotNull Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+    private void mixintest$teleport(BlockState state, @NotNull Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         WorldBorder worldBorder = level.getWorldBorder();
         RandomSource random = level.getRandom();
 

@@ -15,8 +15,4 @@ public interface DeadBoat {
     void mixintest$startDyin();
     boolean mixintest$willBDyin();
     void mixintest$setWillBDyin(boolean dyage);
-
-
-
-
 }

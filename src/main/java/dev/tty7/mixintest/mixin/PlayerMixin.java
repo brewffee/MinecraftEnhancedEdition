@@ -104,7 +104,7 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
     }
 
     @Inject(method = "getDestroySpeed", at = @At("RETURN"), cancellable = true)
-    private void tungItFast(BlockState state, CallbackInfoReturnable<Float> cir) {
+    private void mixintest$tungItFast(BlockState state, CallbackInfoReturnable<Float> cir) {
         Player player = (Player) (Object) this;
 
         if (player.getMainHandItem().is(Items.WOODEN_HOE)) {
@@ -113,7 +113,7 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
     }
 
     @Inject(method = "hasCorrectToolForDrops", at = @At("HEAD"), cancellable = true)
-    private void andTungItReliably(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+    private void mixintest$andTungItReliably(BlockState state, CallbackInfoReturnable<Boolean> cir) {
         Player player = (Player) (Object) this;
 
         if (player.getMainHandItem().is(Items.WOODEN_HOE)) {
@@ -122,7 +122,7 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
     }
 
     @ModifyVariable(method = "giveExperiencePoints", at = @At("HEAD"), argsOnly = true, name = "i")
-    private int theXpThatKillsYou(int i) {
+    private int mixintest$theXpThatKillsYou(int i) {
         System.out.println("modify xp");
 
         Player player = (Player) (Object) this;
@@ -142,33 +142,33 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
     }
 
     @Unique
-    private void playGold(float vol) {
+    private void mixintest$playGold(float vol) {
         Player player = (Player) (Object) this;
 
         if (player.getItemBySlot(EquipmentSlot.FEET).is(Items.GOLDEN_BOOTS)) {
             player.level().playSound(
-                    null,
-                    player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.BELL_BLOCK,
-                    SoundSource.BLOCKS,
-                    vol,
-                    0.8f + player.getRandom().nextFloat() * 0.4f
+                null,
+                player.getX(), player.getY(), player.getZ(),
+                SoundEvents.BELL_BLOCK,
+                SoundSource.BLOCKS,
+                vol,
+                0.8f + player.getRandom().nextFloat() * 0.4f
             );
         }
     }
 
     @Inject(method = "playStepSound", at = @At("HEAD"))
-    private void THETOUCHOFMIDAS(BlockPos onPos, BlockState onState, CallbackInfo ci) {
-        playGold(1);
+    private void mixintest$THETOUCHOFMIDAS(BlockPos onPos, BlockState onState, CallbackInfo ci) {
+        mixintest$playGold(1);
     }
 
     @Inject(method = "causeFallDamage", at = @At("HEAD"))
     private void boomg(double fallDistance, float damageModifier, DamageSource damageSource, CallbackInfoReturnable<Boolean> cir) {
-        playGold(0.4f + (float) fallDistance);
+        mixintest$playGold(0.4f + (float) fallDistance);
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void heLurks(CallbackInfo ci) {
+    private void mixintest$heLurks(CallbackInfo ci) {
         Player player = (Player) (Object) this;
 
         // milk
@@ -190,12 +190,12 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
                 double z = player.getZ() + player.getRandom().nextInt(9) - 4;
 
                 serverPlayer.level().playSound(
-                        null,
-                        x, y, z,
-                        SoundEvents.SCULK_CLICKING,
-                        SoundSource.BLOCKS,
-                        1f,
-                        0.8f + player.getRandom().nextFloat() * 0.4f
+                    null,
+                    x, y, z,
+                    SoundEvents.SCULK_CLICKING,
+                    SoundSource.BLOCKS,
+                    1f,
+                    0.8f + player.getRandom().nextFloat() * 0.4f
                 );
             }//1/160
         }

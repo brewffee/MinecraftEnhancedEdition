@@ -28,68 +28,64 @@ public abstract class ConfirmLinkScreenMixin {
     private @Nullable EditBox mixintest$answerEdit;
 
     @Unique
-    private static String problem;
+    private static String mixintest$problem;
 
     @Unique
-    private static int answer;
+    private static int mixintest$answer;
 
     @Unique
-    private static void genProblem() {
+    private static void mixintest$genProblem() {
         boolean multip = Util.random.nextBoolean();
 
         if (multip) {
-            int num1 = Util.random.nextInt(15);
-            int num2 = Util.random.nextInt(15);
-            answer = num1 * num2;
-            problem = num1 + " * " + num2;
+            int num1 = Util.random.nextInt(13);
+            int num2 = Util.random.nextInt(13);
+            mixintest$answer = num1 * num2;
+            mixintest$problem = num1 + " * " + num2;
         } else {
             int num1 = Util.random.nextInt(33);
             int num2 = Util.random.nextInt(33);
 
-            boolean add = Util.random.nextBoolean();
-            answer = add ? num1 + num2 : num1 - num2;
-            problem = num1 + (add ? " + " : " - ") + num2;
+            boolean addition = Util.random.nextBoolean();
+            mixintest$answer = addition ? num1 + num2 : num1 - num2;
+            mixintest$problem = num1 + (addition ? " + " : " - ") + num2;
         }
 
         // extra a/s op
         if (Util.random.nextBoolean()) {
             int num = Util.random.nextInt(33);
 
-            boolean add = Util.random.nextBoolean();
-            answer += (add ? num : -num);
-            problem += (add ? " + " : " - ") + num;
+            boolean addition = Util.random.nextBoolean();
+            mixintest$answer += (addition ? num : -num);
+            mixintest$problem += (addition ? " + " : " - ") + num;
         }
 
-        System.out.println("gennd prob " + problem + " = " + answer);
+        System.out.println("gennd prob " + mixintest$problem + " = " + mixintest$answer);
     }
 
     @ModifyVariable(
-            method = "<init>(Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;Ljava/lang/String;Z)V",
-            at = @At("HEAD"),
-            argsOnly = true,
-            name = "url"
+        method = "<init>(Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;Ljava/lang/String;Z)V",
+        at = @At("HEAD"), argsOnly = true, name = "url"
     )
-    private static @NotNull String showProblem(String url) {
+    private static @NotNull String mixintest$showProblem(String url) {
         mixintest$lookingForPenis = Objects.equals(url, "penis penis penis");
-        genProblem();
-        return problem;
+        mixintest$genProblem();
+        return mixintest$problem;
     }
 
     @Inject(method = "confirmMessage(Z)Lnet/minecraft/network/chat/MutableComponent;", at = @At("HEAD"), cancellable = true)
-    private static void setConfirm(boolean trusted, CallbackInfoReturnable<MutableComponent> cir) {
+    private static void mixintest$setConfirm(boolean trusted, CallbackInfoReturnable<MutableComponent> cir) {
         if (!mixintest$lookingForPenis) return;
-        cir.setReturnValue(
-            Component.literal("Just to prove you are a player, please answer the following math challenge:")
-        );
+        cir.setReturnValue(Component.literal("Just to prove you are a player, please answer the following math challenge:"));
     }
 
     @Inject(method = "addAdditionalText", at = @At("HEAD"), cancellable = true)
-    private void n(@NotNull CallbackInfo ci) {
+    private void mixintest$hideAddText(@NotNull CallbackInfo ci) {
         ci.cancel();
     }
 
     @Inject(method = "addButtons", at = @At("HEAD"), cancellable = true)
-    private void addButtons(LinearLayout buttonLayout, CallbackInfo ci) {
+    private void mixintest$addButtons(LinearLayout buttonLayout, CallbackInfo ci) {
         if (!mixintest$lookingForPenis) return;
         mixintest$lookingForPenis = false;
 
@@ -102,14 +98,13 @@ public abstract class ConfirmLinkScreenMixin {
 
         buttonLayout.addChild(Button.builder(Component.translatable("gui.ok"), _ -> {
             String value = mixintest$answerEdit.getValue();
-            //System.out.println("prob: " + problem + " ans: " + answer + " entered: " + value);
             int given = Integer.MAX_VALUE;
 
             try {
                 given = Integer.parseInt(value);
             } catch (Exception _) {}
 
-            cs.mixintest$cb().accept(!value.isEmpty() && given == answer);
+            cs.mixintest$cb().accept(!value.isEmpty() && given == mixintest$answer);
         }).width(32).build());
 
         ci.cancel();

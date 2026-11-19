@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Mixin(ThrowableProjectile.class)
 public abstract class ThrownProjectileMixin {
     @ModifyConstant(method = "getDefaultGravity", constant = @Constant(doubleValue = 0.03))
-    private double nograv(double constant) {
+    private double mixintest$nograv(double constant) {
         ThrowableProjectile proj = (ThrowableProjectile) (Object) this;
         if (proj instanceof ThrownEnderpearl && proj.spawnReason() != EntitySpawnReason.BUCKET) return 0;
         else return proj.getRandom().nextDouble() * 0.1;

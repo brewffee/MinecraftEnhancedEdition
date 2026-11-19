@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(CrossbowItem.class)
 public abstract class CrossbowItemMixin {
     @Inject(method = "getChargeDuration", at = @At("HEAD"), cancellable = true)
-    private static void charge(ItemStack crossbow, LivingEntity user, @NotNull CallbackInfoReturnable<Integer> cir) {
+    private static void mixintest$instaCharge(ItemStack crossbow, LivingEntity user, @NotNull CallbackInfoReturnable<Integer> cir) {
         cir.setReturnValue(0);
     }
 }

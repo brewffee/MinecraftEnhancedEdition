@@ -22,26 +22,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PortalShape.class)
 public abstract class PortalShapeMixin implements MultiPortal {
-    @Shadow
-    @Final
+    @Shadow @Final
     private int height;
 
-    @Shadow
-    @Final
+    @Shadow @Final
     private int width;
 
-    @Shadow
-    @Final
+    @Shadow @Final
     private BlockPos bottomLeft;
 
-    @Shadow
-    @Final
+    @Shadow @Final
     private Direction rightDir;
 
     @Redirect(
             method = { "getDistanceUntilEdgeAboveFrame", "getDistanceUntilTop", "hasTopFrame" },
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockBehaviour$StatePredicate;test(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z")
-    ) private static boolean multiPortal(@NotNull BlockBehaviour.StatePredicate p, BlockState state, BlockGetter level, BlockPos pos) {
+    ) private static boolean mixintest$multiPortal(@NotNull BlockBehaviour.StatePredicate p, BlockState state, BlockGetter level, BlockPos pos) {
         return p.test(state, level, pos) || state.is(Blocks.GLOWSTONE);
     }
 
@@ -77,7 +73,7 @@ public abstract class PortalShapeMixin implements MultiPortal {
     }
 
     @Inject(method = "createPortalBlocks", at = @At("HEAD"), cancellable = true)
-    private void makePortal(@NotNull LevelAccessor level, CallbackInfo ci) {
+    private void mixintest$makePortal(@NotNull LevelAccessor level, CallbackInfo ci) {
         if (level.isClientSide()) return;
         PortalType type = this.mixintest$getType(level);
 

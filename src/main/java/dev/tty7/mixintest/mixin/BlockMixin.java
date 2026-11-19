@@ -26,7 +26,7 @@ public abstract class BlockMixin {
     private static final ThreadLocal<Boolean> mixintest$vanillaCall = ThreadLocal.withInitial(() -> false);
 
     @Unique
-    private static ItemStack getLogType(Block block) {
+    private static ItemStack mixintest$getLogType(Block block) {
         if (block == Blocks.OAK_LEAVES)         return new ItemStack(Items.OAK_LOG);
         if (block == Blocks.SPRUCE_LEAVES)      return new ItemStack(Items.SPRUCE_LOG);
         if (block == Blocks.BIRCH_LEAVES)       return new ItemStack(Items.BIRCH_LOG);
@@ -43,7 +43,7 @@ public abstract class BlockMixin {
     }
 
     @Unique
-    private static Block getLeafeType(Block block) {
+    private static Block mixintest$getLeafeType(Block block) {
         if (block == Blocks.OAK_LOG)        return Blocks.OAK_LEAVES;
         if (block == Blocks.SPRUCE_LOG)     return Blocks.SPRUCE_LEAVES;
         if (block == Blocks.BIRCH_LOG)      return Blocks.BIRCH_LEAVES;
@@ -61,18 +61,18 @@ public abstract class BlockMixin {
 
 
     @Inject(method = "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemInstance;)Ljava/util/List;", at = @At("RETURN"), cancellable = true)
-    private static void sureMan(BlockState state, ServerLevel level, BlockPos pos, @Nullable BlockEntity blockEntity, @Nullable Entity breaker, ItemInstance tool, CallbackInfoReturnable<List<ItemStack>> cir) {
+    private static void mixintest$sureMan(BlockState state, ServerLevel level, BlockPos pos, @Nullable BlockEntity blockEntity, @Nullable Entity breaker, ItemInstance tool, CallbackInfoReturnable<List<ItemStack>> cir) {
         if (mixintest$vanillaCall.get()) return;
         Block block = state.getBlock();
 
         if (state.is(BlockTags.LEAVES) || state.is(BlockTags.WART_BLOCKS)) {
-            ItemStack log = getLogType(block);
+            ItemStack log = mixintest$getLogType(block);
 
             if (!log.isEmpty()) {
                 cir.setReturnValue(List.of(log));
             }
         } else if (state.is(BlockTags.LOGS)) {
-            Block leaves = getLeafeType(block);
+            Block leaves = mixintest$getLeafeType(block);
 
             if (leaves != Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS) {
                 mixintest$vanillaCall.set(true);

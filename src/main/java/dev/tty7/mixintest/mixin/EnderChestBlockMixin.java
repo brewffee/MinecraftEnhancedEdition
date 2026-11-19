@@ -25,16 +25,16 @@ public abstract class EnderChestBlockMixin {
     private boolean mixintest$openingThatMan = false;
 
     @Inject(method = "useWithoutItem", at = @At("HEAD"), cancellable = true)
-    private void boom(BlockState state, @NotNull Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+    private void mixintest$boom(BlockState state, @NotNull Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         if (level.isClientSide() || mixintest$openingThatMan) return;
         ServerLevel serverLevel = (ServerLevel) level;
 
         boolean succeeded = false;
         for (int i = 0; i < 32; ++i) {
             BlockPos dest = pos.offset(
-                    serverLevel.getRandom().nextInt(32 + 1) - 16,
-                    serverLevel.getRandom().nextInt(16 + 1) - 8,
-                    serverLevel.getRandom().nextInt(32 + 1) - 16
+                serverLevel.getRandom().nextInt(32 + 1) - 16,
+                serverLevel.getRandom().nextInt(16 + 1) - 8,
+                serverLevel.getRandom().nextInt(32 + 1) - 16
             );
 
             BlockPos below = dest.below();
@@ -45,20 +45,20 @@ public abstract class EnderChestBlockMixin {
                     serverLevel.removeBlock(pos, false);
 
                     serverLevel.sendParticles(
-                            ParticleTypes.PORTAL,
-                            pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                            12,
-                            0.6, 0.6, 0.6,
-                            0
+                        ParticleTypes.PORTAL,
+                        pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        12,
+                        0.6, 0.6, 0.6,
+                        0
                     );
 
                     serverLevel.playSound(null, dest, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0f, 1.0f);
 
                     BlockHitResult newHit = new BlockHitResult(
-                            Vec3.atCenterOf(dest),
-                            hitResult.getDirection(),
-                            dest,
-                            hitResult.isInside()
+                        Vec3.atCenterOf(dest),
+                        hitResult.getDirection(),
+                        dest,
+                        hitResult.isInside()
                     );
 
                     mixintest$openingThatMan = true;

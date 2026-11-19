@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AbstractSkeleton.class)
 public abstract class AbstractSkeletonMixin {
     @Inject(method = "finalizeSpawn", at = @At("HEAD"))
-    private void thisIsMyTrueStrength(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+    private void mixintest$thisIsMyTrueStrength(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         AbstractSkeleton abstractSkeleton = (AbstractSkeleton) (Object) this;
 
         if (abstractSkeleton.getType() == EntityType.SKELETON && (spawnReason == EntitySpawnReason.NATURAL || spawnReason == EntitySpawnReason.SPAWN_ITEM_USE)) {
@@ -41,7 +41,7 @@ public abstract class AbstractSkeletonMixin {
     protected abstract AbstractArrow getArrow(ItemStack projectile, float power, ItemStack firingWeapon);
 
     @Inject(method = "performRangedAttack", at = @At("HEAD"), cancellable = true)
-    private void splitShotRicochetMeta(LivingEntity target, float power, CallbackInfo ci) {
+    private void mixintest$splitShotRicochetMeta(LivingEntity target, float power, CallbackInfo ci) {
         AbstractSkeleton skeleton = (AbstractSkeleton) (Object) this;
         if (!skeleton.entityTags().contains(FunnyGuy.ID) || skeleton.level().isClientSide()) return;
 
@@ -91,12 +91,12 @@ public abstract class AbstractSkeletonMixin {
     }
 
     @Inject(method = "getAttackInterval", at = @At("RETURN"), cancellable = true)
-    private void fireRateBonus(@NotNull CallbackInfoReturnable<Integer> cir) {
+    private void mixintest$fireRateBonus(@NotNull CallbackInfoReturnable<Integer> cir) {
         cir.setReturnValue(4);
     }
 
     @Inject(method = "getHardAttackInterval", at = @At("RETURN"), cancellable = true)
-    private void fireRateBonusTwo(@NotNull CallbackInfoReturnable<Integer> cir) {
+    private void mixintest$fireRateBonusTwo(@NotNull CallbackInfoReturnable<Integer> cir) {
         cir.setReturnValue(1);
     }
 }

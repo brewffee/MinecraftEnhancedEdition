@@ -19,24 +19,24 @@ public abstract class EyeOfEnderMixin {
     private int life;
 
     @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 0.25))
-    private double infinityMovemenrt(double constant) {
+    private double mixintest$infinityMovemenrt(double constant) {
         return 0.01;
     }
 
     @ModifyConstant(method = "updateDeltaMovement", constant = @Constant(doubleValue = 1.0, ordinal = 0))
-    private static double upd(double constant) {
+    private static double mixintest$upd(double constant) {
         return 23;
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
-    private void boomBoomBoom(CallbackInfo ci) {
+    private void mixintest$boomBoomBoom(CallbackInfo ci) {
         EyeOfEnder eye = (EyeOfEnder) (Object) this;
 
         Vec3 movement = eye.getDeltaMovement();
         eye.setDeltaMovement(
-                movement.x + (movement.x/3),
-                movement.y,
-                movement.z + (movement.z/3)
+            movement.x + (movement.x/3),
+            movement.y,
+            movement.z + (movement.z/3)
         );
 
         if (eye.level().isClientSide()) return;

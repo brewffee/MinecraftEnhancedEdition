@@ -20,7 +20,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gamerules.GameRules;
 
 public class Mixintest implements ModInitializer {
-
     @Override
     public void onInitialize() {
         System.out.println("FUCL!");

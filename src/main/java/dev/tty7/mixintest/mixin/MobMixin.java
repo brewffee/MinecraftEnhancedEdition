@@ -19,30 +19,28 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Mob.class)
 public abstract class MobMixin {
-    // converts to wither on spawn
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
-    private void thisIsMyTrueStrength(CallbackInfo ci) {
+    private void mixintest$thisIsMyTrueStrength(CallbackInfo ci) {
         Mob mob = (Mob) (Object) this;
         if (mob.level().isClientSide()) return;
 
         if (mob instanceof Skeleton skeleton && skeleton.entityTags().contains("marked_for_death")) {
             System.out.println("gonna become death");
 
-            becomeDeath(skeleton);
+            mixintest$becomeDeath(skeleton);
             ci.cancel();
         }
 
         if (mob instanceof WitherSkeleton skeleton && skeleton.entityTags().contains("marked_for_life")) {
             System.out.println("gonna become life");
 
-            becomeLife(skeleton);
+            mixintest$becomeLife(skeleton);
             ci.cancel();
         }
     }
 
-
     @Unique
-    private void becomeDeath(@NotNull Skeleton skeleton) {
+    private void mixintest$becomeDeath(@NotNull Skeleton skeleton) {
         skeleton.entityTags().remove("marked_for_death");
         System.out.println("becoming death");
 
@@ -59,7 +57,7 @@ public abstract class MobMixin {
     }
 
     @Unique
-    private void becomeLife(@NotNull WitherSkeleton skeleton) {
+    private void mixintest$becomeLife(@NotNull WitherSkeleton skeleton) {
         skeleton.entityTags().remove("marked_for_life");
         System.out.println("becoming life");
 

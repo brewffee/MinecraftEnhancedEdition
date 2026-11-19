@@ -17,7 +17,7 @@ public abstract class CombatTrackerMixin {
     abstract LivingEntity mixintest$getMob();
 
     @Inject(method = "getDeathMessage", at = @At("HEAD"), cancellable = true)
-    private void oops(CallbackInfoReturnable<Component> cir) {
+    private void mixintest$oops(CallbackInfoReturnable<Component> cir) {
         LivingEntity entity = mixintest$getMob();
 
         if (entity instanceof Player player && ((FakeDrowning) player).mixintest$isDefinitelyIsFakingThatShit()) {

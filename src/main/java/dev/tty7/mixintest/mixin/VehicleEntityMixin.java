@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(VehicleEntity.class)
 public abstract class VehicleEntityMixin {
     @Inject(method = "hurtServer", at = @At("HEAD"))
-    private void getHurter(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+    private void mixintest$getHurter(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
         VehicleEntity vehicle = (VehicleEntity) (Object) this;
         if (!(vehicle instanceof AbstractBoat boat) || !(source.getEntity() instanceof Player player)) return;
         DeadBoat deadBoat = (DeadBoat) boat;
@@ -24,7 +24,7 @@ public abstract class VehicleEntityMixin {
     }
 
     @Inject(method = "destroy(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/Item;)V", at = @At("HEAD"), cancellable = true)
-    private void cheatdeath(ServerLevel level, Item dropItem, CallbackInfo ci) {
+    private void mixintest$cheatDeath(ServerLevel level, Item dropItem, CallbackInfo ci) {
         VehicleEntity vehicle = (VehicleEntity) (Object) this;
         if (!(vehicle instanceof AbstractBoat boat)) return;
 

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(MusicManager.class)
 public abstract class MusicManagerMixin {
     @ModifyVariable(method = "tick", at = @At("STORE"), name = "music")
-    private Music wrongSide(Music music) {
+    private Music mixintest$wrongSide(Music music) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || music == null) return music;
 

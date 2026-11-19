@@ -128,8 +128,6 @@ public abstract class AbstractBoatMixin implements DeadBoat {
 
         if (!boat.level().isClientSide()) {
             if (age == 1) {
-                // dragon 1028
-                //boat.level().globalLevelEvent(1028, boat.blockPosition(), 0);
                 boat.level().playSound(
                     null,
                     boat.blockPosition(),
@@ -140,13 +138,10 @@ public abstract class AbstractBoatMixin implements DeadBoat {
 
                 if (deadBoat.mixintest$getHurter() instanceof ServerPlayer hurter) {
                     Component challengeName = Component.literal("[Free the Sea]")
-                            .withStyle(
-                                    Style.EMPTY.withColor(
-                                            AdvancementType.CHALLENGE.getChatColor()
-                                    ).withHoverEvent(
-                                            new HoverEvent.ShowText(Component.literal("Good luck (of the sea)"))
-                                    )
-                            );
+                        .withStyle(
+                            Style.EMPTY.withColor(AdvancementType.CHALLENGE.getChatColor())
+                                .withHoverEvent(new HoverEvent.ShowText(Component.literal("Good luck (of the sea)")))
+                        );
 
                     Component announcement = Component.translatable("chat.type.advancement.challenge", hurter.getDisplayName(), challengeName);
 
@@ -154,14 +149,14 @@ public abstract class AbstractBoatMixin implements DeadBoat {
                         boat.level().getServer().getPlayerList().broadcastSystemMessage(announcement, false);
                     } finally {
                         hurter.connection.send(new ClientboundSoundPacket(
-                                Holder.direct(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE),
-                                SoundSource.MASTER,
-                                hurter.getX(),
-                                hurter.getY(),
-                                hurter.getZ(),
-                                1.0F,
-                                1.0F,
-                                hurter.getRandom().nextLong()
+                            Holder.direct(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE),
+                            SoundSource.MASTER,
+                            hurter.getX(),
+                            hurter.getY(),
+                            hurter.getZ(),
+                            1.0F,
+                            1.0F,
+                            hurter.getRandom().nextLong()
                         ));
                     }
                 }
@@ -193,9 +188,9 @@ public abstract class AbstractBoatMixin implements DeadBoat {
             double z = boat.getZ() + (boat.getRandom().nextDouble() - 0.5) * 8;
 
             boat.level().addParticle(
-                    net.minecraft.core.particles.ParticleTypes.EXPLOSION,
-                    x, y, z,
-                    0, 0, 0
+                net.minecraft.core.particles.ParticleTypes.EXPLOSION,
+                x, y, z,
+                0, 0, 0
             );
         }
     }

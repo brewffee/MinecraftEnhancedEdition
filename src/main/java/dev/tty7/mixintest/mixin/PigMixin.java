@@ -27,39 +27,38 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Pig.class)
 public abstract class PigMixin {
     @Unique
-    private static boolean isValidPlayerTarget(final LivingEntity target) {
+    private static boolean mixintest$isValidPlayerTarget(final LivingEntity target) {
         return target instanceof Player player && !player.isCreative() && !player.isSpectator() && player.level().getDifficulty() != Difficulty.PEACEFUL;
     }
 
     @Unique
-    private boolean isAngryAt(final LivingEntity entity, final ServerLevel level) {
+    private boolean mixintest$isAngryAt(final LivingEntity entity, final ServerLevel level) {
         Pig pig = (Pig) (Object) this;
-        return (isValidPlayerTarget(entity) && entity == pig.getLastAttacker());
+        return (mixintest$isValidPlayerTarget(entity) && entity == pig.getLastAttacker());
     }
 
     @Inject(method = "registerGoals", at = @At("HEAD"), cancellable = true)
-    private void imAngryAsFuck(@NotNull CallbackInfo ci) {
+    private void mixintest$imAngryAsFuck(@NotNull CallbackInfo ci) {
         Pig pig = (Pig) (Object) this;
         MobAccessor mob = (MobAccessor) pig;
 
-        mob.goalSelector().addGoal(8, new LookAtPlayerGoal(pig, Player.class, 8.0F));
-        mob.goalSelector().addGoal(8, new RandomLookAroundGoal(pig));
-        mob.goalSelector().addGoal(3, new MeleeAttackGoal(pig, 1.0, false));
-        mob.goalSelector().addGoal(7, new WaterAvoidingRandomStrollGoal(pig, 1.0));
+        mob.mixintest$goalSelector().addGoal(8, new LookAtPlayerGoal(pig, Player.class, 8.0F));
+        mob.mixintest$goalSelector().addGoal(8, new RandomLookAroundGoal(pig));
+        mob.mixintest$goalSelector().addGoal(3, new MeleeAttackGoal(pig, 1.0, false));
+        mob.mixintest$goalSelector().addGoal(7, new WaterAvoidingRandomStrollGoal(pig, 1.0));
 
-        mob.targetSelector().addGoal(1, new HurtByTargetGoal(pig).setAlertOthers());
-        mob.targetSelector().addGoal(3, new NearestAttackableTargetGoal<>(pig, AbstractVillager.class, false));
-        mob.targetSelector().addGoal(3, new NearestAttackableTargetGoal<>(pig, IronGolem.class, true));
-        mob.targetSelector().addGoal(5, new NearestAttackableTargetGoal<>(pig, Turtle.class, 10, true, false, Turtle.BABY_ON_LAND_SELECTOR));
+        mob.mixintest$targetSelector().addGoal(1, new HurtByTargetGoal(pig).setAlertOthers());
+        mob.mixintest$targetSelector().addGoal(3, new NearestAttackableTargetGoal<>(pig, AbstractVillager.class, false));
+        mob.mixintest$targetSelector().addGoal(3, new NearestAttackableTargetGoal<>(pig, IronGolem.class, true));
+        mob.mixintest$targetSelector().addGoal(5, new NearestAttackableTargetGoal<>(pig, Turtle.class, 10, true, false, Turtle.BABY_ON_LAND_SELECTOR));
 
-        //
-        mob.targetSelector().addGoal(2, new NearestAttackableTargetGoal<>(pig, Player.class, 10, true, false, this::isAngryAt));
+        mob.mixintest$targetSelector().addGoal(2, new NearestAttackableTargetGoal<>(pig, Player.class, 10, true, false, this::mixintest$isAngryAt));
 
         ci.cancel();
     }
 
     @Inject(method = "createAttributes", at = @At("RETURN"))
-    private static void gotHands(@NotNull CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-        cir.getReturnValue().add(Attributes.ATTACK_DAMAGE, 4.0);
+    private static void mixintest$gotHands(@NotNull CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+        cir.getReturnValue().add(Attributes.ATTACK_DAMAGE, 3.5);
     }
 }

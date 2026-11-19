@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Spider.class)
 public abstract class SpiderMixin {
     @Inject(method = "finalizeSpawn", at = @At("TAIL"), cancellable = true)
-    private void spawnTheDemons(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+    private void mixintest$spawnTheDemons(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         Spider spider = (Spider) (Object) this;
         if (spider.getRandom().nextInt(5) == 0) {
             CaveSpider demon = EntityType.CAVE_SPIDER.create(spider.level(), EntitySpawnReason.BUCKET);
@@ -34,21 +34,21 @@ public abstract class SpiderMixin {
     }
 
     @Inject(method = "isClimbing", at = @At("HEAD"), cancellable = true)
-    public void isClimbing(@NotNull CallbackInfoReturnable<Boolean> cir) {
+    public void mixintest$isClimbing(@NotNull CallbackInfoReturnable<Boolean> cir) {
         Spider spider = (Spider) (Object) this;
         if (spider instanceof CaveSpider) return;
         cir.setReturnValue(false);
     }
 
     @Inject(method = "setClimbing", at = @At("HEAD"), cancellable = true)
-    public void noClimb(boolean value, @NotNull CallbackInfo ci) {
+    public void mixintest$noClimb(boolean value, @NotNull CallbackInfo ci) {
         Spider spider = (Spider) (Object) this;
         if (spider instanceof CaveSpider) return;
         ci.cancel();
     }
 
     @Inject(method = "createAttributes", at = @At("RETURN"))
-    private static void weew(@NotNull CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+    private static void mixintest$weew(@NotNull CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
        cir.getReturnValue().add(Attributes.MOVEMENT_SPEED, 0.6F);
     }
 }

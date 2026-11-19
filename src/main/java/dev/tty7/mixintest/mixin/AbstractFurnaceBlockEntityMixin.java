@@ -17,7 +17,7 @@ public abstract class AbstractFurnaceBlockEntityMixin {
     @Inject(method = "serverTick", at = @At("HEAD"))
     private static void burnItAll(ServerLevel level, BlockPos pos, BlockState state, @NotNull AbstractFurnaceBlockEntity entity, CallbackInfo ci) {
         AbstractFurnaceBlockEntityAccessor furnace = (AbstractFurnaceBlockEntityAccessor) entity;
-        if (furnace.litTimeRemaining() > 0 && level.getRandom().nextInt(128) == 0) {
+        if (furnace.mixintest$litTimeRemaining() > 0 && level.getRandom().nextInt(128) == 0) {
             BlockPos p = new StateList(level).findAllNeighbors(pos).filterAir().filterGrounded().getRandomPos();
             level.setBlock(p, Blocks.FIRE.defaultBlockState(), 3);
         }

@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Consumable.class)
 public abstract class ConsumableMixin {
     @Inject(method = "onConsume", at = @At("HEAD"))
-    private void lactoseIntolderants(@NotNull Level level, LivingEntity user, @NotNull ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+    private void mixintest$lactoseIntolderants(@NotNull Level level, LivingEntity user, @NotNull ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
         if (stack.is(Items.MILK_BUCKET)) {
             System.out.println("diddrank");
 
@@ -28,7 +28,7 @@ public abstract class ConsumableMixin {
     }
 
     @Inject(method = "onConsume", at = @At("HEAD"))
-    private void threeDayBlindingStew(@NotNull Level level, LivingEntity user, @NotNull ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+    private void mixintest$threeDayBlindingStew(@NotNull Level level, LivingEntity user, @NotNull ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
         if (Groups.STEWS.contains(stack.getItem())) {
             user.addEffect(new MobEffectInstance(MobEffects.HUNGER, 120, 4));
             user.addEffect(new MobEffectInstance(MobEffects.POISON, 180, 1));

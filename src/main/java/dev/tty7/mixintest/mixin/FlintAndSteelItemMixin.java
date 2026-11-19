@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(FlintAndSteelItem.class)
 public abstract class FlintAndSteelItemMixin {
     @ModifyVariable(method = "useOn", at = @At("STORE"), name = "pos")
-    private @NotNull BlockPos liarLiar(BlockPos pos, @Local(name = "player") @NotNull Player player) {
+    private @NotNull BlockPos mixintest$liarLiar(BlockPos pos, @Local(name = "player") @NotNull Player player) {
         return player.getOnPos();
     }
 }

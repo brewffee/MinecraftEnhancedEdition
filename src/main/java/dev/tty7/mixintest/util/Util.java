@@ -29,17 +29,17 @@ public class Util {
 
     public static void windCharge(@NotNull Entity source, @NotNull Vec3 pos, float factor) {
         source.level().explode(
-                source,
-                null,
-                AbstractWindCharge.EXPLOSION_DAMAGE_CALCULATOR,
-                pos.x(), pos.y(), pos.z(),
-                factor,
-                false,
-                Level.ExplosionInteraction.TRIGGER,
-                ParticleTypes.GUST_EMITTER_SMALL,
-                ParticleTypes.GUST_EMITTER_LARGE,
-                WeightedList.of(),
-                SoundEvents.WIND_CHARGE_BURST
+            source,
+            null,
+            AbstractWindCharge.EXPLOSION_DAMAGE_CALCULATOR,
+            pos.x(), pos.y(), pos.z(),
+            factor,
+            false,
+            Level.ExplosionInteraction.TRIGGER,
+            ParticleTypes.GUST_EMITTER_SMALL,
+            ParticleTypes.GUST_EMITTER_LARGE,
+            WeightedList.of(),
+            SoundEvents.WIND_CHARGE_BURST
         );
     }
 
@@ -57,7 +57,7 @@ public class Util {
 
     public static void explode(@NotNull Entity source, float factor) {
         source.level().explode(
-                source, source.getX(), source.getY(), source.getZ(), factor, Level.ExplosionInteraction.TNT
+            source, source.getX(), source.getY(), source.getZ(), factor, Level.ExplosionInteraction.TNT
         );
     }
 

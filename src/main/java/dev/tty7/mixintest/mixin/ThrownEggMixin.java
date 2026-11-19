@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ThrownEgg.class)
 public abstract class ThrownEggMixin {
     @Unique
-    private EntityType<?> spawnABeast(@NotNull ThrownEgg egg) {
+    private EntityType<?> mixintest$spawnABeast(@NotNull ThrownEgg egg) {
         EntityType<?> entity = Groups.ALL_ENTITIES.get(egg.getRandom().nextInt(Groups.ALL_ENTITIES.size()));
         if (Groups.FOR_BIDEN.contains(entity)) return EntityType.HORSE;
         return entity;
@@ -28,7 +28,7 @@ public abstract class ThrownEggMixin {
     @Inject(method = "onHit", at = @At("HEAD"), cancellable = true)
     private void surprise(HitResult hitResult, CallbackInfo ci) {
         ThrownEgg egg = (ThrownEgg) (Object) this;
-        Entity entity = spawnABeast(egg).create(egg.level(), EntitySpawnReason.BUCKET);
+        Entity entity = mixintest$spawnABeast(egg).create(egg.level(), EntitySpawnReason.BUCKET);
         if (entity != null) {
             if (entity instanceof AgeableMob) ((AgeableMob) entity).setAge(egg.getRandom().nextInt(48001) - 24000);
             if (entity instanceof Projectile proj) proj.setOwner(egg.getOwner());

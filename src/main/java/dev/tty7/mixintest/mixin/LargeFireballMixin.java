@@ -17,7 +17,7 @@ public abstract class LargeFireballMixin {
     private int explosionPower;
 
     @Inject(method = "<init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;I)V", at = @At("TAIL"))
-    private void boomBoomBoom(Level level, LivingEntity mob, Vec3 direction, int explosionPower, CallbackInfo ci) {
+    private void mixintest$boomBoomBoom(Level level, LivingEntity mob, Vec3 direction, int explosionPower, CallbackInfo ci) {
         if (!(mob instanceof Ghast)) return;
         this.explosionPower = 10;
     }

@@ -11,12 +11,12 @@ public abstract class LoadingOverlayMixin {
     @ModifyExpressionValue(
         method = "extractProgressBar",
         at = @At(
-                value = "FIELD",
-                target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;currentProgress:F",
-                opcode = Opcodes.GETFIELD
+            value = "FIELD",
+            target = "Lnet/minecraft/client/gui/screens/LoadingOverlay;currentProgress:F",
+            opcode = Opcodes.GETFIELD
         )
     )
-    private float loadCorrectly(float original) {
+    private float mixintest$loadCorrectly(float original) {
         return 1 - original;
     }
 }

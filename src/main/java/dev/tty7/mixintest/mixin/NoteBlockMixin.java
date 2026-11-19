@@ -15,8 +15,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(NoteBlock.class)
 public abstract class NoteBlockMixin {
     @ModifyVariable(method = "triggerEvent", at = @At(value = "STORE"), name = "soundEvent")
-    private @NotNull Holder<@NotNull SoundEvent> nse(Holder<@NotNull SoundEvent> soundEvent, @Local(argsOnly = true, name = "level") @NotNull Level level) {
-        //if (!level.isClientSide()) return soundEvent;
+    private @NotNull Holder<@NotNull SoundEvent> mixintest$nse(Holder<@NotNull SoundEvent> soundEvent, @Local(argsOnly = true, name = "level") @NotNull Level level) {
         Holder<@NotNull SoundEvent> randomSound;
 
         do {

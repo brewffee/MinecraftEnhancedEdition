@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(PrimedTnt.class)
 public abstract class PrimedTntMixin {
     @Inject(method = "explode", at = @At("HEAD"), cancellable = true)
-    private void moreEfficientBombs(CallbackInfo ci) {
+    private void mixintest$moreEfficientBombs(CallbackInfo ci) {
         PrimedTnt tnt = (PrimedTnt) (Object) this;
         if (tnt.level().isClientSide()) return;
 

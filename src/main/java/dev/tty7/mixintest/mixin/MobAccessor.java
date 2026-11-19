@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(Mob.class)
 public interface MobAccessor {
     @Accessor("goalSelector")
-    GoalSelector goalSelector();
+    GoalSelector mixintest$goalSelector();
 
     @Accessor("targetSelector")
-    GoalSelector targetSelector();
+    GoalSelector mixintest$targetSelector();
 }

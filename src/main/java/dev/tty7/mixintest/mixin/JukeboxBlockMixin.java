@@ -31,19 +31,18 @@ import static net.minecraft.world.level.block.JukeboxBlock.HAS_RECORD;
 @Mixin(JukeboxBlock.class)
 public abstract class JukeboxBlockMixin {
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
-    private void brokenAssCD(ItemStack itemStack, @NotNull BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-        if (state.getValue(HAS_RECORD)) {
-           cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);
-        }
+    private void mixintest$brokenAssCD(ItemStack itemStack, @NotNull BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+        if (state.getValue(HAS_RECORD)) cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);
+
 
         if (level.isClientSide()) return;
         if (level.getRandom().nextInt(18) == 0) {
             level.destroyBlock(pos, false);
             level.playSound(
-                    null,
-                    pos.getX(), pos.getY(), pos.getZ(),
-                    SoundEvents.AMBIENT_CAVE, SoundSource.BLOCKS,
-                    1.5f, 0.8f + player.getRandom().nextFloat() * 0.4f
+                null,
+                pos.getX(), pos.getY(), pos.getZ(),
+                SoundEvents.AMBIENT_CAVE, SoundSource.BLOCKS,
+                1.5f, 0.8f + player.getRandom().nextFloat() * 0.4f
             );
             Util.explode(level, pos);
         }

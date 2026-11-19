@@ -16,9 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Sheep.class)
 public abstract class SheepMixin {
     @Inject(method = "shear", at = @At("HEAD"), cancellable = true)
-    private void shawarma(@NotNull ServerLevel level, SoundSource soundSource, ItemStack tool, CallbackInfo ci) {
+    private void mixintest$shawarma(@NotNull ServerLevel level, SoundSource soundSource, ItemStack tool, CallbackInfo ci) {
         Sheep sheep = (Sheep) (Object) this;
-        level.playSound(null, sheep, SoundEvents.SHEEP_SHEAR, soundSource, 1.0F, 1.0F);
+        sheep.playSound(SoundEvents.SHEEP_SHEAR);
 
         for (int i = 0; i < sheep.getRandom().nextInt(1, 4); i++) {
             ItemEntity entity = sheep.spawnAtLocation(level, new ItemStack(Items.MUTTON), 1.0F);

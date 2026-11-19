@@ -15,8 +15,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @Mixin(Gui.class)
 public abstract class GuiMixin {
-    @Shadow
-    @Final
+    @Shadow @Final
     private static Identifier HOTBAR_OFFHAND_RIGHT_SPRITE;
 
     @ModifyExpressionValue(
@@ -27,28 +26,28 @@ public abstract class GuiMixin {
             opcode = Opcodes.GETSTATIC
         )
     )
-    private Identifier swaphands(Identifier original) {
+    private Identifier mixintest$swapHands(Identifier original) {
         Minecraft mc = Minecraft.getInstance();
         return mc.options.mainHand().get() == HumanoidArm.RIGHT ? HOTBAR_OFFHAND_RIGHT_SPRITE : original;
     }
 
     @ModifyConstant(method = "extractItemHotbar", constant = @Constant(intValue = 91, ordinal = 3))
-    private int swapLSprite(int constant) {
+    private int mixintest$swapLSprite(int constant) {
         return -120;
     }
 
     @ModifyConstant(method = "extractItemHotbar", constant = @Constant(intValue = 91, ordinal = 4))
-    private int swapRSprite(int constant) {
+    private int mixintest$swapRSprite(int constant) {
         return -129;
     }
 
     @ModifyConstant(method = "extractItemHotbar", constant = @Constant(intValue = 91, ordinal = 5))
-    private int swapLItem(int constant) {
+    private int mixintest$swapLItem(int constant) {
         return -127;
     }
 
     @ModifyConstant(method = "extractItemHotbar", constant = @Constant(intValue = 91, ordinal = 6))
-    private int swapRItem(int constant) {
+    private int mixintest$swapRItem(int constant) {
         return -129;
     }
 }

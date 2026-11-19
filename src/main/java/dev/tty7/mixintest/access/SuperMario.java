@@ -11,4 +11,5 @@ public interface SuperMario {
     void mixintest$itsAMe(boolean mario);
 
     boolean mixintest$wasAIrborne();
-    void mixintest$setAirborne(boolean state);}
+    void mixintest$setAirborne(boolean state);
+}

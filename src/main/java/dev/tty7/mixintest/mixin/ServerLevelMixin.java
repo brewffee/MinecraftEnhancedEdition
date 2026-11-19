@@ -18,7 +18,7 @@ import java.util.function.BooleanSupplier;
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin {
     @Inject(method = "tick", at = @At("HEAD"))
-    private void lightningScroll(BooleanSupplier haveTime, CallbackInfo ci) {
+    private void mixintest$lightningScroll(BooleanSupplier haveTime, CallbackInfo ci) {
         ServerLevel level = (ServerLevel) (Object) this;
         if (!level.isThundering()) return;
 
@@ -34,14 +34,14 @@ public abstract class ServerLevelMixin {
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void alwaysThunder(BooleanSupplier haveTime, CallbackInfo ci) {
+    private void mixintest$alwaysThunder(BooleanSupplier haveTime, CallbackInfo ci) {
         ServerLevel level = (ServerLevel) (Object) this;
 
         if (level.isRaining() && !level.isThundering()) level.getWeatherData().setThundering(true);
     }
 
     @ModifyConstant(method = "tickThunder", constant = @Constant(intValue = 100000))
-    private int veryVeryFrightening(int constant) {
+    private int mixintest$veryVeryFrightening(int constant) {
         return 6000;
     }
 }

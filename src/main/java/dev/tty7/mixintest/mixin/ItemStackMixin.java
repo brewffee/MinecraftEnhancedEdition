@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin {
     @Inject(method = "processDurabilityChange", at = @At("HEAD"), cancellable = true)
-    private void tungTungLives(int amount, ServerLevel level, ServerPlayer player, CallbackInfoReturnable<Integer> cir) {
+    private void mixintest$tungTungLives(int amount, ServerLevel level, ServerPlayer player, CallbackInfoReturnable<Integer> cir) {
         ItemStack stack = (ItemStack) (Object) this;
 
         if (stack.is(Items.WOODEN_HOE) && level.getRandom().nextInt(10) != 0) {
@@ -24,11 +24,11 @@ public abstract class ItemStackMixin {
 
         if (Groups.MIDAS.contains(stack.getItem())) {
             level.playSound(
-                    null,
-                    player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.BELL_BLOCK,
-                    SoundSource.PLAYERS,
-                    1.2f, level.getRandom().nextFloat() * 0.4f + 0.8f
+                null,
+                player.getX(), player.getY(), player.getZ(),
+                SoundEvents.BELL_BLOCK,
+                SoundSource.PLAYERS,
+                1.2f, level.getRandom().nextFloat() * 0.4f + 0.8f
             );
         }
     }

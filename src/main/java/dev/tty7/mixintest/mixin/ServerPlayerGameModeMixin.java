@@ -52,7 +52,6 @@ public abstract class ServerPlayerGameModeMixin {
         cir.setReturnValue(InteractionResult.FAIL);
     }
 
-
     @Inject(method = "destroyBlock", at = @At("HEAD"), cancellable = true)
     private void mixintest$slipped(BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
         if (mixintest$slipping || level.getRandom().nextInt(32) != 0) return;

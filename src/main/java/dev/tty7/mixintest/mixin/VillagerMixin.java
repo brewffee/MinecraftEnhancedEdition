@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Villager.class)
 public abstract class VillagerMixin {
     @Inject(method = "tick", at = @At("TAIL"))
-    private void evilEvilGriefing(CallbackInfo ci) {
+    private void mixintest$evilEvilGriefing(CallbackInfo ci) {
         Villager villager = (Villager) (Object) this;
 
         if (villager.getRandom().nextInt(62) == 0) {

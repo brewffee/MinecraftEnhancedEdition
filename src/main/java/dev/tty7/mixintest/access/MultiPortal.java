@@ -4,7 +4,9 @@ import net.minecraft.world.level.BlockGetter;
 
 public interface MultiPortal {
     enum PortalType {
-        OBSIDIAN, GLOWSTONE, MIXED
+        OBSIDIAN,
+        GLOWSTONE,
+        MIXED
     }
 
     PortalType mixintest$getType(BlockGetter level);

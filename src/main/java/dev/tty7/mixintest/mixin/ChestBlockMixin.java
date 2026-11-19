@@ -20,18 +20,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ChestBlock.class)
 public abstract class ChestBlockMixin {
     @Inject(method = "useWithoutItem", at = @At("HEAD"))
-    private void boom(BlockState state, @NotNull Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+    private void mixintest$boom(BlockState state, @NotNull Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         if (level.isClientSide()) return;
         ServerLevel serverLevel = (ServerLevel) level;
 
         serverLevel.sendParticles(
-                ParticleTypes.EXPLOSION,
-                pos.getX() + 0.5,
-                pos.getY() + 0.5,
-                pos.getZ() + 0.5,
-                12,
-                0.5, 0.5, 0.5,
-                0
+            ParticleTypes.EXPLOSION,
+            pos.getX() + 0.5,
+            pos.getY() + 0.5,
+            pos.getZ() + 0.5,
+            12,
+            0.5, 0.5, 0.5,
+            0
         );
 
         serverLevel.playSound(null, pos, SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f, 1.0f);

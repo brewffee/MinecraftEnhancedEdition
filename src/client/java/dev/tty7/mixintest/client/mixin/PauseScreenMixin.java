@@ -42,58 +42,57 @@ public abstract class PauseScreenMixin extends Screen {
     private static final List<Map.Entry<Float, Integer>> mixintest$notes = new ArrayList<>();
 
     @Unique
-    private static float step(int step) {
+    private static float mixintest$step(int step) {
         return (float) Math.pow(2, (double) (step - 12) / 12);
     }
 
     static {
-        mixintest$notes.add(Map.entry(step(1), 4));
-        mixintest$notes.add(Map.entry(step(3), 6));
-        mixintest$notes.add(Map.entry(step(1), 8));
-        mixintest$notes.add(Map.entry(step(8), 10));
-        mixintest$notes.add(Map.entry(step(1), 4));
-        mixintest$notes.add(Map.entry(step(3), 6));
-        mixintest$notes.add(Map.entry(step(1), 8));
-        mixintest$notes.add(Map.entry(step(9), 0));
+        mixintest$notes.add(Map.entry(mixintest$step(1), 4));
+        mixintest$notes.add(Map.entry(mixintest$step(3), 6));
+        mixintest$notes.add(Map.entry(mixintest$step(1), 8));
+        mixintest$notes.add(Map.entry(mixintest$step(8), 10));
+        mixintest$notes.add(Map.entry(mixintest$step(1), 4));
+        mixintest$notes.add(Map.entry(mixintest$step(3), 6));
+        mixintest$notes.add(Map.entry(mixintest$step(1), 8));
+        mixintest$notes.add(Map.entry(mixintest$step(9), 0));
     }
 
     @Unique
     private static final List<Map.Entry<Float, Integer>> mixintest$notes2 = new ArrayList<>();
 
     static {
-        mixintest$notes2.add(Map.entry(step(3), 3));
-        mixintest$notes2.add(Map.entry(step(3), 3));
-        mixintest$notes2.add(Map.entry(step(10), 3));
-        mixintest$notes2.add(Map.entry(step(8), 0));
+        mixintest$notes2.add(Map.entry(mixintest$step(3), 3));
+        mixintest$notes2.add(Map.entry(mixintest$step(3), 3));
+        mixintest$notes2.add(Map.entry(mixintest$step(10), 3));
+        mixintest$notes2.add(Map.entry(mixintest$step(8), 0));
     }
 
     protected PauseScreenMixin(Component title) {
         super(title);
     }
 
-
     @Redirect(
-            method = "createPauseMenu",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/screens/PauseScreen;addFeedbackButtons(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/gui/layouts/GridLayout$RowHelper;)V"
-            )
+        method = "createPauseMenu",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/screens/PauseScreen;addFeedbackButtons(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/gui/layouts/GridLayout$RowHelper;)V"
+        )
     )
-    private void theBetterFeature(Screen screen, GridLayout.@NotNull RowHelper helper) {
+    private void mixintest$theBetterFeature(Screen screen, GridLayout.@NotNull RowHelper helper) {
         helper.addChild(
-                Button.builder(
-                        Component.literal("Bumpscosity: " + (mixintest$bumpscosityEnabled ? "ON" : "OFF")),
-                        button -> {
-                            mixintest$bumpscosityEnabled = !mixintest$bumpscosityEnabled;
-                            button.setMessage(Component.literal("Bumpscosity: " + (mixintest$bumpscosityEnabled ? "ON" : "OFF")));
-                        }
-                ).width(204).build(),
-                2
+            Button.builder(
+                Component.literal("Bumpscosity: " + (mixintest$bumpscosityEnabled ? "ON" : "OFF")),
+                button -> {
+                    mixintest$bumpscosityEnabled = !mixintest$bumpscosityEnabled;
+                    button.setMessage(Component.literal("Bumpscosity: " + (mixintest$bumpscosityEnabled ? "ON" : "OFF")));
+                }
+            ).width(204).build(),
+            2
         );
     }
 
     @Inject(method = "init", at = @At("TAIL"))
-    private void Please(CallbackInfo ci) {
+    private void mixintest$Please(CallbackInfo ci) {
         if (mixintest$theNarratorIsHere) return;
         mixintest$theNarratorIsHere = true;
 
@@ -104,7 +103,7 @@ public abstract class PauseScreenMixin extends Screen {
     }
 
     @Inject(method = "init", at = @At("TAIL"))
-    private void incredible(CallbackInfo ci) {
+    private void mixintest$incredible(CallbackInfo ci) {
         this.addRenderableWidget(
             Button.builder(
                 Component.literal(mixintest$track1 ? "incredible secret" : "uncanny secret"),
@@ -114,14 +113,12 @@ public abstract class PauseScreenMixin extends Screen {
                         mixintest$track1 = !mixintest$track1;
                         button.setMessage(Component.literal(mixintest$track1 ? "incredible secret" : "uncanny secret"));
                     }
-            )
-            .bounds(10, this.height - 30, 100, 20)
-            .build()
+            ).bounds(10, this.height - 30, 100, 20).build()
         );
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
-    private void incrediblePerformance(CallbackInfo ci) {
+    private void mixintest$incrediblePerformance(CallbackInfo ci) {
         if (mixintest$noteIterator == null) return;
 
         if (mixintest$noteDelay > 0) {
@@ -137,7 +134,6 @@ public abstract class PauseScreenMixin extends Screen {
         Map.Entry<Float, Integer> note = mixintest$noteIterator.next();
 
         Minecraft mc = Minecraft.getInstance();
-
         if (mc.level != null && mc.player != null) {
             mc.level.playLocalSound(
                 mc.player.getX(), mc.player.getY(), mc.player.getZ(),
@@ -156,7 +152,7 @@ public abstract class PauseScreenMixin extends Screen {
     private Button disconnectButton;
 
     @Unique
-    private static final Set<Component> buttons = Set.of(
+    private static final Set<Component> mixintest$buttons = Set.of(
             Component.translatable("menu.returnToGame"),
             Component.translatable("gui.advancements"),
             Component.translatable("gui.stats"),
@@ -169,7 +165,7 @@ public abstract class PauseScreenMixin extends Screen {
         List<Button> selected = new ArrayList<>();
         for (GuiEventListener child: this.children()) {
             if (child instanceof Button button) {
-                if (buttons.contains(button.getMessage()) || button == disconnectButton) {
+                if (mixintest$buttons.contains(button.getMessage()) || button == disconnectButton) {
                     selected.add(button);
                 }
             }

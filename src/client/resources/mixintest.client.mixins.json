@@ -20,7 +20,8 @@
     "RealNarrator",
     "ScreenAccess",
     "TitleScreenMixin",
-    "AbstractBoatRendererMixin"
+    "AbstractBoatRendererMixin",
+    "PreparedTextBuilderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -20,12 +20,11 @@ import static net.minecraft.world.level.block.LiquidBlock.POSSIBLE_FLOW_DIRECTIO
 
 @Mixin(LiquidBlock.class)
 public abstract class LiquidBlockMixin {
-    @Final
-    @Shadow
+    @Shadow @Final
     protected FlowingFluid fluid;
 
     @Inject(method = "shouldSpreadLiquid", at = @At("HEAD"), cancellable = true)
-    private void thatMakesSense(Level level, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
+    private void mixintest$thatMakesSense(Level level, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> cir) {
         if (!this.fluid.defaultFluidState().is(FluidTags.LAVA)) return;
 
         boolean isOverSoulSoil = level.getBlockState(pos.below()).is(Blocks.SOUL_SOIL);
@@ -47,6 +46,5 @@ public abstract class LiquidBlockMixin {
                 return;
             }
         }
-
     }
 }

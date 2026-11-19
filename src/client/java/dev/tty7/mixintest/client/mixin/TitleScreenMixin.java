@@ -29,7 +29,7 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     @Inject(method = "init", at = @At("TAIL"))
-    private void Please(CallbackInfo ci) {
+    private void mixintest$Please(CallbackInfo ci) {
         if (mixintest$theNarratorIsHere) return;
         mixintest$theNarratorIsHere = true;
 
@@ -40,7 +40,7 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     @Unique
-    private Set<Component> buttonLabels = Set.of(
+    private Set<Component> mixintest$buttonLabels = Set.of(
             Component.translatable("menu.singleplayer"),
             Component.translatable("menu.multiplayer"),
             Component.translatable("menu.online"),
@@ -49,11 +49,11 @@ public abstract class TitleScreenMixin extends Screen {
     );
 
     @Inject(method = "init", at = @At("TAIL"))
-    private void cardtrick(CallbackInfo ci) {
+    private void mixintest$cardTrick(CallbackInfo ci) {
         List<Button> buttons = new ArrayList<>();
 
         for (GuiEventListener child: this.children()) {
-            if (child instanceof Button button && buttonLabels.contains(button.getMessage())) {
+            if (child instanceof Button button && mixintest$buttonLabels.contains(button.getMessage())) {
                 buttons.add(button);
             }
         }

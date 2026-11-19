@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Projectile.class)
 public abstract class ProjectileMixin {
     @Inject(method = "onHitEntity", at = @At("HEAD"))
-    private void windCharge(EntityHitResult hitResult, CallbackInfo ci) {
+    private void mixintest$windCharge(EntityHitResult hitResult, CallbackInfo ci) {
         Projectile proj = (Projectile) (Object) this;
         if (!(proj instanceof ThrowableItemProjectile)) return;
         Util.windCharge(proj, hitResult.getLocation());

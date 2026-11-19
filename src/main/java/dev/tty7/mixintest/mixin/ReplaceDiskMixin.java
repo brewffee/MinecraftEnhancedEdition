@@ -24,19 +24,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ReplaceDisk.class)
 public abstract class ReplaceDiskMixin {
-    @Mutable
-    @Final
-    @Shadow
+    @Shadow @Final @Mutable
     private BlockStateProvider blockState;
 
     @Inject(method = "apply", at = @At("HEAD"))
-    private void magmaWalker(@NotNull ServerLevel serverLevel, int enchantmentLevel, @NotNull EnchantedItemInUse item, Entity entity, Vec3 position, CallbackInfo ci) {
+    private void mixintest$slushWalker(@NotNull ServerLevel serverLevel, int enchantmentLevel, @NotNull EnchantedItemInUse item, Entity entity, Vec3 position, CallbackInfo ci) {
         ItemEnchantments enchantments = item.itemStack().getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         Holder<@NotNull Enchantment> frostWalker = serverLevel.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FROST_WALKER);
         int frostLevel = enchantments.getLevel(frostWalker);
 
-        if (frostLevel > 0) {
-            this.blockState = BlockStateProvider.simple(Blocks.POWDER_SNOW);
-        }
+        if (frostLevel > 0) this.blockState = BlockStateProvider.simple(Blocks.POWDER_SNOW);
     }
 }

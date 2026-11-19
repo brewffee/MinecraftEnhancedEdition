@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Item.class)
 public abstract class ItemMixin {
     @Unique
-    private static Item getVegivalent(@NotNull Item meat) {
+    private static Item mixintest$getVegivalent(@NotNull Item meat) {
         if (meat.equals(Items.RABBIT_STEW)) return Items.PUMPKIN_PIE;
         if (meat.equals(Items.COOKED_PORKCHOP)) return Items.PUMPKIN_PIE;
         if (meat.equals(Items.COOKED_BEEF)) return Items.PUMPKIN_PIE;
@@ -44,9 +44,9 @@ public abstract class ItemMixin {
     }
 
     @Inject(method = "getUseDuration", at = @At("RETURN"), cancellable = true)
-    private void bigVeganBite(@NotNull ItemStack itemStack, LivingEntity user, CallbackInfoReturnable<Integer> cir) {
+    private void mixintest$bigVeganBite(@NotNull ItemStack itemStack, LivingEntity user, CallbackInfoReturnable<Integer> cir) {
         if (itemStack.is(ItemTags.MEAT) && user instanceof Player player && player.getFoodData().needsFood()) {
-            Item veggoie = getVegivalent(itemStack.getItem());
+            Item veggoie = mixintest$getVegivalent(itemStack.getItem());
             if (veggoie != Items.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE) {
                 for (InteractionHand hand: InteractionHand.values()) {
                     if (user.getItemInHand(hand) == itemStack) {

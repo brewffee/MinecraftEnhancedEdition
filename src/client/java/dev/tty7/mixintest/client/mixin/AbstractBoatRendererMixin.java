@@ -26,8 +26,8 @@ public abstract class AbstractBoatRendererMixin {
     private void mixintest$submitDeathRays(BoatRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo ci) {
         float deathTime = ((BoatDeathRenderState) state).mixintest$getDeathTime();
         if (deathTime <= 0) return;
+
         poseStack.pushPose();
-        //poseStack.translate(0, -1, -2);
         EnderDragonRendererInvoker.mixintest$submitRays(poseStack, deathTime, submitNodeCollector, RenderTypes.dragonRays());
         EnderDragonRendererInvoker.mixintest$submitRays(poseStack, deathTime, submitNodeCollector, RenderTypes.dragonRaysDepth());
         poseStack.popPose();

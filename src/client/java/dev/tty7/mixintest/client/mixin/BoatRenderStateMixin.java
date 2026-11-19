@@ -7,18 +7,15 @@ import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(BoatRenderState.class)
 public abstract class BoatRenderStateMixin implements BoatDeathRenderState {
-
     @Unique
     private float mixintest$deathTime = 0;
 
-    @Unique
-    @Override
+    @Unique @Override
     public void mixintest$setDeathTime(float time) {
         mixintest$deathTime = time;
     }
 
-    @Unique
-    @Override
+    @Unique @Override
     public float mixintest$getDeathTime() {
         return mixintest$deathTime;
     }

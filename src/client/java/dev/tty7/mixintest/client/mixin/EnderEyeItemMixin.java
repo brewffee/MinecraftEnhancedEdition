@@ -18,9 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EnderEyeItem.class)
 public abstract class EnderEyeItemMixin {
-
     @Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
-    private void captchaStart(@NotNull UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
+    private void mixintest$captchaStart(@NotNull UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
         BlockState state = context.getLevel().getBlockState(context.getClickedPos());
         if (!state.is(Blocks.END_PORTAL_FRAME) || state.getValue(EndPortalFrameBlock.HAS_EYE)|| context.getPlayer() == null) return;
 

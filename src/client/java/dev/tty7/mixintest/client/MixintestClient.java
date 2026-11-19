@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class MixintestClient implements ClientModInitializer {
-    boolean hadBooty = false;
+    private boolean hadBooty = false;
 
     @Override
     public void onInitializeClient() {

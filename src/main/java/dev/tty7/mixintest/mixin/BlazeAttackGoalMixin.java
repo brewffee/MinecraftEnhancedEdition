@@ -23,19 +23,19 @@ public abstract class BlazeAttackGoalMixin {
     private int attackStep;
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void infiniteRounds(CallbackInfo ci) {
+    private void mixintest$infiniteRounds(CallbackInfo ci) {
         attackStep = 1;
 
         if (attackTime > 12) attackTime = 12;
     }
 
     @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;triangle(DD)D"), index = 1)
-    private double wideSpread(double deviation) {
+    private double mixintest$wideSpread(double deviation) {
         return deviation * 2.2;
     }
 
     @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
-    private boolean checkOutMyBalls(Level level, Entity entity) {
+    private boolean mixintest$checkOutMyBalls(Level level, Entity entity) {
         if (!(entity instanceof SmallFireball fireball)) {
             return level.addFreshEntity(entity);
         }
@@ -47,11 +47,9 @@ public abstract class BlazeAttackGoalMixin {
 
         if (type == 0) {
             WindCharge windCharge = new WindCharge(
-                    level,
-                    fireball.getX(),
-                    fireball.getY(),
-                    fireball.getZ(),
-                    fireball.getDeltaMovement().scale(16.0)
+                level,
+                fireball.getX(), fireball.getY(), fireball.getZ(),
+                fireball.getDeltaMovement().scale(16.0)
             );
 
             windCharge.setOwner(blaze);
@@ -63,11 +61,7 @@ public abstract class BlazeAttackGoalMixin {
 
         if (type == 1) {
             LargeFireball largeFireball = new LargeFireball(level, blaze, fireball.getDeltaMovement(), 1);
-            largeFireball.setPos(
-                    fireball.getX(),
-                    fireball.getY(),
-                    fireball.getZ()
-            );
+            largeFireball.setPos(fireball.getX(), fireball.getY(), fireball.getZ());
             largeFireball.setOwner(blaze);
             return level.addFreshEntity(largeFireball);
 

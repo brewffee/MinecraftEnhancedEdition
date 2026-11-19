@@ -37,7 +37,7 @@ import java.util.List;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin implements ImpendingDoom {
     @Unique
-    private int bowser = 12;
+    private int mixintest$bowser = 12;
 
     @Unique
     private boolean mixintest$gonnaGetFucked = false;
@@ -96,7 +96,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
             return;
         }
 
-        if (jump.mixintest$tickSinceBoing() > bowser) {
+        if (jump.mixintest$tickSinceBoing() > mixintest$bowser) {
             jump.mixintest$setBoings(0);
         }
 
@@ -115,17 +115,16 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
         Vec3 direction = player.getLookAngle().multiply(1, 0, 1).normalize();
 
         player.setDeltaMovement(
-                movement.x + direction.x * 0.6f,
-                movement.y + 0.33f,
-                movement.z + direction.z * 0.6f
+            movement.x + direction.x * 0.6f,
+            movement.y + 0.33f,
+            movement.z + direction.z * 0.6f
         );
 
         player.playSound(SoundEvents.PLAYER_LEVELUP);
-
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
-    private void marioJumpTimer(CallbackInfo ci) {
+    private void mixintest$marioJumpTimer(CallbackInfo ci) {
         LivingEntity entity = (LivingEntity) (Object) this;
         if (!(entity instanceof Player player)) return;
         SuperMario jump = (SuperMario) player;
@@ -134,7 +133,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
                 jump.mixintest$tickSinceBoing() + 1
         );
 
-        if (jump.mixintest$tickSinceBoing() > bowser && jump.mixintest$getBoings() > 0) {
+        if (jump.mixintest$tickSinceBoing() > mixintest$bowser && jump.mixintest$getBoings() > 0) {
             jump.mixintest$setBoings(0);
         }
 
@@ -147,7 +146,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
     }
 
     @Inject(method = "causeFallDamage", at = @At("HEAD"), cancellable = true)
-    private void stopThatMario(double fallDistance, float damageModifier, DamageSource damageSource, CallbackInfoReturnable<Boolean> cir) {
+    private void mixintest$stopThatMario(double fallDistance, float damageModifier, DamageSource damageSource, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
         if (!(entity instanceof ServerPlayer player)) return;
         SuperMario jump = (SuperMario) player;
@@ -158,29 +157,24 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
         }
     }
 
-    // converts to wither on spawn
     @Inject(method = "applyItemBlocking", at = @At("RETURN"))
-    private void rebuttal(ServerLevel level, @NotNull DamageSource source, float damage, @NotNull CallbackInfoReturnable<Float> cir) {
+    private void mixintest$rebuttal(ServerLevel level, @NotNull DamageSource source, float damage, @NotNull CallbackInfoReturnable<Float> cir) {
         LivingEntity defender = (LivingEntity) (Object) this;
         float blockedDamage = cir.getReturnValue();
 
-        if (blockedDamage <= 0 || source.is(DamageTypes.THORNS)) {
-            return;
-        }
+        if (blockedDamage <= 0 || source.is(DamageTypes.THORNS)) return;
 
         if (defender instanceof Player player) {
-            ItemStack shield = player.getUseItem();
-
-            if (shield.is(Items.SHIELD)) {
-                player.getCooldowns().addCooldown(shield, 50);
-            }
+            ItemStack item = player.getUseItem();
+            if (item.is(Items.SHIELD)) player.getCooldowns().addCooldown(item, 50);
         }
+
         Entity attacker = source.getEntity();
         if (attacker != null && attacker != defender) {
             attacker.hurtServer(
-                    level,
-                    attacker.damageSources().thorns(defender),
-                    blockedDamage * 1.5f
+                level,
+                attacker.damageSources().thorns(defender),
+                blockedDamage * 1.5f
             );
         }
 
@@ -195,7 +189,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
     }
 
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
-    private void notYet(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+    private void mixintest$notYet(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
         if (!(source.getEntity() instanceof ServerPlayer attacker)) return;
 
         Registry<@NotNull DamageType> damageTypes = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE);
@@ -217,7 +211,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void kaboom(CallbackInfo ci) {
+    private void mixintest$kaboom(CallbackInfo ci) {
         LivingEntity entity = (LivingEntity) (Object) this;
         ImpendingDoom doomed = (ImpendingDoom) entity;
 
@@ -254,13 +248,13 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
     }
 
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
-    private void dontHurtThePigsBro(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+    private void mixintest$dontHurtThePigsBro(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
         if (source.is(DamageTypes.IN_WALL) && entity instanceof Pig pig && pig.isNoAi()) cir.cancel();
     }
 
     @Inject(method = "die", at = @At("HEAD"))
-    private void drowning(@NotNull DamageSource source, CallbackInfo ci) {
+    private void mixintest$drowning(@NotNull DamageSource source, CallbackInfo ci) {
         LivingEntity entity = (LivingEntity) (Object) this;
         Level level = entity.level();
         if (source.is(DamageTypes.DROWN) && !(entity instanceof Zombie) && !level.isClientSide()) {
@@ -276,7 +270,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
     private float mixintest$teslaDmg = 0;
 
     @Inject(method = "hurtServer", at = @At("HEAD"))
-    private void teslaBullets(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+    private void mixintest$teslaBullets(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
         Entity attacker = source.getEntity();
         if (!(attacker instanceof LivingEntity livingAttacker) || mixintest$teslaHit) return;
@@ -286,9 +280,9 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
         mixintest$teslaDmg = damage * 0.5f;
 
         List<LivingEntity> nearby = level.getEntitiesOfClass(
-                LivingEntity.class,
-                entity.getBoundingBox().inflate(6.0f),
-                other -> other != entity && other != livingAttacker && other.distanceToSqr(entity) <= 36.0f
+            LivingEntity.class,
+            entity.getBoundingBox().inflate(6.0f),
+            other -> other != entity && other != livingAttacker && other.distanceToSqr(entity) <= 36.0f
         );
 
         for (LivingEntity other: nearby) {
@@ -301,7 +295,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void procTesla(CallbackInfo ci) {
+    private void mixintest$procTesla(CallbackInfo ci) {
         LivingEntity entity = (LivingEntity) (Object) this;
         if (!entity.entityTags().contains("mark_for_tesla") || !(entity.level() instanceof ServerLevel serverLevel)) return;
 

@@ -27,13 +27,13 @@ public abstract class AbstractArrowMixin {
     protected int inGroundTime;
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void despawnGroundArrow(CallbackInfo ci) {
+    private void mixintest$despawnGroundArrow(CallbackInfo ci) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
         if (arrow.getOwner() instanceof Skeleton && inGroundTime >= 40) arrow.discard();
     }
 
     @Inject(method = "onHitEntity", at = @At("HEAD"))
-    private void blessedDamage(EntityHitResult hitResult, CallbackInfo ci) {
+    private void mixintest$blessedDamage(EntityHitResult hitResult, CallbackInfo ci) {
         AbstractArrow arrow = (AbstractArrow) (Object) this;
         if (!arrow.entityTags().contains("blessed") || !(hitResult.getEntity() instanceof Player player)) return;
 
@@ -50,23 +50,23 @@ public abstract class AbstractArrowMixin {
         }
 
         level.sendParticles(
-                ParticleTypes.EXPLOSION,
-                player.getX(),
-                player.getY() + player.getBbHeight() * 0.85,
-                player.getZ(),
-                12,
-                0.5, 0.5, 0.5,
-                0
+            ParticleTypes.EXPLOSION,
+            player.getX(),
+            player.getY() + player.getBbHeight() * 0.85,
+            player.getZ(),
+            12,
+            0.5, 0.5, 0.5,
+            0
         );
 
         level.playSound(
-                null, player.blockPosition(),
-                SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f, 1.0f
+            null, player.blockPosition(),
+            SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f, 1.0f
         );
 
         level.playSound(
-                null, player.blockPosition(),
-                SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.3f, level.getRandom().nextFloat() * 0.4f + 0.8f
+            null, player.blockPosition(),
+            SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.3f, level.getRandom().nextFloat() * 0.4f + 0.8f
         );
 
         Vec3 velocity = arrow.getDeltaMovement();

@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(AbstractFurnaceBlockEntity.class)
 public interface AbstractFurnaceBlockEntityAccessor {
     @Accessor("litTimeRemaining")
-    int litTimeRemaining();
+    int mixintest$litTimeRemaining();
 }

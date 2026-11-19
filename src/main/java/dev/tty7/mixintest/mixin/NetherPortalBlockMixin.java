@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(NetherPortalBlock.class)
 public abstract class NetherPortalBlockMixin {
     @Inject(method = "entityInside", at = @At("HEAD"))
-    private void portal(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise, CallbackInfo ci) {
+    private void mixintest$portal(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise, CallbackInfo ci) {
         PortalShape fd = PortalShape.findAnyShape(level, pos, Direction.Axis.X);
         MultiPortal portal = (MultiPortal) fd;
         if (fd.isValid() && portal.mixintest$getType(level) == MultiPortal.PortalType.GLOWSTONE) {
@@ -27,7 +27,7 @@ public abstract class NetherPortalBlockMixin {
     }
 
     @ModifyVariable(method = "getPortalDestination", at = @At(value = "STORE"), name = "teleportationScale")
-    private double whereTheFuckAreWe(double teleportationScale) {
+    private double mixintest$whereTheFuckAreWe(double teleportationScale) {
         return teleportationScale > 1.0 ? teleportationScale * 10.0 : teleportationScale / 10.0;
     }
 }

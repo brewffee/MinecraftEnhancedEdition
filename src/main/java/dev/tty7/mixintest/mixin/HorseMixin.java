@@ -14,24 +14,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Horse.class)
 public abstract class HorseMixin {
     @Inject(method = "playGallopSound", at = @At("HEAD"), cancellable = true)
-    private void steppingMadAsFFuck(@NotNull SoundType soundType, @NotNull CallbackInfo ci) {
+    private void mixintest$steppingMadAsFFuck(@NotNull SoundType soundType, @NotNull CallbackInfo ci) {
         Horse horse = (Horse) (Object) this;
         horse.playSound(SoundEvents.HORSE_ANGRY, soundType.getVolume() * 0.6F, soundType.getPitch());
         ci.cancel();
     }
 
     @Inject(method = { "getAmbientSound", "getDeathSound", "getHurtSound" }, at = @At("HEAD"), cancellable = true)
-    private void getMadAsFuckNoiseDude(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
+    private void mixintest$getMadAsFuckNoiseDude(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
         cir.setReturnValue(SoundEvents.HORSE_ANGRY);
     }
 
     @Inject(method = "getAngrySound", at = @At("HEAD"), cancellable = true)
-    private void No(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
+    private void mixintest$No(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
         cir.setReturnValue(SoundEvents.HORSE_DEATH);
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"))
-    private void interact(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
+    private void mixintest$interact(@NotNull CallbackInfoReturnable<SoundEvent> cir) {
         Horse horse = (Horse) (Object) this;
         horse.playSound(SoundEvents.HORSE_ANGRY);
     }

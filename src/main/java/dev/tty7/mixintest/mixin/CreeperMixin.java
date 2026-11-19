@@ -1,6 +1,5 @@
 package dev.tty7.mixintest.mixin;
 
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -17,22 +16,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Creeper.class)
 public abstract class CreeperMixin {
     @Unique
-    private int hasFuckedYouUppppp = 0;
+    private int mixintest$hasFuckedYouUppppp = 0;
 
     @Invoker("explodeCreeper")
-    protected abstract void doExplodeCreeper();
+    protected abstract void mixintest$doExplodeCreeper();
 
     @Inject(method = "setTarget", at = @At("TAIL"))
-    private void enemySpotted(LivingEntity target, CallbackInfo ci) {
+    private void mixintest$enemySpotted(LivingEntity target, CallbackInfo ci) {
         Creeper creeper = (Creeper) (Object) this;
+        if (target == null) mixintest$hasFuckedYouUppppp = 0;
 
-        if (target == null) hasFuckedYouUppppp = 0;
-
-        if (!(target instanceof ServerPlayer) || creeper.level().isClientSide() || hasFuckedYouUppppp > 0) return;
+        if (!(target instanceof ServerPlayer) || creeper.level().isClientSide() || mixintest$hasFuckedYouUppppp > 0) return;
 
         // surprise motherfucker
         creeper.level().playSound(
-                null, creeper.blockPosition(), SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.HOSTILE, 3.0f, 1.0f
+            null, creeper.blockPosition(), SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.HOSTILE, 3.0f, 1.0f
         );
 
         Vec3 direction = target.position().subtract(creeper.position());
@@ -43,12 +41,12 @@ public abstract class CreeperMixin {
             double jump = 0.5;
 
             Vec3 newVelocity = new Vec3(
-                    direction.x / launchForce * speed,
-                    jump,
-                    direction.z / launchForce * speed
+                direction.x / launchForce * speed,
+                jump,
+                direction.z / launchForce * speed
             );
 
-            hasFuckedYouUppppp = 40;
+            mixintest$hasFuckedYouUppppp = 40;
             creeper.setDeltaMovement(creeper.getDeltaMovement().add(newVelocity));
         }
 
@@ -56,23 +54,16 @@ public abstract class CreeperMixin {
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void cooldownFoxyJumpscare(CallbackInfo ci) {
-        if (hasFuckedYouUppppp > 0) hasFuckedYouUppppp--;
+    private void mixintest$cooldownFoxyJumpscare(CallbackInfo ci) {
+        if (mixintest$hasFuckedYouUppppp > 0) mixintest$hasFuckedYouUppppp--;
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
-    private void explodeAwesomely(CallbackInfo ci) {
+    private void mixintest$explodeAwesomely(CallbackInfo ci) {
         Creeper creeper = (Creeper) (Object) this;
 
-        if (creeper.level().isClientSide() || !creeper.isAlive() || !(creeper.getTarget() instanceof ServerPlayer player)) {
-            return;
-        }
+        if (creeper.level().isClientSide() || !creeper.isAlive() || !(creeper.getTarget() instanceof ServerPlayer player)) return;
 
-        if (creeper.distanceToSqr(player) <= 4.0) {
-            doExplodeCreeper();
-            Vec3 position = creeper.position();
-            ServerLevel level = (ServerLevel) creeper.level();
-            //ExperienceOrb.award(level, position, 1240);
-        }
+        if (creeper.distanceToSqr(player) <= 4.0) mixintest$doExplodeCreeper();
     }
 }

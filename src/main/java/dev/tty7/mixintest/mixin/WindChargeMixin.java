@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(WindCharge.class)
 public abstract class WindChargeMixin {
     @Inject(method = "explode", at = @At("HEAD"))
-    private void explode(@NotNull Vec3 position, CallbackInfo ci) {
+    private void mixintest$explode(@NotNull Vec3 position, CallbackInfo ci) {
         WindCharge windCharge = (WindCharge) (Object) this;
         Util.explode(windCharge.level(), position, 4f, false);
     }

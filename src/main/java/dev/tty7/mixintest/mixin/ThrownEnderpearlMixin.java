@@ -22,20 +22,20 @@ public abstract class ThrownEnderpearlMixin {
     protected abstract void onHit(HitResult hitResult);
 
     @Unique
-    private int life;
+    private int mixintest$life;
     
     @ModifyConstant(method = "onHit", constant = @Constant(floatValue = 0.05F))
-    private float rats(float constant) {
+    private float mixintest$mixintest$rats(float constant) {
         return 1f;
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
-    private void boomBoomBoomLater(CallbackInfo ci) {
+    private void mixintest$boomBoomBoomLater(CallbackInfo ci) {
         ThrownEnderpearl pearl = (ThrownEnderpearl) (Object) this;
         if (pearl.level().isClientSide()) return;
 
-        this.life++;
-        if (this.life >= 40) {
+        this.mixintest$life++;
+        if (this.mixintest$life >= 40) {
             Vec3 location = new Vec3(pearl.getX(), pearl.getY(),pearl.getZ());
 
             Util.explode(pearl, 2.5f);

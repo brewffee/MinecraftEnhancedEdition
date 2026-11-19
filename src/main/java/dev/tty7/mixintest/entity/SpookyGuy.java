@@ -4,7 +4,6 @@ import dev.tty7.mixintest.util.Util;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -21,23 +20,23 @@ public class SpookyGuy {
         AttributeInstance speed = skeleton.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) {
             speed.addOrUpdateTransientModifier(
-                    new AttributeModifier(Util.id("fast_as_fuck"), 0.4, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                new AttributeModifier(Util.id("fast_as_fuck"), 0.4, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
             );
         }
 
         if (!skeleton.level().isClientSide()) {
             ServerLevel serverLevel = (ServerLevel) skeleton.level();
             serverLevel.sendParticles(
-                    ParticleTypes.SOUL,
-                    skeleton.getX(),
-                    skeleton.getY() + 1,
-                    skeleton.getZ(),
-                    100,
-                    0.5, 0.8, 0.5,
-                    0.02
+                ParticleTypes.SOUL,
+                skeleton.getX(),
+                skeleton.getY() + 1,
+                skeleton.getZ(),
+                100,
+                0.5, 0.8, 0.5,
+                0.02
             );
 
-            serverLevel.playSound(null, skeleton.blockPosition(), SoundEvents.ELDER_GUARDIAN_AMBIENT, SoundSource.HOSTILE, 1.2f, 1.0f);
+            skeleton.playSound(SoundEvents.ELDER_GUARDIAN_AMBIENT);
         }
     }
 }
