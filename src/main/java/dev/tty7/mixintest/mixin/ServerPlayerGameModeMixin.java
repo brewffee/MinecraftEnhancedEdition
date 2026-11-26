@@ -49,6 +49,7 @@ public abstract class ServerPlayerGameModeMixin {
         } finally {
             mixintest$slipping = false;
         }
+
         cir.setReturnValue(InteractionResult.FAIL);
     }
 

@@ -1,64 +1,20 @@
 package dev.tty7.mixintest;
 
-import dev.tty7.mixintest.entity.FunnyGuy;
-import dev.tty7.mixintest.entity.SpookyGuy;
+import dev.tty7.mixintest.events.EndServerTick;
+import dev.tty7.mixintest.events.EntityLoad;
+import dev.tty7.mixintest.events.ServerStarted;
 import dev.tty7.mixintest.payload.*;
-import dev.tty7.mixintest.util.Groups;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.monster.skeleton.Skeleton;
-import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
-import net.minecraft.world.entity.monster.zombie.Zombie;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.gamerules.GameRules;
 
 public class Mixintest implements ModInitializer {
     @Override
     public void onInitialize() {
         System.out.println("FUCL!");
 
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> server.getGameRules().set(GameRules.IMMEDIATE_RESPAWN, true, server));
-
-        ServerEntityEvents.ENTITY_LOAD.register((entity, _) -> {
-            // should be a spooky man
-            if ((entity instanceof WitherSkeleton skeleton) && skeleton.entityTags().contains(SpookyGuy.ID)) SpookyGuy.makeSpooky(skeleton);
-
-            // should be a funny man
-            if ((entity instanceof Skeleton skeleton) && skeleton.entityTags().contains(FunnyGuy.ID)) FunnyGuy.makeFunny(skeleton);
-
-            if (entity instanceof Zombie zobie) {
-                for (InteractionHand hand: InteractionHand.values()) {
-                    if (!zobie.getItemInHand(hand).isEmpty()) continue;
-                    Item item = Groups.ALL_ITEMS.get(zobie.getRandom().nextInt(Groups.ALL_ITEMS.size()));
-                    zobie.setItemInHand(hand, new ItemStack(item));
-                }
-            }
-        });
-
-        ServerTickEvents.END_SERVER_TICK.register((server) -> {
-           for (ServerPlayer player: server.getPlayerList().getPlayers()) {
-               if (player.entityTags().contains("about_to_be_chill_as_fuck")) {
-                   int frozenTicks = player.getTicksFrozen();
-
-                   if (frozenTicks < 140) {
-                       player.setTicksFrozen(frozenTicks + 12);
-                   }
-
-                   if (player.getTicksFrozen() >= 140) {
-                       System.out.println("chill as fuck");
-                       player.setDeltaMovement(0, 0, 0);
-                       player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 3, 255));
-                   }
-               }
-           }
-        });
+        // todo: registry instead
+        EndServerTick.register();
+        EntityLoad.register();
+        ServerStarted.register();
 
         InventoryPayload.register(PayloadDirection.SERVER);
         InventoryPayload.initialize();

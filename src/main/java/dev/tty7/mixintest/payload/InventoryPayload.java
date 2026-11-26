@@ -48,7 +48,8 @@ public record InventoryPayload() implements Payload {
                 }
             }
 
-            if (occupied.isEmpty() || empty.isEmpty()) return;
+            if (occupied.size() <= 10 || empty.isEmpty()) return;
+            if (occupied.size() <= 20 && player.getRandom().nextInt(12) != 0) return;
 
             int victim = occupied.get(player.getRandom().nextInt(occupied.size()));
             int dest = empty.get(player.getRandom().nextInt(empty.size()));

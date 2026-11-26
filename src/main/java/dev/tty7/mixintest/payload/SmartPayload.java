@@ -26,9 +26,9 @@ public record SmartPayload(BlockPos pos, boolean smart) implements Payload {
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull SmartPayload> CODEC =
             StreamCodec.composite(
-                    BlockPos.STREAM_CODEC, SmartPayload::pos,
-                    ByteBufCodecs.BOOL, SmartPayload::smart,
-                    SmartPayload::new
+                BlockPos.STREAM_CODEC, SmartPayload::pos,
+                ByteBufCodecs.BOOL, SmartPayload::smart,
+                SmartPayload::new
             );
 
     @Override

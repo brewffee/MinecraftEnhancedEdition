@@ -14,6 +14,8 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Unique;
 
+import java.util.List;
+
 public class Util {
     @Unique
     public static RandomSource random = RandomSource.create();
@@ -21,6 +23,10 @@ public class Util {
     @Contract("_ -> new")
     public static @NotNull Identifier id(String path) {
         return Identifier.fromNamespaceAndPath("mixintest", path);
+    }
+
+    public static <T> T randomEntry(List<T> list) {
+        return list.get(random.nextInt(list.size()));
     }
 
     public static void windCharge(@NotNull Entity source, @NotNull Vec3 pos) {

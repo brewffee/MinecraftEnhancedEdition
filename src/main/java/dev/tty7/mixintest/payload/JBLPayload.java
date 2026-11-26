@@ -18,10 +18,10 @@ public record JBLPayload(String message, boolean interrupt, UUID speaker) implem
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull JBLPayload> CODEC =
             StreamCodec.composite(
-                    ByteBufCodecs.STRING_UTF8, JBLPayload::message,
-                    ByteBufCodecs.BOOL, JBLPayload::interrupt,
-                    UUIDUtil.STREAM_CODEC, JBLPayload::speaker,
-                    JBLPayload::new
+                ByteBufCodecs.STRING_UTF8, JBLPayload::message,
+                ByteBufCodecs.BOOL, JBLPayload::interrupt,
+                UUIDUtil.STREAM_CODEC, JBLPayload::speaker,
+                JBLPayload::new
             );
 
     @Override

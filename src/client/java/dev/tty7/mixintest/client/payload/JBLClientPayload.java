@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
-public record JBLClientPayload() implements ClientPayload {
+public class JBLClientPayload {
     public static void initialize() {
         ClientPlayNetworking.registerGlobalReceiver(JBLPayload.TYPE, JBLClientPayload::execute);
     }
@@ -27,9 +27,9 @@ public record JBLClientPayload() implements ClientPayload {
 
                 if (attenuation > 0.01f) {
                     ((RealNarrator) mc.getNarrator()).mixintest$getNarrator().say(
-                            /*"Parrot: " + */payload.message(),
-                            payload.interrupt(),
-                            attenuation
+                        payload.message(),
+                        payload.interrupt(),
+                        attenuation
                     );
                 }
             }

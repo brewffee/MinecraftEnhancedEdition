@@ -39,7 +39,6 @@
     "PigMixin",
     "PlayerMixin",
     "PortalShapeMixin",
-    "dev.tty7.mixintest.client.mixin.PreparedTextBuilderMixin",
     "PrimedTntMixin",
     "ProjectileMixin",
     "ReplaceDiskMixin",

@@ -6,35 +6,46 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.sheep.Sheep;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEgg;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.HitResult;
-import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
+
 @Mixin(ThrownEgg.class)
 public abstract class ThrownEggMixin {
     @Unique
-    private EntityType<?> mixintest$spawnABeast(@NotNull ThrownEgg egg) {
-        EntityType<?> entity = Groups.ALL_ENTITIES.get(egg.getRandom().nextInt(Groups.ALL_ENTITIES.size()));
+    private EntityType<?> mixintest$spawnABeast() {
+        EntityType<?> entity = Util.randomEntry(Groups.ALL_ENTITIES);
         if (Groups.FOR_BIDEN.contains(entity)) return EntityType.HORSE;
         return entity;
     }
 
     @Inject(method = "onHit", at = @At("HEAD"), cancellable = true)
-    private void surprise(HitResult hitResult, CallbackInfo ci) {
+    private void mixintest$surprise(HitResult hitResult, CallbackInfo ci) {
         ThrownEgg egg = (ThrownEgg) (Object) this;
-        Entity entity = mixintest$spawnABeast(egg).create(egg.level(), EntitySpawnReason.BUCKET);
+        Entity entity = mixintest$spawnABeast().create(egg.level(), EntitySpawnReason.BUCKET);
         if (entity != null) {
             if (entity instanceof AgeableMob) ((AgeableMob) entity).setAge(egg.getRandom().nextInt(48001) - 24000);
             if (entity instanceof Projectile proj) proj.setOwner(egg.getOwner());
+            if (entity instanceof ItemEntity ie) ie.setItem(new ItemStack(Util.randomEntry(Groups.ALL_ITEMS)));
+            if (entity instanceof Slime slime) slime.setSize(egg.getRandom().nextInt(127) + 1, true);
+            if (entity instanceof Sheep sheep) sheep.setColor(Util.randomEntry(List.of(DyeColor.values())));
+
+            entity.setYRot(egg.getRandom().nextFloat() * 360);
+            entity.setPos(egg.position());
 
             egg.level().addFreshEntity(entity);
-            entity.setPos(egg.position());
         }
 
         Util.windCharge(egg, hitResult.getLocation());

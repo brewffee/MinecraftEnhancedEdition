@@ -5,7 +5,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LightningBolt;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -24,12 +23,7 @@ public abstract class ServerLevelMixin {
 
         for (ServerPlayer player: level.players()) {
             if (!player.getItemBySlot(EquipmentSlot.HEAD).toString().contains("copper") && level.getRandom().nextInt(2500) != 0) continue;
-
-            LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.BUCKET);
-            if (lightning != null) {
-                lightning.moveOrInterpolateTo(player.getOnPos().getCenter());
-                level.addFreshEntity(lightning);
-            }
+            EntityType.LIGHTNING_BOLT.spawn(level, player.blockPosition(), EntitySpawnReason.BUCKET);
         }
     }
 

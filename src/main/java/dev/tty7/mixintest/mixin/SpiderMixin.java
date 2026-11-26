@@ -1,5 +1,6 @@
 package dev.tty7.mixintest.mixin;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -22,12 +23,7 @@ public abstract class SpiderMixin {
     private void mixintest$spawnTheDemons(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         Spider spider = (Spider) (Object) this;
         if (spider.getRandom().nextInt(5) == 0) {
-            CaveSpider demon = EntityType.CAVE_SPIDER.create(spider.level(), EntitySpawnReason.BUCKET);
-            if (demon == null) return;
-            demon.setPos(spider.position());
-            demon.setYRot(spider.getYRot());
-            demon.setXRot(spider.getXRot());
-            level.addFreshEntity(demon);
+            EntityType.CAVE_SPIDER.spawn((ServerLevel) spider.level(), spider.blockPosition(), EntitySpawnReason.BUCKET);
             spider.discard();
             cir.cancel();
         }

@@ -1,0 +1,32 @@
+package dev.tty7.mixintest.events;
+
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import org.jetbrains.annotations.NotNull;
+
+public class EndServerTick {
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(EndServerTick::execute);
+    }
+
+    public static void execute(@NotNull MinecraftServer server) {
+        for (ServerPlayer player: server.getPlayerList().getPlayers()) {
+            if (player.entityTags().contains("about_to_be_chill_as_fuck")) {
+                int frozenTicks = player.getTicksFrozen();
+
+                if (frozenTicks < 140) {
+                    player.setTicksFrozen(frozenTicks + 12);
+                }
+
+                if (player.getTicksFrozen() >= 140) {
+                    System.out.println("chill as fuck");
+                    player.setDeltaMovement(0, 0, 0);
+                    player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 3, 255));
+                }
+            }
+        }
+    }
+}

@@ -1,6 +1,6 @@
 package dev.tty7.mixintest.mixin;
 
-import dev.tty7.mixintest.entity.FunnyGuy;
+import dev.tty7.mixintest.entity.Skeletons;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
@@ -43,7 +43,7 @@ public abstract class AbstractSkeletonMixin {
     @Inject(method = "performRangedAttack", at = @At("HEAD"), cancellable = true)
     private void mixintest$splitShotRicochetMeta(LivingEntity target, float power, CallbackInfo ci) {
         AbstractSkeleton skeleton = (AbstractSkeleton) (Object) this;
-        if (!skeleton.entityTags().contains(FunnyGuy.ID) || skeleton.level().isClientSide()) return;
+        if (!skeleton.entityTags().contains(Skeletons.FUNNY_GUY) || skeleton.level().isClientSide()) return;
 
         ItemStack bow = skeleton.getItemBySlot(EquipmentSlot.MAINHAND);
         ItemStack projectile = skeleton.getProjectile(bow);

@@ -1,9 +1,9 @@
 package dev.tty7.mixintest.mixin;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.PrimedTnt;
-import net.minecraft.world.entity.monster.Creeper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,15 +16,9 @@ public abstract class PrimedTntMixin {
         PrimedTnt tnt = (PrimedTnt) (Object) this;
         if (tnt.level().isClientSide()) return;
 
-        Creeper oppenheimer = EntityType.CREEPER.create(tnt.level(), EntitySpawnReason.BUCKET);
-        if (oppenheimer == null) return;
+        EntityType.CREEPER.spawn((ServerLevel) tnt.level(), tnt.blockPosition(), EntitySpawnReason.BUCKET);
 
-        oppenheimer.setXRot(tnt.getXRot());
-        oppenheimer.setYRot(tnt.getYRot());
-        oppenheimer.setPos(tnt.position());
-        oppenheimer.level().addFreshEntity(oppenheimer);
         tnt.discard();
-
         ci.cancel();
     }
 }
