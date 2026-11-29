@@ -27,12 +27,10 @@ public abstract class AbstractSkeletonMixin {
         AbstractSkeleton abstractSkeleton = (AbstractSkeleton) (Object) this;
 
         if (abstractSkeleton.getType() == EntityType.SKELETON && (spawnReason == EntitySpawnReason.NATURAL || spawnReason == EntitySpawnReason.SPAWN_ITEM_USE)) {
-            System.out.println("marking for death!!");
             abstractSkeleton.entityTags().add("marked_for_death");
         }
 
         if (abstractSkeleton.getType() == EntityType.WITHER_SKELETON && (spawnReason == EntitySpawnReason.NATURAL || spawnReason == EntitySpawnReason.SPAWN_ITEM_USE)) {
-            System.out.println("marking for life!!");
             abstractSkeleton.entityTags().add("marked_for_life");
         }
     }

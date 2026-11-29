@@ -27,7 +27,6 @@ public class Skeletons {
     public static void transform(@NotNull AbstractSkeleton skeleton) {
         if (skeleton.level().isClientSide()) return;
 
-        System.out.println("what the fuck dude");
         AttributeInstance speed = skeleton.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) {
             speed.addOrUpdateTransientModifier(
@@ -49,27 +48,27 @@ public class Skeletons {
         skeleton.playSound(SoundEvents.ELDER_GUARDIAN_AMBIENT);
     }
 
-    public static boolean createSkeleton(@NotNull AbstractSkeleton skeleton, @NotNull Set<String> entityTags) {
+    public static void createSkeleton(@NotNull AbstractSkeleton skeleton, @NotNull Set<String> entityTags) {
         AbstractSkeleton newGuy = null;
 
         if (entityTags.contains("marked_for_death")) {
             newGuy = EntityType.WITHER_SKELETON.create(skeleton.level(), EntitySpawnReason.BUCKET);
 
-            if (newGuy == null) return false;
+            if (newGuy == null) return;
 
             newGuy.addTag(Skeletons.SPOOKY_GUY);
 
         } else if (entityTags.contains("marked_for_life")) {
             newGuy = EntityType.SKELETON.create(skeleton.level(), EntitySpawnReason.BUCKET);
 
-            if (newGuy == null) return false;
+            if (newGuy == null) return;
 
             newGuy.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOW));
             newGuy.setArrowCount(25565);
             newGuy.addTag(Skeletons.FUNNY_GUY);
         }
 
-        if (newGuy == null) return false;
+        if (newGuy == null) return;
 
         newGuy.setPos(skeleton.position());
         newGuy.setXRot(skeleton.getXRot());
@@ -77,13 +76,10 @@ public class Skeletons {
         newGuy.setYBodyRot(skeleton.yBodyRot);
         newGuy.setDeltaMovement(skeleton.getDeltaMovement());
 
-        if (!skeleton.level().addFreshEntity(newGuy)) {
-            return false;
-        }
+        if (!skeleton.level().addFreshEntity(newGuy)) return;
 
         Skeletons.transform(newGuy);
 
         skeleton.discard();
-        return true;
     }
 }

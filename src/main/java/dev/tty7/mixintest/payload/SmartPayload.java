@@ -36,12 +36,10 @@ public record SmartPayload(BlockPos pos, boolean smart) implements Payload {
         return TYPE;
     }
 
-    public static void register(@NotNull PayloadDirection dir) {
-        if (dir.has(PayloadDirection.SERVER)) PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
-        if (dir.has(PayloadDirection.CLIENT)) PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
-    }
+    public static void register(@NotNull Payload.Direction dir) {
+        if (dir.has(Payload.Direction.SERVER)) PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
+        if (dir.has(Payload.Direction.CLIENT)) PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
 
-    public static void initialize() {
         ServerPlayNetworking.registerGlobalReceiver(SmartPayload.TYPE, SmartPayload::executeServer);
     }
 

@@ -20,8 +20,11 @@ public class EntityLoad {
     }
 
     public static void execute(Entity entity, ServerLevel level) {
-        if ((entity instanceof AbstractSkeleton skele) && !Collections.disjoint(skele.entityTags(), Skeletons.TYPES)) {
-            Skeletons.transform(skele);
+        if ((entity instanceof AbstractSkeleton skele)) {
+            if (!Collections.disjoint(skele.entityTags(), Skeletons.TYPES)) return;
+            if (Collections.disjoint(skele.entityTags(), Skeletons.MARKS)) return;
+
+            Skeletons.createSkeleton(skele, skele.entityTags());
         }
 
         if (entity instanceof Zombie zobie) {

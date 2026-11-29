@@ -16,20 +16,10 @@ public class Mixintest implements ModInitializer {
         EntityLoad.register();
         ServerStarted.register();
 
-        InventoryPayload.register(PayloadDirection.SERVER);
-        InventoryPayload.initialize();
-
-        TreasurePayload.register(PayloadDirection.SERVER);
-        TreasurePayload.initialize();
-
-        ShitPayload.register(PayloadDirection.SERVER);
-        ShitPayload.initialize();
-
-        SmartPayload.register(PayloadDirection.SERVER);
-
-        SmartPayload.initialize();
-
-        JBLPayload.register(PayloadDirection.BOTH);
-        JBLPayload.initialize();
+        InventoryPayload.register(Payload.Direction.SERVER);
+        TreasurePayload.register(Payload.Direction.SERVER);
+        ShitPayload.register(Payload.Direction.SERVER);
+        SmartPayload.register(Payload.Direction.SERVER);
+        JBLPayload.register(Payload.Direction.BOTH);
     }
 }
