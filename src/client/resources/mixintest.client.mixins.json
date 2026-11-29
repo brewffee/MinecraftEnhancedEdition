@@ -4,6 +4,7 @@
   "package": "dev.tty7.mixintest.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "AbstractBoatRendererMixin",
     "BoatRenderStateMixin",
     "ConfirmLinkScreenMixin",
     "ConfirmScreenAccess",
@@ -17,11 +18,11 @@
     "MusicManagerMixin",
     "PanoramaMixin",
     "PauseScreenMixin",
+    "PreparedTextBuilderMixin",
     "RealNarrator",
     "ScreenAccess",
     "TitleScreenMixin",
-    "AbstractBoatRendererMixin",
-    "PreparedTextBuilderMixin"
+    "InventoryScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

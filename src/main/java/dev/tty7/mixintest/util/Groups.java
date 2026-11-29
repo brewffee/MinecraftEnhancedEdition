@@ -2,6 +2,7 @@ package dev.tty7.mixintest.util;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -14,6 +15,10 @@ public class Groups {
     public static final List<EntityType<?>> ALL_ENTITIES = BuiltInRegistries.ENTITY_TYPE.stream().toList();
 
     public static final List<Item> ALL_ITEMS = BuiltInRegistries.ITEM.stream().toList();
+
+    public static final List<EntityType<?>> ALL_MOBS = BuiltInRegistries.ENTITY_TYPE.stream()
+            .filter(t -> t.getCategory() != MobCategory.MISC)
+            .toList();
 
     public static final Set<Item> STEWS = Set.of(
             Items.BEETROOT_SOUP,
