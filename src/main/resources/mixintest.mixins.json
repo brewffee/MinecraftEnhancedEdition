@@ -12,6 +12,7 @@
     "BlazeAttackGoalMixin",
     "BlockMixin",
     "BoneMealItemMixin",
+    "BowItemMixin",
     "BucketItemMixin",
     "ChestBlockMixin",
     "CombatTrackerMixin",

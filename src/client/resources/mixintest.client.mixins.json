@@ -6,6 +6,7 @@
   "client": [
     "AbstractBoatRendererMixin",
     "BoatRenderStateMixin",
+    "CameraMixin",
     "ConfirmLinkScreenMixin",
     "ConfirmScreenAccess",
     "EnderDragonRendererInvoker",
@@ -14,6 +15,8 @@
     "GuiMixin",
     "GuiRendererMixin",
     "InventoryScreenMixin",
+    "ItemInHandRendererMixin",
+    "LevelRendererMixin",
     "LoadingOverlayMixin",
     "MinecraftMixin",
     "MusicManagerMixin",

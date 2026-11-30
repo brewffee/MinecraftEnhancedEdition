@@ -25,7 +25,11 @@ public class Util {
         return Identifier.fromNamespaceAndPath("mixintest", path);
     }
 
-    public static <T> T randomEntry(List<T> list) {
+    public static boolean isAlmostZero(double value) {
+        return Math.abs(value) < 0.0001;
+    }
+
+    public static <T> T randomEntry(@NotNull List<T> list) {
         return list.get(random.nextInt(list.size()));
     }
 

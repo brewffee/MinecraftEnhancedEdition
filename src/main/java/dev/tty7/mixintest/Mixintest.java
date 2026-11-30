@@ -21,5 +21,6 @@ public class Mixintest implements ModInitializer {
         ShitPayload.register(Payload.Direction.SERVER);
         SmartPayload.register(Payload.Direction.SERVER);
         JBLPayload.register(Payload.Direction.BOTH);
+        MissilePayload.register(Payload.Direction.CLIENT);
     }
 }

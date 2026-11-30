@@ -2,10 +2,13 @@ package dev.tty7.mixintest.client.events;
 
 import dev.tty7.mixintest.payload.ShitPayload;
 import dev.tty7.mixintest.payload.TreasurePayload;
+import dev.tty7.mixintest.util.Util;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -13,6 +16,15 @@ import org.jetbrains.annotations.NotNull;
 
 public class EndClientTick {
     private static boolean hadBooty = false;
+
+    private static int missileId = -1;
+
+    private static int missileTicks = 0;
+
+    public static void trackMissile(int id) {
+        missileId = id;
+        missileTicks = 60;
+    }
 
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(EndClientTick::execute);
@@ -23,6 +35,32 @@ public class EndClientTick {
             hadBooty = false;
             return;
         }
+
+        missile(client);
+        handleTheBooty(client);
+    }
+
+    private static void missile(@NotNull Minecraft client) {
+        assert client.level != null;
+        assert client.player != null;
+
+        if (missileId != -1) {
+            Entity entity = client.level.getEntity(missileId);
+
+            if (entity instanceof AbstractArrow arrow && arrow.isAlive() && !Util.isAlmostZero(arrow.getDeltaMovement().lengthSqr()) && missileTicks > 0) {
+                client.setCameraEntity(arrow);
+                missileTicks--;
+            } else {
+                client.setCameraEntity(client.player);
+                missileId = -1;
+                missileTicks = 0;
+            }
+        }
+    }
+
+    private static void handleTheBooty(@NotNull Minecraft client) {
+        assert client.level != null;
+        assert client.player != null;
 
         boolean foundTheBooty = false;
 
