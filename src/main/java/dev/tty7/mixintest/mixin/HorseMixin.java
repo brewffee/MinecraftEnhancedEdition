@@ -17,6 +17,8 @@ public abstract class HorseMixin {
     private void mixintest$steppingMadAsFFuck(@NotNull SoundType soundType, @NotNull CallbackInfo ci) {
         Horse horse = (Horse) (Object) this;
         horse.playSound(SoundEvents.HORSE_ANGRY, soundType.getVolume() * 0.6F, soundType.getPitch());
+
+        horse.ejectPassengers();
         ci.cancel();
     }
 

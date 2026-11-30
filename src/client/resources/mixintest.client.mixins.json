@@ -13,6 +13,7 @@
     "GameNarratorMixin",
     "GuiMixin",
     "GuiRendererMixin",
+    "InventoryScreenMixin",
     "LoadingOverlayMixin",
     "MinecraftMixin",
     "MusicManagerMixin",
@@ -21,8 +22,7 @@
     "PreparedTextBuilderMixin",
     "RealNarrator",
     "ScreenAccess",
-    "TitleScreenMixin",
-    "InventoryScreenMixin"
+    "TitleScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

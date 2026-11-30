@@ -18,7 +18,7 @@ public abstract class ItemStackMixin {
     private void mixintest$tungTungLives(int amount, ServerLevel level, ServerPlayer player, CallbackInfoReturnable<Integer> cir) {
         ItemStack stack = (ItemStack) (Object) this;
 
-        if (stack.is(Items.WOODEN_HOE) && level.getRandom().nextInt(10) != 0) {
+        if (stack.is(Items.WOODEN_HOE) && level.getRandom().nextInt(5) != 0) {
             cir.setReturnValue(0);
         }
 

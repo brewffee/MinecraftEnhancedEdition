@@ -1,0 +1,28 @@
+package dev.tty7.mixintest.mixin;
+
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.cow.Cow;
+import org.jetbrains.annotations.NotNull;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(Mob.class)
+public abstract class MobMixin {
+    @Inject(method = "isSaddled", at = @At("HEAD"), cancellable = true)
+    private void mixintest$cantMan(@NotNull CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(false);
+    }
+
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void mixintest$cowsCanFly(CallbackInfo ci) {
+        Mob mob = (Mob) (Object) this;
+        if (mob.level().isClientSide()) return;
+
+        if (mob instanceof Cow && mob.onGround() && mob.getRandom().nextInt(20) == 0) {
+            mob.jumpFromGround();
+        }
+    }
+}
