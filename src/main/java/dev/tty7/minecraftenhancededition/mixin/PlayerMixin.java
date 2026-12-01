@@ -3,6 +3,7 @@ package dev.tty7.minecraftenhancededition.mixin;
 import dev.tty7.minecraftenhancededition.access.Drank;
 import dev.tty7.minecraftenhancededition.access.FakeDrowning;
 import dev.tty7.minecraftenhancededition.access.SuperMario;
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -144,14 +146,7 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
         Player player = (Player) (Object) this;
 
         if (player.getItemBySlot(EquipmentSlot.FEET).is(Items.GOLDEN_BOOTS)) {
-            player.level().playSound(
-                null,
-                player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BELL_BLOCK,
-                SoundSource.BLOCKS,
-                vol,
-                0.8f + player.getRandom().nextFloat() * 0.4f
-            );
+            Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, vol, 0.8f + player.getRandom().nextFloat() * 0.4f);
         }
     }
 
@@ -183,18 +178,13 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
             BlockState below = player.level().getBlockState(belowPos);
 
             if (below.is(BlockTags.BASE_STONE_OVERWORLD) && player.getRandom().nextInt(160) == 0) {
-                double x = player.getX() + player.getRandom().nextInt(9) - 4;
-                double y = player.getY() + player.getRandom().nextInt(3) - 1;
-                double z = player.getZ() + player.getRandom().nextInt(9) - 4;
-
-                serverPlayer.level().playSound(
-                    null,
-                    x, y, z,
-                    SoundEvents.SCULK_CLICKING,
-                    SoundSource.BLOCKS,
-                    1,
-                    0.8f + player.getRandom().nextFloat() * 0.4f
+                Vec3 randPos = Util.pos(player).add(
+                    player.getRandom().nextInt(9) - 4,
+                    player.getRandom().nextInt(3) - 1,
+                    player.getRandom().nextInt(9) - 4
                 );
+
+                Util.playSound(serverPlayer.level(), randPos, SoundEvents.SCULK_CLICKING, SoundSource.BLOCKS, 1, 0.8f + player.getRandom().nextFloat() * 0.4f);
             }
         }
     }

@@ -1,6 +1,7 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
 import dev.tty7.minecraftenhancededition.util.Groups;
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -23,13 +24,7 @@ public abstract class ItemStackMixin {
         }
 
         if (Groups.MIDAS.contains(stack.getItem())) {
-            level.playSound(
-                null,
-                player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BELL_BLOCK,
-                SoundSource.PLAYERS,
-                1.2f, level.getRandom().nextFloat() * 0.4f + 0.8f
-            );
+            Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.2f, level.getRandom().nextFloat() * 0.4f + 0.8f);
         }
     }
 }

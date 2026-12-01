@@ -38,12 +38,7 @@ public abstract class JukeboxBlockMixin {
 
         if (level.getRandom().nextInt(18) == 0) {
             level.destroyBlock(pos, false);
-            level.playSound(
-                null,
-                pos.getX(), pos.getY(), pos.getZ(),
-                SoundEvents.AMBIENT_CAVE, SoundSource.BLOCKS,
-                1.5f, 0.8f + player.getRandom().nextFloat() * 0.4f
-            );
+            Util.playSound(level, pos, SoundEvents.AMBIENT_CAVE, SoundSource.BLOCKS, 1.5f, 0.8f + player.getRandom().nextFloat() * 0.4f);
             Util.explode(level, pos);
         }
 

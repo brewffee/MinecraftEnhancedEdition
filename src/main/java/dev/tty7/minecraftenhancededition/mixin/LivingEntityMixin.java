@@ -235,7 +235,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
             BlockPos pos = entity.getOnPos();
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.BUCKET);
             if (bolt != null) {
-                bolt.moveOrInterpolateTo(new Vec3(pos.getX(), pos.getY(), pos.getZ()));
+                bolt.moveOrInterpolateTo(new Vec3(pos));
                 bolt.setVisualOnly(true);
                 level.addFreshEntity(bolt);
             }

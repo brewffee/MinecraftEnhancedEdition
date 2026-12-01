@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.EnderMan;
@@ -21,13 +22,7 @@ public abstract class EnderManMixin {
         if (target == null) return;
 
         target.teleportTo(man.getX(), man.getY(), man.getZ());
-        man.level().playSound(
-            null,
-            man.getX(), man.getY(), man.getZ(),
-            SoundEvents.ENDERMAN_TELEPORT,
-            man.getSoundSource(),
-            1, 1
-        );
+        Util.playSound(man, SoundEvents.ENDERMAN_TELEPORT, man.getSoundSource());
     }
 
     @Mixin(targets = "net.minecraft.world.entity.monster.EnderMan$EndermanTakeBlockGoal")

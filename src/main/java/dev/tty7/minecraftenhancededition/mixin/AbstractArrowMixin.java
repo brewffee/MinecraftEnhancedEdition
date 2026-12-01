@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -59,15 +60,8 @@ public abstract class AbstractArrowMixin {
             0
         );
 
-        level.playSound(
-            null, player.blockPosition(),
-            SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f, 1
-        );
-
-        level.playSound(
-            null, player.blockPosition(),
-            SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.3f, level.getRandom().nextFloat() * 0.4f + 0.8f
-        );
+        Util.playSound(player, SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f);
+        Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.3f, level.getRandom().nextFloat() * 0.4f + 0.8f);
 
         Vec3 velocity = arrow.getDeltaMovement();
         player.push(velocity.x * 2, 1.2, velocity.z * 2);

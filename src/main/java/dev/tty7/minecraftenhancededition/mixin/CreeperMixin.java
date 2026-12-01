@@ -30,16 +30,14 @@ public abstract class CreeperMixin {
         if (!(target instanceof ServerPlayer) || creeper.level().isClientSide() || mee$hasFuckedYouUppppp > 0) return;
 
         // surprise motherfucker
-        creeper.level().playSound(
-            null, creeper.blockPosition(), SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.HOSTILE, 3.0f, 1
-        );
+        Util.playSound(creeper, SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.HOSTILE, 3f);
 
         Vec3 direction = target.position().subtract(creeper.position());
         double launchForce = Math.sqrt(direction.x * direction.x + direction.z * direction.z);
 
         if (!Util.isAlmostZero(launchForce)) {
-            double speed = 2.4;
-            double jump = 0.5;
+            double speed = 2.2;
+            double jump = 0.6;
 
             Vec3 newVelocity = new Vec3(
                 direction.x / launchForce * speed,

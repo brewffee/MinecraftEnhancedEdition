@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -52,7 +53,7 @@ public abstract class EnderChestBlockMixin {
                         0
                     );
 
-                    serverLevel.playSound(null, dest, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1, 1);
+                    Util.playSound(serverLevel, dest, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS);
 
                     BlockHitResult newHit = new BlockHitResult(
                         Vec3.atCenterOf(dest),
@@ -76,8 +77,8 @@ public abstract class EnderChestBlockMixin {
 
         if (!succeeded) {
             serverLevel.destroyBlock(pos, false);
-            serverLevel.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.2f, 1);
-            serverLevel.playSound(null, pos, SoundEvents.PILLAGER_CELEBRATE, SoundSource.BLOCKS, 1.2f, 1);
+            Util.playSound(serverLevel, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.2f);
+            Util.playSound(serverLevel, pos, SoundEvents.PILLAGER_CELEBRATE, SoundSource.BLOCKS, 1.2f);
         }
 
         cir.setReturnValue(InteractionResult.SUCCESS);

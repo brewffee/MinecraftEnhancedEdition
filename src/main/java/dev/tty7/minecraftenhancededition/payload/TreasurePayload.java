@@ -31,7 +31,7 @@ public record TreasurePayload() implements CustomPacketPayload {
             ServerPlayer player = context.player();
 
             player.addTag("about_to_be_chill_as_fuck");
-            player.level().playSound(null, player.blockPosition(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS, 1, 1);
+            Util.playSound(player, SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS);
         });
     }
 }

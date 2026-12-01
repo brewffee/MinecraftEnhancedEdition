@@ -36,7 +36,8 @@ public abstract class ThrownEnderpearlMixin {
 
         this.mee$life++;
         if (this.mee$life >= 40) {
-            Vec3 location = new Vec3(pearl.getX(), pearl.getY(),pearl.getZ());
+            Vec3 location = Util.pos(pearl);
+
 
             Util.explode(pearl, 2.5f);
 

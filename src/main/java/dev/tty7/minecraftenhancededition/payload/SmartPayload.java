@@ -50,7 +50,7 @@ public record SmartPayload(BlockPos pos, boolean smart) implements CustomPacketP
         ServerPlayer player = context.player();
         ServerLevel level = context.player().level();
 
-        if (level.hasChunkAt(pos) || !player.blockPosition().closerThan(pos, player.blockInteractionRange() + 1)) return;
+        if (level.isLoaded(pos) || !player.blockPosition().closerThan(pos, player.blockInteractionRange() + 1)) return;
 
         BlockState state = level.getBlockState(pos);
         if (!state.is(Blocks.END_PORTAL_FRAME) || state.getValue(EndPortalFrameBlock.HAS_EYE)) return;
@@ -84,12 +84,7 @@ public record SmartPayload(BlockPos pos, boolean smart) implements CustomPacketP
                 level.globalLevelEvent(1038, blockPos.offset(1, 0, 1), 0);
             }
         } else {
-            level.playSound(
-                null,
-                pos,
-                SoundEvents.ENDER_EYE_DEATH,
-                SoundSource.BLOCKS
-            );
+            Util.playSound(level, pos, SoundEvents.ENDER_EYE_DEATH, SoundSource.BLOCKS);
         }
 
         useHand.shrink(1);

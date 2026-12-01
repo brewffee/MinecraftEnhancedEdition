@@ -1,9 +1,12 @@
 package dev.tty7.minecraftenhancededition.util;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.Entity;
@@ -33,8 +36,13 @@ public class Util {
         return randomEntry(list, random);
     }
 
-    public static <T> T randomEntry(@NotNull List<T> list, RandomSource randomSource) {
+    public static <T> T randomEntry(@NotNull List<T> list, @NotNull RandomSource randomSource) {
         return list.get(randomSource.nextInt(list.size()));
+    }
+
+    @Contract("_ -> new")
+    public static @NotNull Vec3 pos(@NotNull Entity entity) {
+        return new Vec3(entity.getX(), entity.getY(), entity.getZ());
     }
 
     public static void windCharge(@NotNull Entity source, @NotNull Vec3 pos) {
@@ -46,7 +54,7 @@ public class Util {
             source,
             null,
             AbstractWindCharge.EXPLOSION_DAMAGE_CALCULATOR,
-            pos.x(), pos.y(), pos.z(),
+            pos.x, pos.y, pos.z,
             factor,
             false,
             Level.ExplosionInteraction.TRIGGER,
@@ -85,5 +93,53 @@ public class Util {
 
     public static void explode(@NotNull Level level, @NotNull Vec3 pos, float factor, boolean fire) {
         level.explode(null, pos.x, pos.y, pos.z, factor, fire, Level.ExplosionInteraction.TNT);
+    }
+
+    public static void playSound(Entity entity, SoundEvent event, SoundSource source) {
+        playSound(entity, event, source, 1, 1);
+    }
+
+    public static void playSound(Entity entity, SoundEvent event, SoundSource source, float volume) {
+        playSound(entity, event, source, volume, 1);
+    }
+
+    public static void playSound(@NotNull Entity entity, SoundEvent event, SoundSource source, float volume, float pitch) {
+        entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), event, source, volume, pitch);
+    }
+
+    public static void playSound(@NotNull Level level, BlockPos pos, @NotNull Holder<@NotNull SoundEvent> eventHolder, SoundSource source) {
+        playSound(level, pos, eventHolder.value(), source, 1, 1);
+    }
+
+    public static void playSound(@NotNull Level level, BlockPos pos, @NotNull Holder<@NotNull SoundEvent> eventHolder, SoundSource source, float volume) {
+        playSound(level, pos, eventHolder.value(), source, volume, 1);
+    }
+
+    public static void playSound(@NotNull Level level, BlockPos pos, @NotNull Holder<@NotNull SoundEvent> eventHolder, SoundSource source, float volume, float pitch) {
+        playSound(level, pos, eventHolder.value(), source, volume, pitch);
+    }
+
+    public static void playSound(@NotNull Level level, Vec3 pos, SoundEvent event, SoundSource source) {
+        playSound(level, pos, event, source, 1, 1);
+    }
+
+    public static void playSound(@NotNull Level level, Vec3 pos, SoundEvent event, SoundSource source, float volume) {
+        playSound(level, pos, event, source, volume, 1);
+    }
+
+    public static void playSound(@NotNull Level level, @NotNull Vec3 pos, SoundEvent event, SoundSource source, float volume, float pitch) {
+        level.playSound(null, pos.x, pos.y, pos.z, event, source, volume, pitch);
+    }
+
+    public static void playSound(@NotNull Level level, BlockPos pos, SoundEvent event, SoundSource source) {
+        playSound(level, pos, event, source, 1, 1);
+    }
+
+    public static void playSound(@NotNull Level level, BlockPos pos, SoundEvent event, SoundSource source, float volume) {
+        playSound(level, pos, event, source, volume, 1);
+    }
+
+    public static void playSound(@NotNull Level level, BlockPos pos, SoundEvent event, SoundSource source, float volume, float pitch) {
+        level.playSound(null, pos, event, source, volume, pitch);
     }
 }

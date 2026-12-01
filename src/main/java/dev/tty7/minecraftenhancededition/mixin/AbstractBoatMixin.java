@@ -1,6 +1,7 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
 import dev.tty7.minecraftenhancededition.access.DeadBoat;
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -129,13 +130,7 @@ public abstract class AbstractBoatMixin implements DeadBoat {
 
         if (!boat.level().isClientSide()) {
             if (age == 1) {
-                boat.level().playSound(
-                    null,
-                    boat.blockPosition(),
-                    SoundEvents.ENDER_DRAGON_DEATH,
-                    SoundSource.BLOCKS,
-                    0.25f, 1
-                );
+                Util.playSound(boat, SoundEvents.ENDER_DRAGON_DEATH, SoundSource.BLOCKS, 0.25f);
 
                 if (deadBoat.mee$getHurter() instanceof ServerPlayer hurter) {
                     Component challengeName = Component.literal("[Free the Sea]")

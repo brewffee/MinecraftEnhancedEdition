@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -34,9 +35,10 @@ public abstract class ChestBlockMixin {
             0
         );
 
-        serverLevel.playSound(null, pos, SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f, 1);
-        serverLevel.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.2f, 1);
-        serverLevel.playSound(null, pos, SoundEvents.PILLAGER_CELEBRATE, SoundSource.BLOCKS, 1.2f, 1);
+        Util.playSound(serverLevel, pos, SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f);
+        Util.playSound(serverLevel, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.2f);
+        Util.playSound(serverLevel, pos, SoundEvents.PILLAGER_CELEBRATE, SoundSource.BLOCKS, 1.2f);
+
         serverLevel.destroyBlock(pos, true, player);
     }
 }
