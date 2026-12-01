@@ -22,6 +22,8 @@ public abstract class SpiderMixin {
     @Inject(method = "finalizeSpawn", at = @At("TAIL"), cancellable = true)
     private void mee$spawnTheDemons(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         Spider spider = (Spider) (Object) this;
+        if (spider instanceof CaveSpider) return;
+
         if (spider.getRandom().nextInt(8) == 0) {
             EntityType.CAVE_SPIDER.spawn((ServerLevel) spider.level(), spider.blockPosition(), EntitySpawnReason.BUCKET);
             spider.discard();

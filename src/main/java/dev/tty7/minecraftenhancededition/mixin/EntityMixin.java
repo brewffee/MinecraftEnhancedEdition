@@ -16,10 +16,9 @@ public abstract class EntityMixin {
     private void mee$steppingMadAsFFuck(CallbackInfo ci) {
         Entity entity = (Entity) (Object) this;
         if (entity instanceof AbstractHorse horse && !horse.isTamed()) {
-
             for (Entity passenger: horse.getPassengers()) {
                 Vec3 horseAngle = horse.getLookAngle().multiply(-1.6, 0, -1.6);
-                passenger.setDeltaMovement(horseAngle.x, 1.8, horseAngle.y);
+                passenger.setDeltaMovement(horseAngle.x, 1.8, horseAngle.z);
             }
             LOGGER.info("She mad asf");
         }

@@ -50,6 +50,6 @@ public abstract class FishingHookMixin {
             }
         }
 
-        return false;
+        return instance.addFreshEntity(entity);
     }
 }

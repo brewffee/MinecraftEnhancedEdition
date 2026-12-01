@@ -30,8 +30,11 @@ public record TreasurePayload() implements Payload {
 
     @Override
     public void executeServer(ServerPlayNetworking.@NotNull Context context) {
-        ServerPlayer player = context.player();
-        player.addTag("about_to_be_chill_as_fuck");
-        player.level().playSound(null, player.blockPosition(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS, 1, 1);
+        context.server().execute(() -> {
+            ServerPlayer player = context.player();
+
+            player.addTag("about_to_be_chill_as_fuck");
+            player.level().playSound(null, player.blockPosition(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS, 1, 1);
+        });
     }
 }

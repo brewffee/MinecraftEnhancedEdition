@@ -53,6 +53,10 @@ public record SmartPayload(BlockPos pos, boolean smart) implements Payload {
         ServerPlayer player = context.player();
         ServerLevel level = context.player().level();
 
+        ItemStack useHand = player.getMainHandItem();
+        if (!useHand.is(Items.ENDER_EYE)) useHand = player.getOffhandItem();
+        if (!useHand.is(Items.ENDER_EYE)) return; //what?? are you stupid?
+
         BlockState state = level.getBlockState(pos);
         if (!state.is(Blocks.END_PORTAL_FRAME)) return;
 
@@ -81,16 +85,12 @@ public record SmartPayload(BlockPos pos, boolean smart) implements Payload {
             }
         } else {
             level.playSound(
-                    null,
-                    pos,
-                    SoundEvents.ENDER_EYE_DEATH,
-                    SoundSource.BLOCKS
+                null,
+                pos,
+                SoundEvents.ENDER_EYE_DEATH,
+                SoundSource.BLOCKS
             );
         }
-
-        ItemStack useHand = player.getMainHandItem();
-        if (!useHand.is(Items.ENDER_EYE)) useHand = player.getOffhandItem();
-        if (!useHand.is(Items.ENDER_EYE)) return; //what?? are you stupid?
 
         useHand.shrink(1);
     }

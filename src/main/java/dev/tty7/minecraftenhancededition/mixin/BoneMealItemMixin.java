@@ -25,7 +25,7 @@ public abstract class BoneMealItemMixin {
 
         if (state.is(BlockTags.CROPS) && level.getRandom().nextBoolean()) {
             level.setBlock(pos, Blocks.DEAD_BUSH.defaultBlockState(), Block.UPDATE_ALL);
-            cir.cancel();
+            cir.setReturnValue(InteractionResult.SUCCESS);
         }
     }
 }

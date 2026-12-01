@@ -12,14 +12,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-import org.spongepowered.asm.mixin.Unique;
 
 import java.util.List;
 
 import static dev.tty7.minecraftenhancededition.MinecraftEnhancedEdition.MOD_ID;
 
 public class Util {
-    @Unique
     public static final RandomSource random = RandomSource.create();
 
     @Contract("_ -> new")

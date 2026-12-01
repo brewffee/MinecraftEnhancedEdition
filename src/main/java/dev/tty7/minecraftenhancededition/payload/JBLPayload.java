@@ -38,12 +38,14 @@ public record JBLPayload(String message, boolean interrupt, UUID speaker) implem
 
     @Override
     public void executeServer(ServerPlayNetworking.@NotNull Context context) {
-        ServerPlayer player = context.player();
+        context.server().execute(() -> {
+            ServerPlayer player = context.player();
 
-        for (ServerPlayer other: player.level().players()) {
-            if (other != player) {
-                ServerPlayNetworking.send(other, new JBLPayload(this.message(), this.interrupt(), player.getUUID()));
+            for (ServerPlayer other: player.level().players()) {
+                if (other != player) {
+                    ServerPlayNetworking.send(other, new JBLPayload(this.message(), this.interrupt(), player.getUUID()));
+                }
             }
-        }
+        });
     }
 }

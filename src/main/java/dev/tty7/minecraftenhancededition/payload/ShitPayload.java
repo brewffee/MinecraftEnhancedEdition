@@ -28,8 +28,10 @@ public record ShitPayload() implements Payload {
 
     @Override
     public void executeServer(@NotNull ServerPlayNetworking.Context context) {
-        ServerPlayer player = context.player();
-        player.removeTag("about_to_be_chill_as_fuck");
-        player.removeTag("cold_as_ice");
+        context.server().execute(() -> {
+            ServerPlayer player = context.player();
+            player.removeTag("about_to_be_chill_as_fuck");
+            player.removeTag("cold_as_ice");
+        });
     }
 }

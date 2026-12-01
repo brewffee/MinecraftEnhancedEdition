@@ -2,6 +2,7 @@ package dev.tty7.minecraftenhancededition.mixin;
 
 import dev.tty7.minecraftenhancededition.access.ImpendingDoom;
 import dev.tty7.minecraftenhancededition.access.SuperMario;
+import dev.tty7.minecraftenhancededition.access.TeslaDamage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,7 +18,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.pig.Pig;
-import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +37,7 @@ import java.util.List;
 import static dev.tty7.minecraftenhancededition.MinecraftEnhancedEdition.LOGGER;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin implements ImpendingDoom {
+public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
     @Unique
     private final int mee$bowser = 12;
 
@@ -209,7 +209,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
         doomed.mee$setDoomer(newSource);
 
         LOGGER.info("hit by tha stick ");
-        cir.cancel();
+        cir.setReturnValue(false);
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
@@ -260,8 +260,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
         LivingEntity entity = (LivingEntity) (Object) this;
         Level level = entity.level();
         if (source.is(DamageTypes.DROWN) && !(entity instanceof Zombie) && !level.isClientSide()) {
-            Drowned drowned = EntityType.DROWNED.spawn((ServerLevel) level, entity.blockPosition(), EntitySpawnReason.NATURAL);
-            if (drowned != null) level.addFreshEntity(drowned);
+            EntityType.DROWNED.spawn((ServerLevel) level, entity.blockPosition(), EntitySpawnReason.NATURAL);
         }
     }
 
@@ -270,6 +269,11 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
 
     @Unique
     private float mee$teslaDmg = 0;
+
+    @Override
+    public void mee$setTeslaDmg(float damage) {
+        this.mee$teslaDmg = damage;
+    }
 
     @Inject(method = "hurtServer", at = @At("HEAD"))
     private void mee$teslaBullets(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
@@ -289,6 +293,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom {
 
         for (LivingEntity other: nearby) {
             if (entity.getRandom().nextBoolean()) {
+                ((TeslaDamage) other).mee$setTeslaDmg(damage * 0.5f);
                 other.addTag("mark_for_tesla");
             }
         }
