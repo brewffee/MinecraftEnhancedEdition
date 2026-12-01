@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "id": "mixintest",
+  "id": "minecraft_enhanced_edition",
   "version": "${version}",
-  "name": "mixintest",
+  "name": "Minecraft: Enhanced Edition",
   "description": "",
   "authors": ["brewffee"],
   "contact": {},
   "license": "unlicense",
-  "icon": "assets/mixintest/icon.png",
+  "icon": "assets/minecraftenhancededition/icon.png",
   "environment": "*",
   "entrypoints": {
     "client": [
-      "dev.tty7.mixintest.client.MixintestClient"
+      "dev.tty7.minecraftenhancededition.client.MinecraftEnhancedEditionClient"
     ],
     "main": [
-      "dev.tty7.mixintest.Mixintest"
+      "dev.tty7.minecraftenhancededition.MinecraftEnhancedEdition"
     ]
   },
   "mixins": [
-    "mixintest.mixins.json",
+    "minecraftenhancededition.mixins.json",
     {
-      "config": "mixintest.client.mixins.json",
+      "config": "minecraftenhancededition.client.mixins.json",
       "environment": "client"
     }
   ],

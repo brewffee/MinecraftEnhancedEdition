@@ -14,7 +14,7 @@ loom {
     splitEnvironmentSourceSets()
 
     mods {
-        "mixintest" {
+        "minecraftenhancededition" {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }

@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.tty7.minecraftenhancededition.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractBoatRendererMixin",
+    "BoatRenderStateMixin",
+    "CameraMixin",
+    "ConfirmLinkScreenMixin",
+    "ConfirmScreenAccess",
+    "EnderDragonRendererInvoker",
+    "EnderEyeItemMixin",
+    "GameNarratorMixin",
+    "GuiMixin",
+    "GuiRendererMixin",
+    "InventoryScreenMixin",
+    "ItemInHandRendererMixin",
+    "LevelRendererMixin",
+    "LoadingOverlayMixin",
+    "MinecraftMixin",
+    "MusicManagerMixin",
+    "PanoramaMixin",
+    "PauseScreenMixin",
+    "PreparedTextBuilderMixin",
+    "RealNarrator",
+    "ScreenAccess",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
