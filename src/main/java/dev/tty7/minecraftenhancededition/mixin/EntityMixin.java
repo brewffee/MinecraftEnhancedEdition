@@ -20,7 +20,7 @@ public abstract class EntityMixin {
                 Vec3 horseAngle = horse.getLookAngle().multiply(-1.6, 0, -1.6);
                 passenger.setDeltaMovement(horseAngle.x, 1.8, horseAngle.z);
             }
-            LOGGER.info("She mad asf");
+            LOGGER.debug("She mad asf");
         }
     }
 }

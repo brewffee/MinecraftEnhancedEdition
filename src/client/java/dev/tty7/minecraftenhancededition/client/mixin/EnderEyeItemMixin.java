@@ -23,9 +23,14 @@ public abstract class EnderEyeItemMixin {
         BlockState state = context.getLevel().getBlockState(context.getClickedPos());
         if (!state.is(Blocks.END_PORTAL_FRAME) || state.getValue(EndPortalFrameBlock.HAS_EYE)|| context.getPlayer() == null) return;
 
-        if (context.getLevel().isClientSide()) {
-            Minecraft minecraft = Minecraft.getInstance();
+        Minecraft minecraft = Minecraft.getInstance();
 
+        if (minecraft.screen instanceof ConfirmLinkScreen) {
+            cir.setReturnValue(InteractionResult.FAIL);
+            return;
+        }
+
+        if (context.getLevel().isClientSide()) {
             minecraft.setScreen(new ConfirmLinkScreen(smart -> {
                 ClientPlayNetworking.send(new SmartPayload(context.getClickedPos(), smart));
                 minecraft.setScreen(null);

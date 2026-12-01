@@ -24,7 +24,7 @@ public class EndServerTick {
                 }
 
                 if (player.getTicksFrozen() >= 140) {
-                    LOGGER.info("chill as fuck");
+                    LOGGER.debug("chill as fuck");
                     player.setDeltaMovement(0, 0, 0);
                     player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 3, 255));
                 }

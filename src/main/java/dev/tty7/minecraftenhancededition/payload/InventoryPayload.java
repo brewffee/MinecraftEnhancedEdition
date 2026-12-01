@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-public record InventoryPayload() implements Payload {
+public record InventoryPayload() implements CustomPacketPayload {
     public static final Type<@NotNull InventoryPayload> TYPE = new Type<>(Util.id("inventory"));
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull InventoryPayload> CODEC = StreamCodec.unit(new InventoryPayload());
@@ -23,15 +23,12 @@ public record InventoryPayload() implements Payload {
         return TYPE;
     }
 
-    public static void register(@NotNull Payload.Direction dir) {
-        if (dir.has(Payload.Direction.SERVER)) PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
-        if (dir.has(Payload.Direction.CLIENT)) PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
-
+    public static void register() {
+        PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(InventoryPayload.TYPE, InventoryPayload::executeServer);
     }
 
-    @Override
-    public void executeServer(ServerPlayNetworking.@NotNull Context context) {
+    private void executeServer(ServerPlayNetworking.@NotNull Context context) {
         context.server().execute(() -> {
             ServerPlayer player = context.player();
 

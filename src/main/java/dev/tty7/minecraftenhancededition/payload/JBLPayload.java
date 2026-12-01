@@ -13,7 +13,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
-public record JBLPayload(String message, boolean interrupt, UUID speaker) implements Payload {
+public record JBLPayload(String message, boolean interrupt, UUID speaker) implements CustomPacketPayload {
+    public static final float MAX_DISTANCE = 32;
+
     public static final Type<@NotNull JBLPayload> TYPE = new Type<>(Util.id("jbl"));
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull JBLPayload> CODEC =
@@ -29,22 +31,22 @@ public record JBLPayload(String message, boolean interrupt, UUID speaker) implem
         return TYPE;
     }
 
-    public static void register(@NotNull Payload.Direction dir) {
-        if (dir.has(Payload.Direction.SERVER)) PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
-        if (dir.has(Payload.Direction.CLIENT)) PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
-        
+    public static void register() {
+        PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(JBLPayload.TYPE, JBLPayload::executeServer);
     }
 
-    @Override
-    public void executeServer(ServerPlayNetworking.@NotNull Context context) {
+    private void executeServer(ServerPlayNetworking.@NotNull Context context) {
         context.server().execute(() -> {
             ServerPlayer player = context.player();
 
+            double maxDist = MAX_DISTANCE * MAX_DISTANCE;
             for (ServerPlayer other: player.level().players()) {
-                if (other != player) {
-                    ServerPlayNetworking.send(other, new JBLPayload(this.message(), this.interrupt(), player.getUUID()));
-                }
+                if (other == player) continue;
+                if (other.distanceToSqr(player) > maxDist) continue;
+
+                ServerPlayNetworking.send(other, new JBLPayload(message, interrupt, player.getUUID()));
             }
         });
     }

@@ -1,6 +1,6 @@
 package dev.tty7.minecraftenhancededition.client.mixin;
 
-import dev.tty7.minecraftenhancededition.util.Util;
+import dev.tty7.minecraftenhancededition.client.util.ClientUtil;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.layouts.LinearLayout;
@@ -37,32 +37,32 @@ public abstract class ConfirmLinkScreenMixin {
 
     @Unique
     private static void mee$genProblem() {
-        boolean multip = Util.random.nextBoolean();
+        boolean multip = ClientUtil.random.nextBoolean();
 
         if (multip) {
-            int num1 = Util.random.nextInt(13);
-            int num2 = Util.random.nextInt(13);
+            int num1 = ClientUtil.random.nextInt(13);
+            int num2 = ClientUtil.random.nextInt(13);
             mee$answer = num1 * num2;
             mee$problem = num1 + " * " + num2;
         } else {
-            int num1 = Util.random.nextInt(33);
-            int num2 = Util.random.nextInt(33);
+            int num1 = ClientUtil.random.nextInt(33);
+            int num2 = ClientUtil.random.nextInt(33);
 
-            boolean addition = Util.random.nextBoolean();
+            boolean addition = ClientUtil.random.nextBoolean();
             mee$answer = addition ? num1 + num2 : num1 - num2;
             mee$problem = num1 + (addition ? " + " : " - ") + num2;
         }
 
         // extra a/s op
-        if (Util.random.nextBoolean()) {
-            int num = Util.random.nextInt(33);
+        if (ClientUtil.random.nextBoolean()) {
+            int num = ClientUtil.random.nextInt(33);
 
-            boolean addition = Util.random.nextBoolean();
+            boolean addition = ClientUtil.random.nextBoolean();
             mee$answer += (addition ? num : -num);
             mee$problem += (addition ? " + " : " - ") + num;
         }
 
-        LOGGER.info("gennd prob {} = {}", mee$problem, mee$answer);
+        LOGGER.debug("gennd prob {} = {}", mee$problem, mee$answer);
     }
 
     @ModifyVariable(

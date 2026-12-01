@@ -30,7 +30,11 @@ public class Util {
     }
 
     public static <T> T randomEntry(@NotNull List<T> list) {
-        return list.get(random.nextInt(list.size()));
+        return randomEntry(list, random);
+    }
+
+    public static <T> T randomEntry(@NotNull List<T> list, RandomSource randomSource) {
+        return list.get(randomSource.nextInt(list.size()));
     }
 
     public static void windCharge(@NotNull Entity source, @NotNull Vec3 pos) {

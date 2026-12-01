@@ -11,7 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import org.jetbrains.annotations.NotNull;
 
-public record TreasurePayload() implements Payload {
+public record TreasurePayload() implements CustomPacketPayload {
     public static final Type<@NotNull TreasurePayload> TYPE = new Type<>(Util.id("treasure"));
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull TreasurePayload> CODEC = StreamCodec.unit(new TreasurePayload());
@@ -21,15 +21,12 @@ public record TreasurePayload() implements Payload {
         return TYPE;
     }
 
-    public static void register(@NotNull Payload.Direction dir) {
-        if (dir.has(Payload.Direction.SERVER)) PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
-        if (dir.has(Payload.Direction.CLIENT)) PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
-
+    public static void register() {
+        PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TreasurePayload.TYPE, TreasurePayload::executeServer);
     }
 
-    @Override
-    public void executeServer(ServerPlayNetworking.@NotNull Context context) {
+    private void executeServer(ServerPlayNetworking.@NotNull Context context) {
         context.server().execute(() -> {
             ServerPlayer player = context.player();
 

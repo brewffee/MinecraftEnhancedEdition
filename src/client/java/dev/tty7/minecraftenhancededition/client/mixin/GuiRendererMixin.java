@@ -1,6 +1,6 @@
 package dev.tty7.minecraftenhancededition.client.mixin;
 
-import dev.tty7.minecraftenhancededition.util.Util;
+import dev.tty7.minecraftenhancededition.client.util.ClientUtil;
 import net.minecraft.client.gui.render.GuiRenderer;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,9 +29,9 @@ public abstract class GuiRendererMixin {
     )
     private void mee$panorama(@NotNull Args args) {
         if (mee$time-- <= 0) {
-            mee$xDir = Util.random.nextFloat() * 2 - 1;
-            mee$yDir = Util.random.nextFloat() * 2 - 1;
-            mee$time = 20 + Util.random.nextInt(210);
+            mee$xDir = ClientUtil.random.nextFloat() * 2 - 1;
+            mee$yDir = ClientUtil.random.nextFloat() * 2 - 1;
+            mee$time = 20 + ClientUtil.random.nextInt(210);
         }
 
         float rotXArg = args.get(1);

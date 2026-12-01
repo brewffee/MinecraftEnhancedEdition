@@ -23,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 
 import static dev.tty7.minecraftenhancededition.MinecraftEnhancedEdition.LOGGER;
 
-public record SmartPayload(BlockPos pos, boolean smart) implements Payload {
+public record SmartPayload(BlockPos pos, boolean smart) implements CustomPacketPayload {
     public static final Type<@NotNull SmartPayload> TYPE = new Type<>(Util.id("smarts"));
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull SmartPayload> CODEC =
@@ -38,27 +38,27 @@ public record SmartPayload(BlockPos pos, boolean smart) implements Payload {
         return TYPE;
     }
 
-    public static void register(@NotNull Payload.Direction dir) {
-        if (dir.has(Payload.Direction.SERVER)) PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
-        if (dir.has(Payload.Direction.CLIENT)) PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
-
+    public static void register() {
+        PayloadTypeRegistry.serverboundPlay().register(TYPE, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(SmartPayload.TYPE, SmartPayload::executeServer);
     }
 
-    @Override
-    public void executeServer(@NotNull ServerPlayNetworking.Context context) {
+    private void executeServer(@NotNull ServerPlayNetworking.Context context) {
         LOGGER.debug("smarts");
 
         BlockPos pos = this.pos();
         ServerPlayer player = context.player();
         ServerLevel level = context.player().level();
 
+        if (level.hasChunkAt(pos) || !player.blockPosition().closerThan(pos, player.blockInteractionRange() + 1)) return;
+
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(Blocks.END_PORTAL_FRAME) || state.getValue(EndPortalFrameBlock.HAS_EYE)) return;
+        if (!player.mayInteract(level, pos) || !player.isAlive() || player.isSpectator()) return;
+
         ItemStack useHand = player.getMainHandItem();
         if (!useHand.is(Items.ENDER_EYE)) useHand = player.getOffhandItem();
         if (!useHand.is(Items.ENDER_EYE)) return; //what?? are you stupid?
-
-        BlockState state = level.getBlockState(pos);
-        if (!state.is(Blocks.END_PORTAL_FRAME)) return;
 
         //EnderEyeItem.useOn
         if (this.smart()) {

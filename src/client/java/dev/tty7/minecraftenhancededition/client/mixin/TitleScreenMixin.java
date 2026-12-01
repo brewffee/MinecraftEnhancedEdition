@@ -1,6 +1,6 @@
 package dev.tty7.minecraftenhancededition.client.mixin;
 
-import dev.tty7.minecraftenhancededition.util.Util;
+import dev.tty7.minecraftenhancededition.client.util.ClientUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -34,7 +34,7 @@ public abstract class TitleScreenMixin extends Screen {
         mee$theNarratorIsHere = true;
 
         Minecraft mc = Minecraft.getInstance();
-        if (Util.random.nextInt(4) == 0) {
+        if (ClientUtil.random.nextInt(4) == 0) {
             mc.setScreen(new AccessibilityOnboardingScreen(mc.options, () -> mc.setScreen(this)));
         }
     }

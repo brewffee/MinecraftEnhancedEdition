@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.client.mixin;
 
+import dev.tty7.minecraftenhancededition.client.util.ClientUtil;
 import dev.tty7.minecraftenhancededition.util.Groups;
 import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -21,7 +22,7 @@ public abstract class InventoryScreenMixin {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void mee$whosThat(@NotNull Player player, CallbackInfo ci) {
-        EntityType<?> type = Util.randomEntry(Groups.ALL_MOBS);
+        EntityType<?> type = Util.randomEntry(Groups.ALL_MOBS, ClientUtil.random);
         Entity entity = type.create(player.level(), EntitySpawnReason.BUCKET);
 
         if (entity instanceof Mob mob) {

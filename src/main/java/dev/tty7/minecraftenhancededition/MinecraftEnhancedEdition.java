@@ -23,11 +23,11 @@ public class MinecraftEnhancedEdition implements ModInitializer {
         EntityLoad.register();
         ServerStarted.register();
 
-        InventoryPayload.register(Payload.Direction.SERVER);
-        TreasurePayload.register(Payload.Direction.SERVER);
-        ShitPayload.register(Payload.Direction.SERVER);
-        SmartPayload.register(Payload.Direction.SERVER);
-        JBLPayload.register(Payload.Direction.BOTH);
-        MissilePayload.register(Payload.Direction.CLIENT);
+        InventoryPayload.register();
+        TreasurePayload.register();
+        ShitPayload.register();
+        SmartPayload.register();
+        JBLPayload.register();
+        MissilePayload.register();
     }
 }

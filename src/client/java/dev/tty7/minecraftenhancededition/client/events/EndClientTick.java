@@ -72,7 +72,7 @@ public class EndClientTick {
         }
 
         if (foundTheBooty && !hadBooty) {
-            LOGGER.info("holy fucking mackeroli");
+            LOGGER.debug("holy fucking mackeroli");
 
             client.level.addParticle(
                     ParticleTypes.ELDER_GUARDIAN,

@@ -139,7 +139,7 @@ public abstract class PauseScreenMixin extends Screen {
                 mc.player.getX(), mc.player.getY(), mc.player.getZ(),
                 SoundEvents.NOTE_BLOCK_HARP.value(),
                 SoundSource.RECORDS,
-                1.0F,
+                1,
                 note.getKey(),
                 false
             );

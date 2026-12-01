@@ -15,7 +15,7 @@ public class JBLClientPayload {
     }
 
     public static void execute(@NotNull JBLPayload payload, ClientPlayNetworking.@NotNull Context context) {
-        LOGGER.info("rec'd payload {}", payload.message());
+        LOGGER.debug("rec'd payload {}", payload.message());
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null) {
@@ -24,10 +24,9 @@ public class JBLClientPayload {
             if (speaker != null && mc.player != null) {
                 float distance = mc.player.distanceTo(speaker);
 
-                float maxDistance = 32f;
-                float attenuation = Math.max(0f, 1f - distance / maxDistance);
+                float attenuation = Math.max(0, 1 - distance / JBLPayload.MAX_DISTANCE);
 
-                if (attenuation > 0.01f) {
+                if (attenuation > 0.01) {
                     ((RealNarrator) mc.getNarrator()).mee$getNarrator().say(
                         payload.message(),
                         payload.interrupt(),

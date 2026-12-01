@@ -177,7 +177,7 @@ public abstract class AbstractBoatMixin implements DeadBoat {
             data.set(mee$DEATHAGE, age + 1);
         }
 
-        boat.setDeltaMovement(boat.getDeltaMovement().x, 0.1f, boat.getDeltaMovement().z);
+        boat.setDeltaMovement(boat.getDeltaMovement().x, 0.1, boat.getDeltaMovement().z);
         boat.setYRot(boat.getYRot() + 2);
         boat.setXRot(boat.getXRot() + 23);
 

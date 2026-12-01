@@ -15,7 +15,7 @@ import static dev.tty7.minecraftenhancededition.MinecraftEnhancedEdition.LOGGER;
 public abstract class GameNarratorMixin {
     @Inject(method = "narrateMessage", at = @At("HEAD"))
     private void jblSpeakers(String message, boolean interrupt, CallbackInfo ci) {
-        LOGGER.info("narrated: {}", message);
+        LOGGER.debug("narrated: {}", message);
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && mc.level != null && ClientPlayNetworking.canSend(JBLPayload.TYPE)) {

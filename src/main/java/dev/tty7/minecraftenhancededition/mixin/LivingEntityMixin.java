@@ -208,7 +208,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
         DamageSource newSource = new DamageSource(damageTypes.getOrThrow(DamageTypes.LIGHTNING_BOLT));
         doomed.mee$setDoomer(newSource);
 
-        LOGGER.info("hit by tha stick ");
+        LOGGER.debug("hit by tha stick ");
         cir.setReturnValue(false);
     }
 

@@ -52,7 +52,7 @@ public abstract class EnderChestBlockMixin {
                         0
                     );
 
-                    serverLevel.playSound(null, dest, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0f, 1.0f);
+                    serverLevel.playSound(null, dest, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1, 1);
 
                     BlockHitResult newHit = new BlockHitResult(
                         Vec3.atCenterOf(dest),

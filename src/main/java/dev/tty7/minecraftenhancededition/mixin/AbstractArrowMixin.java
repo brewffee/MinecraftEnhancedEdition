@@ -61,7 +61,7 @@ public abstract class AbstractArrowMixin {
 
         level.playSound(
             null, player.blockPosition(),
-            SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f, 1.0f
+            SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f, 1
         );
 
         level.playSound(
