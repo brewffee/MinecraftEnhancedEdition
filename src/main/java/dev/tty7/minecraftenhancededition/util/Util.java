@@ -52,6 +52,10 @@ public class Util {
         return randomDouble(level.getRandom());
     }
 
+    public static double randomDouble() {
+        return randomDouble(random);
+    }
+
     public static double randomDouble(@NotNull RandomSource randomSource) {
         return randomSource.nextDouble();
     }
