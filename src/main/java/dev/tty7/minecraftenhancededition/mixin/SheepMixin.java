@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -24,12 +25,11 @@ public abstract class SheepMixin {
             ItemEntity entity = sheep.spawnAtLocation(level, new ItemStack(Items.MUTTON), 1);
             if (entity != null) {
                 entity.setDeltaMovement(
-                    entity.getDeltaMovement()
-                        .add(
-                            (sheep.getRandom().nextFloat() - sheep.getRandom().nextFloat()) * 0.1,
-                            sheep.getRandom().nextFloat() * 0.05,
-                            (sheep.getRandom().nextFloat() - sheep.getRandom().nextFloat()) * 0.1
-                        )
+                    entity.getDeltaMovement().add(
+                            (Util.randomFloat(sheep) - Util.randomFloat(sheep)) * 0.1,
+                            Util.randomFloat(sheep) * 0.05,
+                            (Util.randomFloat(sheep) - Util.randomFloat(sheep)) * 0.1
+                    )
                 );
             }
         }

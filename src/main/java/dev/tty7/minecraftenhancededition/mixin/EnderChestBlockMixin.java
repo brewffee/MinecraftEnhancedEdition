@@ -33,9 +33,9 @@ public abstract class EnderChestBlockMixin {
         boolean succeeded = false;
         for (int i = 0; i < 32; ++i) {
             BlockPos dest = pos.offset(
-                serverLevel.getRandom().nextInt(32 + 1) - 16,
-                serverLevel.getRandom().nextInt(16 + 1) - 8,
-                serverLevel.getRandom().nextInt(32 + 1) - 16
+                Util.randomInt(serverLevel, 32 + 1) - 16,
+                Util.randomInt(serverLevel, 16 + 1) - 8,
+                Util.randomInt(serverLevel, 32 + 1) - 16
             );
 
             BlockPos below = dest.below();

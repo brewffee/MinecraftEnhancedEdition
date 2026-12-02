@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
@@ -13,6 +14,6 @@ public abstract class ThrownProjectileMixin {
     private double mee$nograv(double constant) {
         ThrowableProjectile proj = (ThrowableProjectile) (Object) this;
         if (proj instanceof ThrownEnderpearl && proj.spawnReason() != EntitySpawnReason.BUCKET) return 0;
-        else return proj.getRandom().nextDouble() * 0.1;
+        else return Util.randomDouble(proj) * 0.1;
     }
 }

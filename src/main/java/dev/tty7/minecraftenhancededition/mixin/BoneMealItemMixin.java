@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
@@ -23,7 +24,7 @@ public abstract class BoneMealItemMixin {
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
 
-        if (state.is(BlockTags.CROPS) && level.getRandom().nextBoolean()) {
+        if (state.is(BlockTags.CROPS) && Util.randomBool(level)) {
             level.setBlock(pos, Blocks.DEAD_BUSH.defaultBlockState(), Block.UPDATE_ALL);
             cir.setReturnValue(InteractionResult.SUCCESS);
         }

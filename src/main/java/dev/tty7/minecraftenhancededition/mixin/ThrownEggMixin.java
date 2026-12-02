@@ -36,13 +36,13 @@ public abstract class ThrownEggMixin {
         ThrownEgg egg = (ThrownEgg) (Object) this;
         Entity entity = mee$spawnABeast().create(egg.level(), EntitySpawnReason.BUCKET);
         if (entity != null) {
-            if (entity instanceof AgeableMob) ((AgeableMob) entity).setAge(egg.getRandom().nextInt(48001) - 24000);
+            if (entity instanceof AgeableMob) ((AgeableMob) entity).setAge(Util.randomInt(egg, 48001) - 24000);
             if (entity instanceof Projectile proj) proj.setOwner(egg.getOwner());
             if (entity instanceof ItemEntity ie) ie.setItem(new ItemStack(Util.randomEntry(Groups.ALL_ITEMS)));
-            if (entity instanceof Slime slime) slime.setSize(egg.getRandom().nextInt(127) + 1, true);
+            if (entity instanceof Slime slime) slime.setSize(Util.randomInt(egg, 127) + 1, true);
             if (entity instanceof Sheep sheep) sheep.setColor(Util.randomEntry(List.of(DyeColor.values())));
 
-            entity.setYRot(egg.getRandom().nextFloat() * 360);
+            entity.setYRot(Util.randomFloat(egg) * 360);
             entity.setPos(egg.position());
 
             egg.level().addFreshEntity(entity);

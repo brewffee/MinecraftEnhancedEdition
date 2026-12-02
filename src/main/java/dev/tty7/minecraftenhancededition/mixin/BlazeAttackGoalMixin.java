@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
@@ -43,7 +44,7 @@ public abstract class BlazeAttackGoalMixin {
         Blaze blaze = (Blaze) fireball.getOwner();
         if (blaze == null) return level.addFreshEntity(fireball);
 
-        int type = blaze.getRandom().nextInt(3);
+        int type = Util.randomInt(blaze, 3);
 
         if (type == 0) {
             WindCharge windCharge = new WindCharge(

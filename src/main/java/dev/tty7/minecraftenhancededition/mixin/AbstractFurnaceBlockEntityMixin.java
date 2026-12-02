@@ -1,6 +1,7 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
 import dev.tty7.minecraftenhancededition.util.StateList;
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -17,7 +18,7 @@ public abstract class AbstractFurnaceBlockEntityMixin {
     @Inject(method = "serverTick", at = @At("HEAD"))
     private static void burnItAll(ServerLevel level, BlockPos pos, BlockState state, @NotNull AbstractFurnaceBlockEntity entity, CallbackInfo ci) {
         AbstractFurnaceBlockEntityAccessor furnace = (AbstractFurnaceBlockEntityAccessor) entity;
-        if (furnace.mee$litTimeRemaining() > 0 && level.getRandom().nextInt(128) == 0) {
+        if (furnace.mee$litTimeRemaining() > 0 && Util.randomChance(level, 128)) {
             BlockPos p = new StateList(level).findAllNeighbors(pos).filterAir().filterGrounded().getRandomPos();
             level.setBlock(p, Blocks.FIRE.defaultBlockState(), 3);
         }

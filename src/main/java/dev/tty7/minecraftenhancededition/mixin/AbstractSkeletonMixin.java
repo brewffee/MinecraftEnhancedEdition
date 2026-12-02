@@ -1,6 +1,7 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
 import dev.tty7.minecraftenhancededition.entity.Skeletons;
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
@@ -75,7 +76,8 @@ public abstract class AbstractSkeletonMixin {
             Projectile.spawnProjectileUsingShoot(arrow, (ServerLevel) skeleton.level(), arrowStack, x, y, z, 1.6f, 0);
         }
 
-        skeleton.playSound(SoundEvents.SKELETON_SHOOT, 1, 1 / (skeleton.getRandom().nextFloat() * 0.4f + 0.8f));
+        skeleton.playSound(SoundEvents.SKELETON_SHOOT, 1, 1 / Util.randomPitch(skeleton));
+
         ci.cancel();
     }
 
