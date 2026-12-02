@@ -32,6 +32,11 @@ public abstract class SheepMixin {
         }
     }
 
+    @Inject(method = "isFood", at = @At("HEAD"), cancellable = true)
+    private void mee$greedyFucker(ItemStack itemStack, @NotNull CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(true);
+    }
+
     @Inject(method = "shear", at = @At("HEAD"), cancellable = true)
     private void mee$shawarma(@NotNull ServerLevel level, SoundSource soundSource, ItemStack tool, CallbackInfo ci) {
         Sheep sheep = (Sheep) (Object) this;
