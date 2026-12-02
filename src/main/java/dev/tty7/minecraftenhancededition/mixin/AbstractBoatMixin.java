@@ -20,6 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -150,7 +151,7 @@ public abstract class AbstractBoatMixin implements DeadBoat {
                             SoundSource.MASTER,
                             hurter.getX(), hurter.getY(), hurter.getZ(),
                             1, 1,
-                            hurter.getRandom().nextLong()
+                            Util.randomLong(hurter)
                         ));
                     }
                 }
@@ -177,13 +178,15 @@ public abstract class AbstractBoatMixin implements DeadBoat {
         boat.setXRot(boat.getXRot() + 23);
 
         if (boat.level().isClientSide() && age >= 180) {
-            double x = boat.getX() + (boat.getRandom().nextDouble() - 0.5) * 8;
-            double y = boat.getY() + 2 + (boat.getRandom().nextDouble() - 0.5) * 4;
-            double z = boat.getZ() + (boat.getRandom().nextDouble() - 0.5) * 8;
+            Vec3 pos = Util.pos(boat).add(
+                (Util.randomDouble(boat) - 0.5) * 8,
+                (Util.randomDouble(boat) - 0.5) * 4,
+                (Util.randomDouble(boat) - 0.5) * 8
+            );
 
             boat.level().addParticle(
                 net.minecraft.core.particles.ParticleTypes.EXPLOSION,
-                x, y, z,
+                pos.x, pos.y, pos.z,
                 0, 0, 0
             );
         }

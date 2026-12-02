@@ -146,7 +146,7 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
         Player player = (Player) (Object) this;
 
         if (player.getItemBySlot(EquipmentSlot.FEET).is(Items.GOLDEN_BOOTS)) {
-            Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, vol, 0.8f + player.getRandom().nextFloat() * 0.4f);
+            Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, vol, Util.randomPitch(player));
         }
     }
 
@@ -177,14 +177,14 @@ public abstract class PlayerMixin implements FakeDrowning, SuperMario, Drank {
             BlockPos belowPos = player.blockPosition().below();
             BlockState below = player.level().getBlockState(belowPos);
 
-            if (below.is(BlockTags.BASE_STONE_OVERWORLD) && player.getRandom().nextInt(160) == 0) {
+            if (below.is(BlockTags.BASE_STONE_OVERWORLD) && Util.randomChance(player, 160)) {
                 Vec3 randPos = Util.pos(player).add(
-                    player.getRandom().nextInt(9) - 4,
-                    player.getRandom().nextInt(3) - 1,
-                    player.getRandom().nextInt(9) - 4
+                    Util.randomInt(player, 9) - 4,
+                    Util.randomInt(player, 3) - 1,
+                    Util.randomInt(player, 9) - 4
                 );
 
-                Util.playSound(serverPlayer.level(), randPos, SoundEvents.SCULK_CLICKING, SoundSource.BLOCKS, 1, 0.8f + player.getRandom().nextFloat() * 0.4f);
+                Util.playSound(serverPlayer.level(), randPos, SoundEvents.SCULK_CLICKING, SoundSource.BLOCKS, 1, Util.randomPitch(player));
             }
         }
     }

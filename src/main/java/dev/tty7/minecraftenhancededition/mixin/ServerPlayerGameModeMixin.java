@@ -1,6 +1,7 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
 import dev.tty7.minecraftenhancededition.util.StateList;
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -47,7 +48,7 @@ public abstract class ServerPlayerGameModeMixin {
 
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void mee$misplace(ServerPlayer player, Level level, ItemStack itemStack, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-        if (mee$slipping || itemStack.is(ItemTags.BEDS) || level.getRandom().nextInt(32) != 0) return;
+        if (mee$slipping || itemStack.is(ItemTags.BEDS) || !Util.randomChance(level, 32)) return;
         mee$slipping = true;
 
         StateList others = new StateList(level).findAllNeighbors(hitResult.getBlockPos()).filterAir();
@@ -68,7 +69,7 @@ public abstract class ServerPlayerGameModeMixin {
 
     @Inject(method = "destroyBlock", at = @At("HEAD"), cancellable = true)
     private void mee$slipped(BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        if (mee$slipping || level.getRandom().nextInt(32) != 0) return;
+        if (mee$slipping || !Util.randomChance(level, 32)) return;
         mee$slipping = true;
 
         StateList others = new StateList(level).findAllNeighbors(pos).filterAir(true);

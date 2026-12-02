@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -22,7 +23,7 @@ public abstract class ServerLevelMixin {
         if (!level.isThundering()) return;
 
         for (ServerPlayer player: level.players()) {
-            if (!player.getItemBySlot(EquipmentSlot.HEAD).toString().contains("copper") && level.getRandom().nextInt(2500) != 0) continue;
+            if (!player.getItemBySlot(EquipmentSlot.HEAD).toString().contains("copper") && !Util.randomChance(level, 2500)) continue;
             EntityType.LIGHTNING_BOLT.spawn(level, player.blockPosition(), EntitySpawnReason.BUCKET);
         }
     }

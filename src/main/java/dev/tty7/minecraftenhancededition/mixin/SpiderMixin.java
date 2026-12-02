@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -24,7 +25,7 @@ public abstract class SpiderMixin {
         Spider spider = (Spider) (Object) this;
         if (spider instanceof CaveSpider) return;
 
-        if (spider.getRandom().nextInt(8) == 0) {
+        if (Util.randomChance(spider, 8)) {
             EntityType.CAVE_SPIDER.spawn((ServerLevel) spider.level(), spider.blockPosition(), EntitySpawnReason.BUCKET);
             spider.discard();
             cir.cancel();

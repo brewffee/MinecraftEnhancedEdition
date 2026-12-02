@@ -1,6 +1,7 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
 import dev.tty7.minecraftenhancededition.util.Groups;
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -18,11 +19,11 @@ public abstract class VillagerMixin {
     private void mee$evilEvilGriefing(CallbackInfo ci) {
         Villager villager = (Villager) (Object) this;
 
-        if (villager.getRandom().nextInt(62) == 0) {
-            villager.setXRot(villager.getRandom().nextFloat() * 170 - 90);
+        if (Util.randomChance(villager, 62)) {
+            villager.setXRot(Util.randomFloat(villager) * 170 - 90);
         }
 
-        if (villager.getRandom().nextInt(50) == 0) {
+        if (Util.randomChance(villager, 50)) {
             HitResult hit = villager.pick(5, 0, false);
             if (hit.getType() == HitResult.Type.BLOCK) {
                 BlockPos pos = ((BlockHitResult) hit).getBlockPos();

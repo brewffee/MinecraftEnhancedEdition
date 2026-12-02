@@ -36,9 +36,9 @@ public abstract class JukeboxBlockMixin {
         if (state.getValue(HAS_RECORD)) cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);
         if (level.isClientSide()) return;
 
-        if (level.getRandom().nextInt(18) == 0) {
+        if (Util.randomChance(level, 18)) {
             level.destroyBlock(pos, false);
-            Util.playSound(level, pos, SoundEvents.AMBIENT_CAVE, SoundSource.BLOCKS, 1.5f, 0.8f + player.getRandom().nextFloat() * 0.4f);
+            Util.playSound(level, pos, SoundEvents.AMBIENT_CAVE, SoundSource.BLOCKS, 1.5f, Util.randomPitch(player));
             Util.explode(level, pos);
         }
 

@@ -32,6 +32,98 @@ public class Util {
         return Math.abs(value) < 0.0001;
     }
 
+    public static float randomFloat(@NotNull Entity entity) {
+        return randomFloat(entity.getRandom());
+    }
+
+    public static float randomFloat(@NotNull Level level) {
+        return randomFloat(level.getRandom());
+    }
+
+    public static float randomFloat(@NotNull RandomSource randomSource) {
+        return randomSource.nextFloat();
+    }
+
+    public static double randomDouble(@NotNull Entity entity) {
+        return randomDouble(entity.getRandom());
+    }
+
+    public static double randomDouble(@NotNull Level level) {
+        return randomDouble(level.getRandom());
+    }
+
+    public static double randomDouble(@NotNull RandomSource randomSource) {
+        return randomSource.nextDouble();
+    }
+
+    public static boolean randomBool(@NotNull Entity entity) {
+        return randomBool(entity.getRandom());
+    }
+
+    public static boolean randomBool(@NotNull Level level) {
+        return randomBool(level.getRandom());
+    }
+
+    public static boolean randomBool(@NotNull RandomSource randomSource) {
+        return randomSource.nextBoolean();
+    }
+
+    public static long randomLong(@NotNull Entity entity) {
+        return randomLong(entity.getRandom());
+    }
+
+    public static long randomLong(@NotNull Level level) {
+        return randomLong(level.getRandom());
+    }
+
+    public static long randomLong(@NotNull RandomSource randomSource) {
+        return randomSource.nextLong();
+    }
+
+    public static int randomInt(@NotNull Entity entity, int bound) {
+        return randomInt(entity.getRandom(), bound);
+    }
+
+    public static int randomInt(@NotNull Level level, int bound) {
+        return randomInt(level.getRandom(), bound);
+    }
+
+    public static int randomInt(@NotNull RandomSource randomSource, int bound) {
+        return randomSource.nextInt(bound);
+    }
+
+    public static boolean randomChance(@NotNull Entity entity, int chance) {
+        return randomChance(entity.getRandom(), chance);
+    }
+
+    public static boolean randomChance(@NotNull Level level, int chance) {
+        return randomChance(level.getRandom(), chance);
+    }
+
+    public static boolean randomChance(@NotNull RandomSource randomSource, int chance) {
+        return chance > 0 && randomSource.nextInt(chance) == 0;
+    }
+
+    public static float randomPitch(@NotNull Entity entity) {
+        return randomPitch(entity.getRandom());
+    }
+
+    public static float randomPitch(@NotNull Level level) {
+        return randomPitch(level.getRandom());
+    }
+
+    public static float randomPitch(@NotNull RandomSource randomSOurce) {
+        return 0.8f + randomSOurce.nextFloat() * 0.4f;
+    }
+
+    public static <T> T randomEntry(@NotNull List<T> list, @NotNull Entity entity) {
+        return randomEntry(list, entity.getRandom());
+    }
+
+    public static <T> T randomEntry(@NotNull List<T> list, @NotNull Level level) {
+        return randomEntry(list, level.getRandom());
+    }
+
     public static <T> T randomEntry(@NotNull List<T> list) {
         return randomEntry(list, random);
     }

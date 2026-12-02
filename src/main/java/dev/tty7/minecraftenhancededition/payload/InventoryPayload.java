@@ -43,10 +43,10 @@ public record InventoryPayload() implements CustomPacketPayload {
             }
 
             if (occupied.size() <= 10 || empty.isEmpty()) return;
-            if (occupied.size() <= 20 && player.getRandom().nextInt(12) != 0) return;
+            if (occupied.size() <= 20 && !Util.randomChance(player, 12)) return;
 
-            int victim = occupied.get(player.getRandom().nextInt(occupied.size()));
-            int dest = empty.get(player.getRandom().nextInt(empty.size()));
+            int victim = Util.randomEntry(occupied, player);
+            int dest = Util.randomEntry(empty, player);
 
             ItemStack stack = player.getInventory().getItem(victim);
 

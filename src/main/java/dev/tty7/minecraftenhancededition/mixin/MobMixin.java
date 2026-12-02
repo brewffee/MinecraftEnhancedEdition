@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.cow.Cow;
 import org.jetbrains.annotations.NotNull;
@@ -21,7 +22,7 @@ public abstract class MobMixin {
         Mob mob = (Mob) (Object) this;
         if (mob.level().isClientSide()) return;
 
-        if (mob instanceof Cow && mob.onGround() && mob.getRandom().nextInt(20) == 0) {
+        if (mob instanceof Cow && mob.onGround() && Util.randomChance(mob, 20)) {
             mob.jumpFromGround();
         }
     }

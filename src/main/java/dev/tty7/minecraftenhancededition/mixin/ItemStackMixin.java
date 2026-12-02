@@ -19,12 +19,12 @@ public abstract class ItemStackMixin {
     private void mee$tungTungLives(int amount, ServerLevel level, ServerPlayer player, CallbackInfoReturnable<Integer> cir) {
         ItemStack stack = (ItemStack) (Object) this;
 
-        if (stack.is(Items.WOODEN_HOE) && level.getRandom().nextInt(5) != 0) {
+        if (stack.is(Items.WOODEN_HOE) && !Util.randomChance(level, 5)) {
             cir.setReturnValue(0);
         }
 
         if (Groups.MIDAS.contains(stack.getItem())) {
-            Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.2f, level.getRandom().nextFloat() * 0.4f + 0.8f);
+            Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.2f, Util.randomPitch(level));
         }
     }
 }

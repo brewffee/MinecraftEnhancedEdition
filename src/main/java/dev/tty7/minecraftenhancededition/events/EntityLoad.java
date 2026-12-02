@@ -30,7 +30,7 @@ public class EntityLoad {
         if (entity instanceof Zombie zobie) {
             for (InteractionHand hand: InteractionHand.values()) {
                 if (!zobie.getItemInHand(hand).isEmpty()) continue;
-                Item item = Util.randomEntry(Groups.ALL_ITEMS);
+                Item item = Util.randomEntry(Groups.ALL_ITEMS, zobie);
                 zobie.setItemInHand(hand, new ItemStack(item));
             }
         }

@@ -61,7 +61,7 @@ public abstract class AbstractArrowMixin {
         );
 
         Util.playSound(player, SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.HOSTILE, 1.2f);
-        Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.3f, level.getRandom().nextFloat() * 0.4f + 0.8f);
+        Util.playSound(player, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.3f, Util.randomPitch(level));
 
         Vec3 velocity = arrow.getDeltaMovement();
         player.push(velocity.x * 2, 1.2, velocity.z * 2);

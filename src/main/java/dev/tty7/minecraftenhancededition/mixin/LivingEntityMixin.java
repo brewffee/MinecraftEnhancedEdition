@@ -3,6 +3,7 @@ package dev.tty7.minecraftenhancededition.mixin;
 import dev.tty7.minecraftenhancededition.access.ImpendingDoom;
 import dev.tty7.minecraftenhancededition.access.SuperMario;
 import dev.tty7.minecraftenhancededition.access.TeslaDamage;
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -220,7 +221,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
         if (!doomed.mee$gonnaGetFucked() || entity.level().isClientSide()) return;
         ServerLevel level = (ServerLevel) entity.level();
 
-        if (entity.getRandom().nextInt(300) == 0) {
+        if (Util.randomChance(entity, 300)) {
             mee$startDoomTimer = true;
             mee$doomTimer = 10;
         }
@@ -292,7 +293,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
         );
 
         for (LivingEntity other: nearby) {
-            if (entity.getRandom().nextBoolean()) {
+            if (Util.randomBool(entity)) {
                 ((TeslaDamage) other).mee$setTeslaDmg(damage * 0.5f);
                 other.addTag("mark_for_tesla");
             }
@@ -306,7 +307,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
         LivingEntity entity = (LivingEntity) (Object) this;
         if (!entity.entityTags().contains("mark_for_tesla") || !(entity.level() instanceof ServerLevel serverLevel)) return;
 
-        if (entity.getRandom().nextInt(4) == 0) {
+        if (Util.randomChance(entity, 4)) {
             Registry<@NotNull DamageType> damageTypes = serverLevel.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE);
             entity.hurtServer(serverLevel, new DamageSource(damageTypes.getOrThrow(DamageTypes.MAGIC)), mee$teslaDmg);
 

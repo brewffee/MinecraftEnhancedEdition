@@ -1,5 +1,6 @@
 package dev.tty7.minecraftenhancededition.client.mixin;
 
+import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -97,7 +98,7 @@ public abstract class PauseScreenMixin extends Screen {
         mee$theNarratorIsHere = true;
 
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != null && mc.level.getRandom().nextInt(4) == 0) {
+        if (mc.level != null && Util.randomChance(mc.level, 4)) {
             mc.setScreen(new AccessibilityOnboardingScreen(mc.options, () -> mc.setScreen(this)));
         }
     }
