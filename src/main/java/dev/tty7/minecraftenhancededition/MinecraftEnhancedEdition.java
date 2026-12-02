@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 public class MinecraftEnhancedEdition implements ModInitializer {
     public static final String MOD_NAME = "Minecraft: Enhanced Edition";
     public static final String MOD_ID = "minecraft_enhanced_edition";
-    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_NAME);
 
     @Override
     public void onInitialize() {

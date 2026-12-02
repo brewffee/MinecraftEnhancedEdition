@@ -6,6 +6,7 @@
   "mixins": [
     "AbstractArrowMixin",
     "AbstractBoatMixin",
+    "AbstractCowMixin",
     "AbstractFurnaceBlockEntityAccessor",
     "AbstractFurnaceBlockEntityMixin",
     "AbstractSkeletonMixin",

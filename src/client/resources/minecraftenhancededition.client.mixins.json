@@ -14,6 +14,7 @@
     "GameNarratorMixin",
     "GuiMixin",
     "GuiRendererMixin",
+    "InBedChatScreenMixin",
     "InventoryScreenMixin",
     "ItemInHandRendererMixin",
     "LevelRendererMixin",

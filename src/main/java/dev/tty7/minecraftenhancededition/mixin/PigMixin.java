@@ -1,14 +1,12 @@
 package dev.tty7.minecraftenhancededition.mixin;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.golem.IronGolem;
@@ -46,6 +44,10 @@ public abstract class PigMixin {
         mob.mee$goalSelector().addGoal(8, new RandomLookAroundGoal(pig));
         mob.mee$goalSelector().addGoal(3, new MeleeAttackGoal(pig, 1, false));
         mob.mee$goalSelector().addGoal(7, new WaterAvoidingRandomStrollGoal(pig, 1));
+
+        mob.mee$goalSelector().addGoal(3, new TemptGoal(pig, 1.25, i -> i.is(ItemTags.PIG_FOOD), false));
+        mob.mee$goalSelector().addGoal(2, new BreedGoal(pig, 1.0));
+        mob.mee$goalSelector().addGoal(0, new FloatGoal(pig));
 
         mob.mee$targetSelector().addGoal(1, new HurtByTargetGoal(pig).setAlertOthers());
         mob.mee$targetSelector().addGoal(3, new NearestAttackableTargetGoal<>(pig, AbstractVillager.class, false));

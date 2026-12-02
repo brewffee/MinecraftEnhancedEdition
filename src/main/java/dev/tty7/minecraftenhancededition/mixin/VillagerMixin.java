@@ -60,7 +60,7 @@ public abstract class VillagerMixin {
                 EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(villager, start, end, box, Entity::isPickable, 25);
 
                 if (entityHit != null) {
-                    LOGGER.info("ehit");
+                    LOGGER.debug("ehit");
                     Entity target = entityHit.getEntity();
                     if (target instanceof LivingEntity livingEntity) {
                         villager.doHurtTarget(serverLevel, livingEntity);
