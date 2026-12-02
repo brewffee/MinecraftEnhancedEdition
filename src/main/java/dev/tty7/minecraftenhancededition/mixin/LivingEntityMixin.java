@@ -131,9 +131,7 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
         if (!(entity instanceof Player player)) return;
         SuperMario jump = (SuperMario) player;
 
-        jump.mee$setTickSinceBoing(
-                jump.mee$tickSinceBoing() + 1
-        );
+        jump.mee$setTickSinceBoing(jump.mee$tickSinceBoing() + 1);
 
         if (jump.mee$tickSinceBoing() > mee$bowser && jump.mee$getBoings() > 0) {
             jump.mee$setBoings(0);
@@ -314,9 +312,9 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
             double y = entity.getY();
             double z = entity.getZ();
 
-            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, x,y,z, 12, 0.3, 0.3, 0.3, 1);
-            serverLevel.sendParticles(ParticleTypes.END_ROD, x,y,z, 4, 0.2, 0.3, 0.2, 0.4);
-            serverLevel.sendParticles(ParticleTypes.CRIT, x,y,z, 6, 0.2, 0.2, 0.2, 0.3);
+            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 12, 0.3, 0.3, 0.3, 1);
+            serverLevel.sendParticles(ParticleTypes.END_ROD, x, y, z, 4, 0.2, 0.3, 0.2, 0.4);
+            serverLevel.sendParticles(ParticleTypes.CRIT, x, y, z, 6, 0.2, 0.2, 0.2, 0.3);
 
             entity.removeTag("mark_for_tesla");
         }

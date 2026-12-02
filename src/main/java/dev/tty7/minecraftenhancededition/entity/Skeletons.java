@@ -19,7 +19,7 @@ import java.util.Set;
 
 public class Skeletons {
     public static final String FUNNY_GUY = Util.id("funny_guy").toString();
-    public static final String SPOOKY_GUY= Util.id("spooky_guy").toString();
+    public static final String SPOOKY_GUY = Util.id("spooky_guy").toString();
 
     public static final Set<String> TYPES = Set.of(FUNNY_GUY, SPOOKY_GUY);
     public static final Set<String> MARKS = Set.of("marked_for_death", "marked_for_life");

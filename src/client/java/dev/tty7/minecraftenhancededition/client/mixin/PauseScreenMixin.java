@@ -108,12 +108,12 @@ public abstract class PauseScreenMixin extends Screen {
         this.addRenderableWidget(
             Button.builder(
                 Component.literal(mee$track1 ? "incredible secret" : "uncanny secret"),
-                    button -> {
-                        mee$noteIterator = mee$track1 ? mee$notes.iterator() : mee$notes2.iterator();
-                        mee$noteDelay = 0;
-                        mee$track1 = !mee$track1;
-                        button.setMessage(Component.literal(mee$track1 ? "incredible secret" : "uncanny secret"));
-                    }
+                button -> {
+                    mee$noteIterator = mee$track1 ? mee$notes.iterator() : mee$notes2.iterator();
+                    mee$noteDelay = 0;
+                    mee$track1 = !mee$track1;
+                    button.setMessage(Component.literal(mee$track1 ? "incredible secret" : "uncanny secret"));
+                }
             ).bounds(10, this.height - 30, 100, 20).build()
         );
     }
@@ -154,11 +154,11 @@ public abstract class PauseScreenMixin extends Screen {
 
     @Unique
     private static final Set<Component> mee$buttons = Set.of(
-            Component.translatable("menu.returnToGame"),
-            Component.translatable("gui.advancements"),
-            Component.translatable("gui.stats"),
-            Component.translatable("menu.options"),
-            Component.translatable("menu.shareToLan")
+        Component.translatable("menu.returnToGame"),
+        Component.translatable("gui.advancements"),
+        Component.translatable("gui.stats"),
+        Component.translatable("menu.options"),
+        Component.translatable("menu.shareToLan")
     );
 
     @Inject(method = "init", at = @At("TAIL"))
@@ -177,9 +177,9 @@ public abstract class PauseScreenMixin extends Screen {
         List<int[]> positions = new ArrayList<>();
         for (Button button: selected) {
             positions.add(new int[]{
-                    button.getX(),
-                    button.getY(),
-                    button.getWidth()
+                button.getX(),
+                button.getY(),
+                button.getWidth()
             });
         }
 

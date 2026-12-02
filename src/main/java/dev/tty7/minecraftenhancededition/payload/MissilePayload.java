@@ -12,10 +12,10 @@ public record MissilePayload(int arrow) implements CustomPacketPayload {
     public static final Type<@NotNull MissilePayload> TYPE = new Type<>(Util.id("missile"));
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull MissilePayload> CODEC =
-            StreamCodec.composite(
-                ByteBufCodecs.INT, MissilePayload::arrow,
-                MissilePayload::new
-            );
+        StreamCodec.composite(
+            ByteBufCodecs.INT, MissilePayload::arrow,
+            MissilePayload::new
+        );
 
     @Override
     public @NotNull Type<? extends @NotNull CustomPacketPayload> type() {

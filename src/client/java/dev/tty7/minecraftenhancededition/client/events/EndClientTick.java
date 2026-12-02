@@ -75,11 +75,11 @@ public class EndClientTick {
             LOGGER.debug("holy fucking mackeroli");
 
             client.level.addParticle(
-                    ParticleTypes.ELDER_GUARDIAN,
-                    client.player.getX(),
-                    client.player.getY(),
-                    client.player.getZ(),
-                    0, 0, 0
+                ParticleTypes.ELDER_GUARDIAN,
+                client.player.getX(),
+                client.player.getY(),
+                client.player.getZ(),
+                0, 0, 0
             );
 
             ClientPlayNetworking.send(new TreasurePayload());

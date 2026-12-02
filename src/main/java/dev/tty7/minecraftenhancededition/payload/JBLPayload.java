@@ -19,12 +19,12 @@ public record JBLPayload(String message, boolean interrupt, UUID speaker) implem
     public static final Type<@NotNull JBLPayload> TYPE = new Type<>(Util.id("jbl"));
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull JBLPayload> CODEC =
-            StreamCodec.composite(
-                ByteBufCodecs.STRING_UTF8, JBLPayload::message,
-                ByteBufCodecs.BOOL, JBLPayload::interrupt,
-                UUIDUtil.STREAM_CODEC, JBLPayload::speaker,
-                JBLPayload::new
-            );
+        StreamCodec.composite(
+            ByteBufCodecs.STRING_UTF8, JBLPayload::message,
+            ByteBufCodecs.BOOL, JBLPayload::interrupt,
+            UUIDUtil.STREAM_CODEC, JBLPayload::speaker,
+            JBLPayload::new
+        );
 
     @Override
     public @NotNull Type<? extends @NotNull CustomPacketPayload> type() {

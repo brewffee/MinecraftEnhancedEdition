@@ -35,9 +35,10 @@ public abstract class PortalShapeMixin implements MultiPortal {
     private Direction rightDir;
 
     @Redirect(
-            method = { "getDistanceUntilEdgeAboveFrame", "getDistanceUntilTop", "hasTopFrame" },
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockBehaviour$StatePredicate;test(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z")
-    ) private static boolean mee$multiPortal(@NotNull BlockBehaviour.StatePredicate p, BlockState state, BlockGetter level, BlockPos pos) {
+        method = { "getDistanceUntilEdgeAboveFrame", "getDistanceUntilTop", "hasTopFrame" },
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockBehaviour$StatePredicate;test(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z")
+    )
+    private static boolean mee$multiPortal(@NotNull BlockBehaviour.StatePredicate p, BlockState state, BlockGetter level, BlockPos pos) {
         return p.test(state, level, pos) || state.is(Blocks.GLOWSTONE);
     }
 

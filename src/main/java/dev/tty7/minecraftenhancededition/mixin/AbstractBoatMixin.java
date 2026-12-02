@@ -67,7 +67,7 @@ public abstract class AbstractBoatMixin implements DeadBoat {
 
     @Override
     public void mee$setWillBDyin(boolean dyage) {
-       mee$willBDyin = dyage;
+        mee$willBDyin = dyage;
     }
 
     @Override

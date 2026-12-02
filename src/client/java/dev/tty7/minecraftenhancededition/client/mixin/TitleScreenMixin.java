@@ -41,11 +41,11 @@ public abstract class TitleScreenMixin extends Screen {
 
     @Unique
     private final Set<Component> mee$buttonLabels = Set.of(
-            Component.translatable("menu.singleplayer"),
-            Component.translatable("menu.multiplayer"),
-            Component.translatable("menu.online"),
-            Component.translatable("menu.options"),
-            Component.translatable("menu.quit")
+        Component.translatable("menu.singleplayer"),
+        Component.translatable("menu.multiplayer"),
+        Component.translatable("menu.online"),
+        Component.translatable("menu.options"),
+        Component.translatable("menu.quit")
     );
 
     @Inject(method = "init", at = @At("TAIL"))
@@ -62,10 +62,7 @@ public abstract class TitleScreenMixin extends Screen {
 
         List<int[]> positions = new ArrayList<>();
         for (Button button: buttons) {
-            positions.add(new int[]{
-                    button.getX(), button.getY(),
-                    button.getWidth()
-            });
+            positions.add(new int[]{ button.getX(), button.getY(), button.getWidth() });
         }
 
         Collections.shuffle(buttons);

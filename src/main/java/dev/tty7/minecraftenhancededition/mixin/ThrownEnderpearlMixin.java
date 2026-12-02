@@ -23,7 +23,7 @@ public abstract class ThrownEnderpearlMixin {
 
     @Unique
     private int mee$life;
-    
+
     @ModifyConstant(method = "onHit", constant = @Constant(floatValue = 0.05f))
     private float mee$mee$rats(float constant) {
         return 1;

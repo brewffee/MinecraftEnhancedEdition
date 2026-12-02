@@ -43,7 +43,6 @@ public abstract class VillagerMixin {
 
         if (Util.randomChance(villager, 50)) {
             HitResult hit = villager.pick(5, 0, false);
-            LOGGER.info("hit type " + hit.getType());
 
             if (hit.getType() == HitResult.Type.BLOCK) {
                 BlockPos pos = ((BlockHitResult) hit).getBlockPos();

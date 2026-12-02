@@ -17,28 +17,28 @@ public class Groups {
     public static final List<Item> ALL_ITEMS = BuiltInRegistries.ITEM.stream().toList();
 
     public static final List<EntityType<?>> ALL_MOBS = BuiltInRegistries.ENTITY_TYPE.stream()
-            .filter(t -> t.getCategory() != MobCategory.MISC)
-            .toList();
+        .filter(t -> t.getCategory() != MobCategory.MISC)
+        .toList();
 
     public static final Set<Item> STEWS = Set.of(
-            Items.BEETROOT_SOUP,
-            Items.SUSPICIOUS_STEW,
-            Items.RABBIT_STEW,
-            Items.MUSHROOM_STEW
+        Items.BEETROOT_SOUP,
+        Items.SUSPICIOUS_STEW,
+        Items.RABBIT_STEW,
+        Items.MUSHROOM_STEW
     );
 
     public static final Set<Block> WORKSTATIONS = Set.of(
-            Blocks.STONECUTTER, Blocks.LOOM, Blocks.CARTOGRAPHY_TABLE, Blocks.FURNACE, Blocks.BLAST_FURNACE,
-            Blocks.SMOKER, Blocks.SMITHING_TABLE, Blocks.GRINDSTONE, Blocks.FLETCHING_TABLE, Blocks.BARREL,
-            Blocks.LECTERN, Blocks.COMPOSTER, Blocks.CAULDRON, Blocks.BREWING_STAND
+        Blocks.STONECUTTER, Blocks.LOOM, Blocks.CARTOGRAPHY_TABLE, Blocks.FURNACE, Blocks.BLAST_FURNACE,
+        Blocks.SMOKER, Blocks.SMITHING_TABLE, Blocks.GRINDSTONE, Blocks.FLETCHING_TABLE, Blocks.BARREL,
+        Blocks.LECTERN, Blocks.COMPOSTER, Blocks.CAULDRON, Blocks.BREWING_STAND
     );
 
     public static final Set<Item> MIDAS = Set.of(
-            Items.GOLDEN_SWORD, Items.GOLDEN_PICKAXE, Items.GOLDEN_AXE,
-            Items.GOLDEN_SHOVEL, Items.GOLDEN_HOE, Items.GOLDEN_SPEAR
+        Items.GOLDEN_SWORD, Items.GOLDEN_PICKAXE, Items.GOLDEN_AXE,
+        Items.GOLDEN_SHOVEL, Items.GOLDEN_HOE, Items.GOLDEN_SPEAR
     );
 
     public static final Set<EntityType<?>> FOR_BIDEN = Set.of(
-            EntityType.WITHER, EntityType.ENDER_DRAGON, EntityType.WARDEN
+        EntityType.WITHER, EntityType.ENDER_DRAGON, EntityType.WARDEN
     );
 }

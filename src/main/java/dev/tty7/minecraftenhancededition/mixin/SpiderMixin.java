@@ -48,6 +48,6 @@ public abstract class SpiderMixin {
 
     @Inject(method = "createAttributes", at = @At("RETURN"))
     private static void mee$weew(@NotNull CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-       cir.getReturnValue().add(Attributes.MOVEMENT_SPEED, 0.6);
+        cir.getReturnValue().add(Attributes.MOVEMENT_SPEED, 0.6);
     }
 }

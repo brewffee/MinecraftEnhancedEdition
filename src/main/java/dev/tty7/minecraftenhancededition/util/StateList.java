@@ -51,7 +51,7 @@ public class StateList {
     private void addBlock(BlockPos pos) {
         blocks.put(pos, level.getBlockState(pos));
     }
-    
+
     @Contract(mutates = "this")
     public @NotNull StateList findXNeighbors(BlockPos origin) {
         for (int y = -1; y <= 1; y++) {
@@ -126,7 +126,7 @@ public class StateList {
     public @NotNull StateList filterAir(boolean inverse) {
         StateList list = new StateList(this.level);
         list.blocks = blocks.entrySet().stream().filter(entry -> inverse != entry.getValue().isAir())
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
         return list;
     }
@@ -139,7 +139,7 @@ public class StateList {
         StateList list = new StateList(level);
 
         list.blocks = blocks.entrySet().stream().filter(entry -> inverse == level.getBlockState(entry.getKey().below()).isAir())
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
         return list;
     }

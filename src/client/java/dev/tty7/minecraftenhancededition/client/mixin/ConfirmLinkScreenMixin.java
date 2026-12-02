@@ -104,7 +104,7 @@ public abstract class ConfirmLinkScreenMixin {
 
             try {
                 given = Integer.parseInt(value);
-            } catch (Exception _) {}
+            } catch (Exception _) { }
 
             cs.mee$cb().accept(!value.isEmpty() && given == mee$answer);
         }).width(32).build());

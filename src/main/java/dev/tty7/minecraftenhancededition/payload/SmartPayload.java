@@ -27,11 +27,11 @@ public record SmartPayload(BlockPos pos, boolean smart) implements CustomPacketP
     public static final Type<@NotNull SmartPayload> TYPE = new Type<>(Util.id("smarts"));
 
     public static final StreamCodec<@NotNull RegistryFriendlyByteBuf, @NotNull SmartPayload> CODEC =
-            StreamCodec.composite(
-                BlockPos.STREAM_CODEC, SmartPayload::pos,
-                ByteBufCodecs.BOOL, SmartPayload::smart,
-                SmartPayload::new
-            );
+        StreamCodec.composite(
+            BlockPos.STREAM_CODEC, SmartPayload::pos,
+            ByteBufCodecs.BOOL, SmartPayload::smart,
+            SmartPayload::new
+        );
 
     @Override
     public @NotNull Type<? extends @NotNull CustomPacketPayload> type() {

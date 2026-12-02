@@ -28,7 +28,7 @@ public abstract class FishingHookMixin {
             EntityType<?> fish = null;
 
             if (stack.is(Items.COD)) {
-               fish = EntityType.COD;
+                fish = EntityType.COD;
             } else if (stack.is(Items.SALMON)) {
                 fish = EntityType.SALMON;
             } else if (stack.is(Items.TROPICAL_FISH)) {
