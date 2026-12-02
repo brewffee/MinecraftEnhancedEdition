@@ -46,7 +46,7 @@ public abstract class CreeperMixin {
             );
 
             mee$hasFuckedYouUppppp = 40;
-            creeper.setDeltaMovement(creeper.getDeltaMovement().add(newVelocity));
+            creeper.addDeltaMovement(newVelocity);
         }
 
         creeper.setSwellDir(1);

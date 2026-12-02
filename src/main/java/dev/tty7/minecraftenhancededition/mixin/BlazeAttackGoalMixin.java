@@ -54,9 +54,7 @@ public abstract class BlazeAttackGoalMixin {
             );
 
             windCharge.setOwner(blaze);
-            windCharge.setDeltaMovement(
-                    fireball.getDeltaMovement().scale(16)
-            );
+            windCharge.setDeltaMovement(fireball.getDeltaMovement().scale(16));
             return level.addFreshEntity(windCharge);
         }
 

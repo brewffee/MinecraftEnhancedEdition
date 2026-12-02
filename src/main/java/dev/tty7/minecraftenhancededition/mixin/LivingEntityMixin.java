@@ -114,14 +114,13 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
         jump.mee$setTickSinceBoing(1024);
         jump.mee$itsAMe(true);
 
-        Vec3 movement = player.getDeltaMovement();
         Vec3 direction = player.getLookAngle().multiply(1, 0, 1).normalize();
 
-        player.setDeltaMovement(
-            movement.x + direction.x * 0.6,
-            movement.y + 0.33,
-            movement.z + direction.z * 0.6
-        );
+        player.addDeltaMovement(new Vec3(
+            direction.x * 0.6,
+            0.33,
+            direction.z * 0.6
+        ));
 
         player.playSound(SoundEvents.PLAYER_LEVELUP);
     }

@@ -5,6 +5,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import static dev.tty7.minecraftenhancededition.MinecraftEnhancedEdition.LOGGER;
@@ -25,7 +26,7 @@ public class EndServerTick {
 
                 if (player.getTicksFrozen() >= 140) {
                     LOGGER.debug("chill as fuck");
-                    player.setDeltaMovement(0, 0, 0);
+                    player.setDeltaMovement(Vec3.ZERO);
                     player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 3, 255));
                 }
             }

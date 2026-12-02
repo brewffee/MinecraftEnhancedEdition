@@ -8,6 +8,7 @@ import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,13 +25,11 @@ public abstract class SheepMixin {
         for (int i = 0; i < sheep.getRandom().nextInt(1, 4); i++) {
             ItemEntity entity = sheep.spawnAtLocation(level, new ItemStack(Items.MUTTON), 1);
             if (entity != null) {
-                entity.setDeltaMovement(
-                    entity.getDeltaMovement().add(
-                            (Util.randomFloat(sheep) - Util.randomFloat(sheep)) * 0.1,
-                            Util.randomFloat(sheep) * 0.05,
-                            (Util.randomFloat(sheep) - Util.randomFloat(sheep)) * 0.1
-                    )
-                );
+                entity.addDeltaMovement(new Vec3(
+                    (Util.randomFloat(sheep) - Util.randomFloat(sheep)) * 0.1,
+                    Util.randomFloat(sheep) * 0.05,
+                    (Util.randomFloat(sheep) - Util.randomFloat(sheep)) * 0.1
+                ));
             }
         }
 
