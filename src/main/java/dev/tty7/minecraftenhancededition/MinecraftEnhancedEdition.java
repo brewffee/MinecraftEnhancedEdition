@@ -1,9 +1,6 @@
 package dev.tty7.minecraftenhancededition;
 
-import dev.tty7.minecraftenhancededition.events.EndServerTick;
-import dev.tty7.minecraftenhancededition.events.EntityLoad;
-import dev.tty7.minecraftenhancededition.events.PlayerJoin;
-import dev.tty7.minecraftenhancededition.events.ServerStarted;
+import dev.tty7.minecraftenhancededition.events.*;
 import dev.tty7.minecraftenhancededition.payload.*;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
@@ -22,6 +19,7 @@ public class MinecraftEnhancedEdition implements ModInitializer {
         EndServerTick.register();
         EntityLoad.register();
         ServerStarted.register();
+        ModifyItemComponents.register();
 
         InventoryPayload.register();
         TreasurePayload.register();

@@ -41,4 +41,14 @@ public class Groups {
     public static final Set<EntityType<?>> FOR_BIDEN = Set.of(
         EntityType.WITHER, EntityType.ENDER_DRAGON, EntityType.WARDEN
     );
+
+    public static final Set<Block> SNOW_BLOCKS = Set.of(
+        Blocks.SNOW,
+        Blocks.SNOW_BLOCK,
+        Blocks.POWDER_SNOW,
+        Blocks.ICE,
+        Blocks.BLUE_ICE,
+        Blocks.FROSTED_ICE,
+        Blocks.PACKED_ICE
+    );
 }
