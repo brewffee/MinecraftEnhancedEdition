@@ -19,10 +19,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class NetherPortalBlockMixin {
     @Inject(method = "entityInside", at = @At("HEAD"))
     private void mee$portal(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise, CallbackInfo ci) {
-        PortalShape fd = PortalShape.findAnyShape(level, pos, Direction.Axis.X);
-        MultiPortal portal = (MultiPortal) fd;
-        if (fd.isValid() && portal.mee$getType(level) == MultiPortal.PortalType.GLOWSTONE) {
-            entity.teleportTo(entity.getX(), 320, entity.getZ());
+        for (Direction.Axis axis: new Direction.Axis[]{ Direction.Axis.X, Direction.Axis.Z }) {
+            PortalShape fd = PortalShape.findAnyShape(level, pos, axis);
+            MultiPortal portal = (MultiPortal) fd;
+            if (fd.isValid() && portal.mee$getType(level) == MultiPortal.PortalType.GLOWSTONE) {
+                entity.teleportTo(entity.getX(), 320, entity.getZ());
+                break;
+            }
         }
     }
 

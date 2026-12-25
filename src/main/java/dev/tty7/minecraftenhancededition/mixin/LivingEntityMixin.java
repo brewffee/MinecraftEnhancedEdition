@@ -5,6 +5,7 @@ import dev.tty7.minecraftenhancededition.access.SuperMario;
 import dev.tty7.minecraftenhancededition.access.TeslaDamage;
 import dev.tty7.minecraftenhancededition.util.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -23,6 +24,9 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -318,5 +322,15 @@ public abstract class LivingEntityMixin implements ImpendingDoom, TeslaDamage {
 
             entity.removeTag("mark_for_tesla");
         }
+    }
+
+    @Inject(method = "hurtServer", at = @At("RETURN"))
+    private void mee$tooSharp(ServerLevel level, @NotNull DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
+        if (!(source.getEntity() instanceof Player attacker) || !cir.getReturnValue()) return;
+
+        ItemStack weapon = attacker.getMainHandItem();
+        Holder<@NotNull Enchantment> sharpness = attacker.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SHARPNESS);
+
+        if (EnchantmentHelper.getItemEnchantmentLevel(sharpness, weapon) > 0) attacker.hurtServer(level, source, damage / 3f);
     }
 }
