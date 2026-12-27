@@ -12,6 +12,7 @@
     "AbstractSkeletonMixin",
     "BlazeAttackGoalMixin",
     "BlockMixin",
+    "BodyRotationControlMixin",
     "BoneMealItemMixin",
     "BowItemMixin",
     "BucketItemMixin",
